@@ -1,0 +1,62 @@
+[
+  {
+    "index": 10,
+    "fen": "2rr4/6pk/1pR2p2/pP1P4/2P5/5pP1/5P2/R5K1 w - - 0 38",
+    "versions": [
+      {
+        "move": "d6",
+        "cp": -475,
+        "mate": null,
+        "depth": 21,
+        "pv": "38. d6 Rxc6 39. bxc6 Rxd6 40. c7 Rc6 41. Rb1 Rxc7 42. Rxb6 a4 43. Re6 Kg6"
+      },
+      {
+        "move": "Ra3",
+        "cp": 413,
+        "mate": null,
+        "depth": 23,
+        "pv": "38. Ra3 Kg6 39. Rxf3 Re8 40. Kg2 Rb8 41. Rd3 Kf5 42. Kf3 Rb7 43. d6 a4"
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "fen": "r4k1r/1p3ppp/1pp5/8/3P2P1/P3Pp1P/1P1K1P2/1R5R w - - 0 18",
+    "versions": [
+      {
+        "move": "Rhg1",
+        "cp": 149,
+        "mate": null,
+        "depth": 24,
+        "pv": "18. Rhg1 Ke7 19. Rg3 h5 20. Rbg1 hxg4 21. hxg4 f6 22. Rxf3 g5 23. Rf5 Rh4"
+      },
+      {
+        "move": "Kd3",
+        "cp": 159,
+        "mate": null,
+        "depth": 24,
+        "pv": "18. Kd3 f6 19. Ke4 h5 20. Kxf3 Ke7 21. Rbg1 Ra5 22. Rc1 Rb5 23. b4 Rd5"
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "fen": "8/pp1r1p1p/7k/8/4PP2/1P3P2/P1R2KP1/8 b - - 0 33",
+    "versions": [
+      {
+        "move": "Kg7",
+        "cp": -612,
+        "mate": null,
+        "depth": 27,
+        "pv": "33...Kg7 34. g4 h5 35. gxh5 Kh6 36. Ke3 Kxh5 37. Rg2 Kh6 38. f5 Kh7 39. Rc2"
+      },
+      {
+        "move": "Rd1",
+        "cp": -639,
+        "mate": null,
+        "depth": 25,
+        "pv": "33...Rd1 34. Rc7 Kg7 35. Kg3 a5 36. Rxb7 a4 37. bxa4 Rh1 38. e5 Kg6 39. Ra7"
+      }
+    ]
+  }
+]

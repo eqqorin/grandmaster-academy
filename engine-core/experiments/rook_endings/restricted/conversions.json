@@ -1,0 +1,128 @@
+{
+  "wins": 17,
+  "draws": 2,
+  "losses": 21,
+  "plies": 1860,
+  "wasm_counts": 1900,
+  "conversions": [
+    {
+      "game": 1,
+      "diagram": 1,
+      "color": "white",
+      "startCp": 846,
+      "startMate": null
+    },
+    {
+      "game": 4,
+      "diagram": 2,
+      "color": "white",
+      "startCp": null,
+      "startMate": 9
+    },
+    {
+      "game": 5,
+      "diagram": 3,
+      "color": "white",
+      "startCp": 836,
+      "startMate": null
+    },
+    {
+      "game": 10,
+      "diagram": 5,
+      "color": "black",
+      "startCp": 814,
+      "startMate": null
+    },
+    {
+      "game": 11,
+      "diagram": 6,
+      "color": "black",
+      "startCp": 527,
+      "startMate": null
+    },
+    {
+      "game": 13,
+      "diagram": 7,
+      "color": "white",
+      "startCp": 942,
+      "startMate": null
+    },
+    {
+      "game": 15,
+      "diagram": 8,
+      "color": "black",
+      "startCp": 740,
+      "startMate": null
+    },
+    {
+      "game": 18,
+      "diagram": 9,
+      "color": "black",
+      "startCp": 845,
+      "startMate": null
+    },
+    {
+      "game": 21,
+      "diagram": 11,
+      "color": "white",
+      "startCp": 817,
+      "startMate": null
+    },
+    {
+      "game": 25,
+      "diagram": 13,
+      "color": "white",
+      "startCp": 731,
+      "startMate": null
+    },
+    {
+      "game": 28,
+      "diagram": 14,
+      "color": "white",
+      "startCp": 628,
+      "startMate": null
+    },
+    {
+      "game": 30,
+      "diagram": 15,
+      "color": "black",
+      "startCp": null,
+      "startMate": 5
+    },
+    {
+      "game": 32,
+      "diagram": 16,
+      "color": "white",
+      "startCp": 542,
+      "startMate": null
+    },
+    {
+      "game": 34,
+      "diagram": 17,
+      "color": "black",
+      "startCp": null,
+      "startMate": 7
+    },
+    {
+      "game": 35,
+      "diagram": 18,
+      "color": "black",
+      "startCp": 886,
+      "startMate": null
+    },
+    {
+      "game": 37,
+      "diagram": 19,
+      "color": "white",
+      "startCp": 598,
+      "startMate": null
+    },
+    {
+      "game": 40,
+      "diagram": 20,
+      "color": "white",
+      "startCp": 594,
+      "startMate": null
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "10000": {
+    "hits": 164,
+    "count": 199,
+    "missed": [
+      "004d8",
+      "00G1l",
+      "00G81",
+      "00X0Q",
+      "00XTV",
+      "00YhY",
+      "00ZPK",
+      "00i8I",
+      "00ieR",
+      "00plb",
+      "00vZ1",
+      "011jz",
+      "01CDd",
+      "01H6V",
+      "01W7X",
+      "01jGY",
+      "01mvn",
+      "027cG",
+      "02CNX",
+      "02M6N",
+      "02gGn",
+      "02uIX",
+      "02waj",
+      "02xQE",
+      "030R2",
+      "03qQI",
+      "03wfZ",
+      "03wxz",
+      "04kbx",
+      "04ktP",
+      "05bfa",
+      "09vM0",
+      "0C79A",
+      "0EnFX",
+      "0HwEu"
+    ],
+    "diagrams": {
+      "00plb": {
+        "expected": "Rxg4",
+        "played": "Rh6",
+        "depth": 8,
+        "score": "+37",
+        "pv": "54...Rh6 55. Rg7 Kxc5 56. Rxb7 Rxh3 57. Kg2 Rh4 58. Kg3"
+      },
+      "01H6V": {
+        "expected": "Rc7",
+        "played": "Kh6",
+        "depth": 6,
+        "score": "-8",
+        "pv": "50...Kh6 51. a5 Rd6 52. a6 Rd1 53. Rb6+ Kh7"
+      },
+      "01W7X": {
+        "expected": "Re2+",
+        "played": "Kc4",
+        "depth": 5,
+        "score": "+169",
+        "pv": "49. Kc4 Kf6 50. Kb5 Re6 51. bxa5"
+      },
+      "0ORBp": {
+        "expected": "Rh5",
+        "played": "Rh5",
+        "depth": 5,
+        "score": "+2",
+        "pv": "35. Rh5 Kd4 36. Rxe5 Kxe5 37. Kc3"
+      }
+    }
+  },
+  "20000": {
+    "hits": 167,
+    "count": 199,
+    "missed": [
+      "003aS",
+      "004d8",
+      "00X0Q",
+      "00XTV",
+      "00YhY",
+      "00i8I",
+      "00plb",
+      "00vZ1",
+      "011jz",
+      "01CDd",
+      "01H6V",
+      "01W7X",
+      "01jGY",
+      "01we5",
+      "027cG",
+      "02CNX",
+      "02M6N",
+      "02gGn",
+      "02uIX",
+      "02waj",
+      "02xQE",
+      "030R2",
+      "03qQI",
+      "03wfZ",
+      "03wxz",
+      "04kbx",
+      "05bfa",
+      "09vM0",
+      "0C79A",
+      "0EnFX",
+      "0HwEu",
+      "0ORBp"
+    ],
+    "diagrams": {
+      "00plb": {
+        "expected": "Rxg4",
+        "played": "Rh6",
+        "depth": 9,
+        "score": "+52",
+        "pv": "54...Rh6 55. Rg7 Kxc5 56. Rxb7 Rxh3 57. Kg2 Rh4 58. Kg3 Rh1"
+      },
+      "01H6V": {
+        "expected": "Rc7",
+        "played": "Kh6",
+        "depth": 6,
+        "score": "-8",
+        "pv": "50...Kh6 51. a5 Rd6 52. a6 Rd1 53. Rb6+ Kh7"
+      },
+      "01W7X": {
+        "expected": "Re2+",
+        "played": "Kc4",
+        "depth": 6,
+        "score": "+126",
+        "pv": "49. Kc4 Kf6 50. Kb5 Re6 51. Ra7 Re4 52. bxa5"
+      },
+      "0ORBp": {
+        "expected": "Rh5",
+        "played": "Rc8+",
+        "depth": 6,
+        "score": "+1",
+        "pv": "35. Rc8+ Kd4 36. c3+ Kd3 37. Rd8+ Ke4 38. Ra8 Kf3 39. Rxa5 Kxg4"
+      }
+    }
+  }
+}

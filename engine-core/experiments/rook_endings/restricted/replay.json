@@ -1,0 +1,20 @@
+{
+  "prior": {
+    "wins": 3,
+    "draws": 5,
+    "losses": 4,
+    "plies": 2036,
+    "wasm_counts": 2048,
+    "log_sha256": "328c2ee673f7fe112ec268022c6ac694bfa0e128c4a4a9eb595627257601afb3",
+    "pgn_sha256": "b55aa213e7785a8e1e7a9bcf965e54a0bb99ffaf7e3e73fd9e3f44fcd825882c"
+  },
+  "reference": {
+    "wins": 0,
+    "draws": 0,
+    "losses": 12,
+    "plies": 1466,
+    "wasm_counts": 1478,
+    "log_sha256": "35d4c4b158e84690abea7f12542cf680ff69064e49735c920fb992fed1e0f64a",
+    "pgn_sha256": "c1361886e6f160ffed7867b970d9ac94c7b58d60cc468e4d28a724e98ef073f0"
+  }
+}

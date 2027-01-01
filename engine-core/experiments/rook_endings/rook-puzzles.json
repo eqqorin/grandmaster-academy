@@ -1,0 +1,124 @@
+{
+  "10000": {
+    "hits": 172,
+    "count": 199,
+    "missed": [
+      "004d8",
+      "00G1l",
+      "00XTV",
+      "00YhY",
+      "00ZPK",
+      "00i8I",
+      "00ieR",
+      "00vZ1",
+      "011jz",
+      "01CDd",
+      "01jGY",
+      "01uH8",
+      "025cb",
+      "027cG",
+      "02M6N",
+      "02gGn",
+      "02waj",
+      "03qQI",
+      "03td2",
+      "03wfZ",
+      "03wxz",
+      "04kbx",
+      "04ktP",
+      "05bfa",
+      "0C79A",
+      "0EnFX",
+      "0HwEu"
+    ],
+    "diagrams": {
+      "00plb": {
+        "expected": "Rxg4",
+        "played": "Rxg4",
+        "depth": 5,
+        "score": "-2",
+        "pv": "54...Rxg4 55. hxg4 a5 56. g5 a4 57. g6 a3"
+      },
+      "01H6V": {
+        "expected": "Rc7",
+        "played": "Rc7",
+        "depth": 6,
+        "score": "+63",
+        "pv": "50...Rc7 51. f5 Rg4 52. f6 b1=Q 53. Rxc7"
+      },
+      "01W7X": {
+        "expected": "Re2+",
+        "played": "Re2+",
+        "depth": 5,
+        "score": "+77",
+        "pv": "49. Re2+ Kf6 50. Kc4 f4 51. Re8 axb4 52. Kxb4"
+      },
+      "0ORBp": {
+        "expected": "Rh5",
+        "played": "Rh5",
+        "depth": 4,
+        "score": "+9",
+        "pv": "35. Rh5 Kd5 36. Kc3 b4+ 37. Kd3 Rxh5 38. gxh5"
+      }
+    }
+  },
+  "20000": {
+    "hits": 176,
+    "count": 199,
+    "missed": [
+      "003aS",
+      "004d8",
+      "00G1l",
+      "00XTV",
+      "00YhY",
+      "00i8I",
+      "00ieR",
+      "00vZ1",
+      "011jz",
+      "01CDd",
+      "01jGY",
+      "025cb",
+      "027cG",
+      "02M6N",
+      "02gGn",
+      "02waj",
+      "02xQE",
+      "03qQI",
+      "03wfZ",
+      "03wxz",
+      "05bfa",
+      "0EnFX",
+      "0HwEu"
+    ],
+    "diagrams": {
+      "00plb": {
+        "expected": "Rxg4",
+        "played": "Rxg4",
+        "depth": 5,
+        "score": "-2",
+        "pv": "54...Rxg4 55. hxg4 a5 56. g5 a4 57. g6 a3"
+      },
+      "01H6V": {
+        "expected": "Rc7",
+        "played": "Rc7",
+        "depth": 7,
+        "score": "+131",
+        "pv": "50...Rc7 51. f5 Rg4 52. f6 b1=Q 53. Rxb1 Rxa7"
+      },
+      "01W7X": {
+        "expected": "Re2+",
+        "played": "Re2+",
+        "depth": 6,
+        "score": "+77",
+        "pv": "49. Re2+ Kf6 50. Kc4 f4 51. Re8 axb4 52. Kxb4"
+      },
+      "0ORBp": {
+        "expected": "Rh5",
+        "played": "Rh5",
+        "depth": 5,
+        "score": "+9",
+        "pv": "35. Rh5 Kd5 36. Kc3 b4+ 37. Kd3 Rxh5 38. gxh5"
+      }
+    }
+  }
+}

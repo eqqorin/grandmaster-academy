@@ -1,0 +1,352 @@
+{
+  "tactics": [
+    {
+      "nodes": 10000,
+      "prior": 1147,
+      "unrestricted": 1147,
+      "restricted": 1155,
+      "unrestricted_comparison": {
+        "positions": 1279,
+        "nodes_per_position": 10000,
+        "both": 1126,
+        "neither": 111,
+        "baseline_only": 21,
+        "candidate_only": 21,
+        "search_differences": 347,
+        "median_baseline_over_candidate_ms": 0.9716
+      },
+      "restricted_comparison": {
+        "nodes": 10000,
+        "other": {
+          "positions": 1080,
+          "hits": 983,
+          "mismatches": []
+        },
+        "rooks": {
+          "positions": 199,
+          "hits": 172,
+          "mismatches": []
+        }
+      },
+      "rook_gains": [
+        "00G81",
+        "00X0Q",
+        "00plb",
+        "01H6V",
+        "01W7X",
+        "01mvn",
+        "02CNX",
+        "02uIX",
+        "02xQE",
+        "030R2",
+        "09vM0"
+      ],
+      "rook_losses": [
+        "01uH8",
+        "025cb",
+        "03td2"
+      ]
+    },
+    {
+      "nodes": 20000,
+      "prior": 1159,
+      "unrestricted": 1161,
+      "restricted": 1168,
+      "unrestricted_comparison": {
+        "positions": 1279,
+        "nodes_per_position": 20000,
+        "both": 1139,
+        "neither": 98,
+        "baseline_only": 20,
+        "candidate_only": 22,
+        "search_differences": 379,
+        "median_baseline_over_candidate_ms": 0.9743
+      },
+      "restricted_comparison": {
+        "nodes": 20000,
+        "other": {
+          "positions": 1080,
+          "hits": 992,
+          "mismatches": []
+        },
+        "rooks": {
+          "positions": 199,
+          "hits": 176,
+          "mismatches": []
+        }
+      },
+      "rook_gains": [
+        "00X0Q",
+        "00plb",
+        "01H6V",
+        "01W7X",
+        "01we5",
+        "02CNX",
+        "02uIX",
+        "030R2",
+        "04kbx",
+        "09vM0",
+        "0C79A",
+        "0ORBp"
+      ],
+      "rook_losses": [
+        "00G1l",
+        "00ieR",
+        "025cb"
+      ]
+    }
+  ],
+  "unrestricted_matches": {
+    "prior": {
+      "wins": 3,
+      "draws": 3,
+      "losses": 6,
+      "plies": 1503,
+      "wasm_counts": 1515,
+      "log_sha256": "38a8abdbf08807399fd10b8598e95d8227140f6d58d4823bad8142c13ed57e61",
+      "pgn_sha256": "d9fb592ccf0100a2bb38cadd3313f0a0ee15393d955ff2c019ea995cce8bfc09",
+      "engine_sha256": [
+        "0d2aea0749e283cabefae6d503fa58087f20f513a43a4aacb2a26c9d493da282",
+        "3d9d7b9e82a67152667328e3abd5ee41610291edc4c82f81cd6605dd3edb6b2e"
+      ],
+      "openings_sha256": "1039025c01a465a240e6985d503c45ce92c93c70e63251d90f3778defd2d9746",
+      "ms": 50,
+      "nodes": null,
+      "full_reference": false,
+      "jobs": 1,
+      "complete": true,
+      "points": 4.5,
+      "pair_histogram": [
+        1,
+        3,
+        1,
+        0,
+        1
+      ],
+      "mean_depth": [
+        6.65,
+        6.81
+      ]
+    },
+    "reference": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 12,
+      "plies": 1160,
+      "wasm_counts": 1172,
+      "log_sha256": "4383ce3c1bb47638675f06605e3699ee8ddffd7b2d84284d6dd64803e6d46c44",
+      "pgn_sha256": "17d8f54f3c04c651a579b88acb4b8025d9f91216085d7847c6048b70740be310",
+      "engine_sha256": [
+        "0d2aea0749e283cabefae6d503fa58087f20f513a43a4aacb2a26c9d493da282",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "openings_sha256": "1039025c01a465a240e6985d503c45ce92c93c70e63251d90f3778defd2d9746",
+      "ms": 150,
+      "nodes": null,
+      "full_reference": true,
+      "jobs": 1,
+      "complete": true,
+      "points": 0.0,
+      "pair_histogram": [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_depth": [
+        7.84,
+        28.41
+      ]
+    }
+  },
+  "restricted_matches": {
+    "prior": {
+      "wins": 3,
+      "draws": 5,
+      "losses": 4,
+      "plies": 2036,
+      "wasm_counts": 2048,
+      "log_sha256": "328c2ee673f7fe112ec268022c6ac694bfa0e128c4a4a9eb595627257601afb3",
+      "pgn_sha256": "b55aa213e7785a8e1e7a9bcf965e54a0bb99ffaf7e3e73fd9e3f44fcd825882c",
+      "engine_sha256": [
+        "4e7c933040d364f4e2fb3ab0a98b2c1bc4e0c87165b7cb1208952874691cb6c4",
+        "3d9d7b9e82a67152667328e3abd5ee41610291edc4c82f81cd6605dd3edb6b2e"
+      ],
+      "openings_sha256": "1039025c01a465a240e6985d503c45ce92c93c70e63251d90f3778defd2d9746",
+      "ms": 50,
+      "nodes": null,
+      "full_reference": false,
+      "jobs": 1,
+      "complete": true,
+      "points": 5.5,
+      "pair_histogram": [
+        1,
+        0,
+        4,
+        1,
+        0
+      ],
+      "mean_depth": [
+        7.22,
+        7.13
+      ]
+    },
+    "reference": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 12,
+      "plies": 1466,
+      "wasm_counts": 1478,
+      "log_sha256": "35d4c4b158e84690abea7f12542cf680ff69064e49735c920fb992fed1e0f64a",
+      "pgn_sha256": "c1361886e6f160ffed7867b970d9ac94c7b58d60cc468e4d28a724e98ef073f0",
+      "engine_sha256": [
+        "4e7c933040d364f4e2fb3ab0a98b2c1bc4e0c87165b7cb1208952874691cb6c4",
+        "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+      ],
+      "openings_sha256": "1039025c01a465a240e6985d503c45ce92c93c70e63251d90f3778defd2d9746",
+      "ms": 150,
+      "nodes": null,
+      "full_reference": true,
+      "jobs": 1,
+      "complete": true,
+      "points": 0.0,
+      "pair_histogram": [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_depth": [
+        8.57,
+        26.17
+      ]
+    }
+  },
+  "archived_endgames": {
+    "complete": true,
+    "wins": 17,
+    "draws": 2,
+    "losses": 21,
+    "points": 18.0,
+    "pair_histogram": [
+      1,
+      2,
+      17,
+      0,
+      0
+    ],
+    "mean_depth": [
+      6.45,
+      35.77
+    ],
+    "games": 40,
+    "conversions": [
+      {
+        "diagram": 1,
+        "game": 1,
+        "color": "white",
+        "plies": 22
+      },
+      {
+        "diagram": 2,
+        "game": 4,
+        "color": "white",
+        "plies": 15
+      },
+      {
+        "diagram": 3,
+        "game": 5,
+        "color": "white",
+        "plies": 27
+      },
+      {
+        "diagram": 5,
+        "game": 10,
+        "color": "black",
+        "plies": 27
+      },
+      {
+        "diagram": 6,
+        "game": 11,
+        "color": "black",
+        "plies": 48
+      },
+      {
+        "diagram": 7,
+        "game": 13,
+        "color": "white",
+        "plies": 18
+      },
+      {
+        "diagram": 8,
+        "game": 15,
+        "color": "black",
+        "plies": 105
+      },
+      {
+        "diagram": 9,
+        "game": 18,
+        "color": "black",
+        "plies": 24
+      },
+      {
+        "diagram": 11,
+        "game": 21,
+        "color": "white",
+        "plies": 22
+      },
+      {
+        "diagram": 13,
+        "game": 25,
+        "color": "white",
+        "plies": 47
+      },
+      {
+        "diagram": 14,
+        "game": 28,
+        "color": "white",
+        "plies": 40
+      },
+      {
+        "diagram": 15,
+        "game": 30,
+        "color": "black",
+        "plies": 29
+      },
+      {
+        "diagram": 16,
+        "game": 32,
+        "color": "white",
+        "plies": 50
+      },
+      {
+        "diagram": 17,
+        "game": 34,
+        "color": "black",
+        "plies": 13
+      },
+      {
+        "diagram": 18,
+        "game": 35,
+        "color": "black",
+        "plies": 22
+      },
+      {
+        "diagram": 19,
+        "game": 37,
+        "color": "white",
+        "plies": 52
+      },
+      {
+        "diagram": 20,
+        "game": 40,
+        "color": "white",
+        "plies": 28
+      }
+    ],
+    "log_sha256": "c298fbf322ec7a8b986503718e33ca9031158db0ec345f8b3fdaacf654b788ac",
+    "pgn_sha256": "6c569a2d64a7325e808bab9fe9426c098eadec4346bbf2383852f6227f16cb81"
+  }
+}

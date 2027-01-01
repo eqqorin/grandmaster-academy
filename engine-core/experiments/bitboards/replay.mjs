@@ -8,6 +8,9 @@ import {pathToFileURL} from 'node:url';
 import {Chess} from '../../../assets/chess.mjs';
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
+// Other experiments may repeat this opening suite from a different folder.
+const logs = process.argv[3];
+const readMatch = name => logs ? readFileSync(resolve(logs, name), 'utf8') : read(name);
 const digest = data => createHash('sha256').update(data).digest('hex');
 const openings = read('../../tests/openings.txt');
 const lines = ['', ...openings.trim().split('\n')];
@@ -24,8 +27,8 @@ const check = b => {
 };
 
 for (const name of ['prior', 'reference']) {
-  const log = read(name + '.jsonl');
-  const data = read(name + '.pgn');
+  const log = readMatch(name + '.jsonl');
+  const data = readMatch(name + '.pgn');
   const games = data.trim().split(/\n\s*\n(?=\[Event )/g);
   const [header, ...pairs] = log.trim().split('\n').map(line => JSON.parse(line));
   const totals = pairs.pop();

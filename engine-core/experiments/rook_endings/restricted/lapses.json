@@ -1,0 +1,65 @@
+[
+  {
+    "diagram": 4,
+    "engine_white": false,
+    "score": 0.5,
+    "review": {
+      "ply": 18,
+      "fen": "5r1k/R5p1/7p/8/P7/2r5/6RK/8 b - - 3 41",
+      "played": {
+        "move": "g5",
+        "cp": 0,
+        "mate": null,
+        "line": "41...g5 42. Re2 Rb8 43. a5 Ra3 44. Rc2 g4 45. Kg1"
+      },
+      "unrestricted": {
+        "move": "Rg8",
+        "cp": 43,
+        "mate": null,
+        "line": "41...Rg8 42. Ra2"
+      }
+    }
+  },
+  {
+    "diagram": 10,
+    "engine_white": true,
+    "score": 0.5,
+    "review": {
+      "ply": 13,
+      "fen": "3r4/2k3p1/1pP1Rp2/p2P4/2P5/6P1/5P2/6K1 w - - 5 44",
+      "played": {
+        "move": "Re7+",
+        "cp": 453,
+        "mate": null,
+        "line": "44. Re7+ Kd6"
+      },
+      "unrestricted": {
+        "move": "Kg2",
+        "cp": 514,
+        "mate": null,
+        "line": "44. Kg2 g5 45. Re7+ Kd6 46. Rf7 g4 47. Rxf6+ Kc7"
+      }
+    }
+  },
+  {
+    "diagram": 12,
+    "engine_white": true,
+    "score": 0,
+    "review": {
+      "ply": 33,
+      "fen": "8/1pR5/2r5/3k2Pp/7P/P1p1P1K1/5P2/8 w - - 3 34",
+      "played": {
+        "move": "Rxc6",
+        "cp": -857,
+        "mate": null,
+        "line": "34. Rxc6 bxc6 35. g6 Ke6 36. g7 Kf7 37. Kf4 c2"
+      },
+      "unrestricted": {
+        "move": "Rd7+",
+        "cp": 0,
+        "mate": null,
+        "line": "34. Rd7+ Rd6 35. Rc7 Rc6 36. Rd7+"
+      }
+    }
+  }
+]

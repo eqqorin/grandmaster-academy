@@ -1,0 +1,195 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "requested_nodes": 500000,
+  "starts": [
+    {
+      "diagram": 1,
+      "fen": "8/2r5/R1PR2p1/6k1/5p1p/7P/6PK/8 b - - 0 61",
+      "cp_white": 846,
+      "mate_white": null,
+      "depth": 20,
+      "nodes": 500448,
+      "line": "61...f3 62. gxf3 Rf7 63. Rd8 Kf4 64. Ra4+"
+    },
+    {
+      "diagram": 2,
+      "fen": "4r2k/P1P5/6pp/8/5R1P/6P1/5P1K/8 w - - 0 52",
+      "cp_white": null,
+      "mate_white": 9,
+      "depth": 26,
+      "nodes": 500138,
+      "line": "52. Rd4 Kg7 53. Rd8 Re2 54. c8=Q Rxf2+"
+    },
+    {
+      "diagram": 3,
+      "fen": "r7/p2r1pp1/2Pk3p/8/8/6P1/P6P/1RR4K w - - 0 38",
+      "cp_white": 836,
+      "mate_white": null,
+      "depth": 21,
+      "nodes": 500460,
+      "line": "38. cxd7 Kxd7 39. Re1 Rd8 40. Rb7+ Kc6"
+    },
+    {
+      "diagram": 4,
+      "fen": "6rk/p3R1pp/6R1/8/3r3P/8/P6K/8 w - - 0 33",
+      "cp_white": -290,
+      "mate_white": null,
+      "depth": 17,
+      "nodes": 500539,
+      "line": "33. Ra6 Rxh4+ 34. Kg3 Rh5 35. Raxa7 Rg5+"
+    },
+    {
+      "diagram": 5,
+      "fen": "8/5ppk/7p/1pr5/p4K1P/5PP1/4R3/8 b - - 0 41",
+      "cp_white": -814,
+      "mate_white": null,
+      "depth": 20,
+      "nodes": 500337,
+      "line": "41...b4 42. Ra2 Ra5 43. Ke3 b3 44. Rxa4"
+    },
+    {
+      "diagram": 6,
+      "fen": "8/7p/1kp3p1/ppr2p2/5K1P/8/P3RPP1/8 w - - 0 36",
+      "cp_white": -527,
+      "mate_white": null,
+      "depth": 18,
+      "nodes": 500373,
+      "line": "36. Kg5 Rd5 37. f4 b4 38. h5 gxh5"
+    },
+    {
+      "diagram": 7,
+      "fen": "5R2/2r2ppk/P7/8/7P/4P3/7P/R5K1 b - - 0 37",
+      "cp_white": 942,
+      "mate_white": null,
+      "depth": 21,
+      "nodes": 500528,
+      "line": "37...Ra7 38. Rb8 Kg6 39. Rb7 Ra8 40. a7"
+    },
+    {
+      "diagram": 8,
+      "fen": "8/3k4/1p2p3/3pP2p/pp6/5r2/P1R2P2/3K4 b - - 0 45",
+      "cp_white": -740,
+      "mate_white": null,
+      "depth": 21,
+      "nodes": 500108,
+      "line": "45...h4 46. Rb2 h3 47. Rxb4 Rxf2 48. Rxb6"
+    },
+    {
+      "diagram": 9,
+      "fen": "r6k/8/7p/3p4/r3p1pP/4P1P1/6K1/3R4 w - - 0 64",
+      "cp_white": -845,
+      "mate_white": null,
+      "depth": 19,
+      "nodes": 500425,
+      "line": "64. Rd2 Ra1 65. h5 d4 66. exd4 e3"
+    },
+    {
+      "diagram": 10,
+      "fen": "2rr4/6pk/1pR2p2/pP1P4/2P5/5pP1/5P2/R5K1 w - - 0 38",
+      "cp_white": 378,
+      "mate_white": null,
+      "depth": 19,
+      "nodes": 500555,
+      "line": "38. Ra3 Kg6 39. Rxf3 Kf7 40. Rc3 Rb8"
+    },
+    {
+      "diagram": 11,
+      "fen": "8/RR3p2/4k3/3p2P1/2pP1K2/2P1P3/8/1r6 b - - 0 52",
+      "cp_white": 817,
+      "mate_white": null,
+      "depth": 26,
+      "nodes": 500122,
+      "line": "52...Rf1+ 53. Kg3 Rg1+ 54. Kf3 Rh1 55. e4"
+    },
+    {
+      "diagram": 12,
+      "fen": "r4k1r/1p3ppp/1pp5/8/3P2P1/P3Pp1P/1P1K1P2/1R5R w - - 0 18",
+      "cp_white": 241,
+      "mate_white": null,
+      "depth": 19,
+      "nodes": 500638,
+      "line": "18. h4 f6"
+    },
+    {
+      "diagram": 13,
+      "fen": "8/4k2r/3p4/3P1RP1/p1p4p/2P4K/1P5P/8 w - - 0 39",
+      "cp_white": 731,
+      "mate_white": null,
+      "depth": 24,
+      "nodes": 500076,
+      "line": "39. Kg4 Rg7 40. h3 Kd7 41. Rf4 Re7"
+    },
+    {
+      "diagram": 14,
+      "fen": "2r2k2/5p1p/4p2p/1R6/3p4/6P1/5P2/3R1K2 b - - 0 38",
+      "cp_white": 628,
+      "mate_white": null,
+      "depth": 21,
+      "nodes": 500546,
+      "line": "38...Rd8 39. Re5 Kg7 40. Re4 d3 41. Re3"
+    },
+    {
+      "diagram": 15,
+      "fen": "7r/6k1/8/3p4/Pp4p1/1P3PP1/7r/3R1K2 b - - 0 44",
+      "cp_white": null,
+      "mate_white": -5,
+      "depth": 58,
+      "nodes": 500491,
+      "line": "44...Ra2 45. Kg1 gxf3 46. Rd2 Rxd2 47. g4"
+    },
+    {
+      "diagram": 16,
+      "fen": "1r4k1/1p4p1/5p1p/1PPPr3/pK4P1/P4R2/6P1/3R4 b - - 0 35",
+      "cp_white": 542,
+      "mate_white": null,
+      "depth": 19,
+      "nodes": 500416,
+      "line": "35...Kf7 36. Kxa4 Re4+ 37. Kb3 Ra8 38. Ra1"
+    },
+    {
+      "diagram": 17,
+      "fen": "8/1p6/5r2/p1P1k3/P7/1P2P3/4K2p/5R2 b - - 0 68",
+      "cp_white": null,
+      "mate_white": -7,
+      "depth": 46,
+      "nodes": 500389,
+      "line": "68...Rxf1 69. Kxf1 h1=Q+ 70. Kf2 Ke4 71. Kg3"
+    },
+    {
+      "diagram": 18,
+      "fen": "8/8/4p2p/p5k1/1p2p1p1/1P2P1R1/1P2K3/2r5 w - - 0 58",
+      "cp_white": -886,
+      "mate_white": null,
+      "depth": 21,
+      "nodes": 500240,
+      "line": "58. Kd2 Rb1 59. Kc2 Rf1 60. Rg2 h5"
+    },
+    {
+      "diagram": 19,
+      "fen": "r7/p1R2pk1/5p2/2p1p2p/2P1P2P/1PP2PP1/2K5/8 b - - 0 43",
+      "cp_white": 598,
+      "mate_white": null,
+      "depth": 19,
+      "nodes": 500433,
+      "line": "43...Rg8 44. Rxc5 Kh6 45. Rd5 Rxg3 46. c5"
+    },
+    {
+      "diagram": 20,
+      "fen": "8/pp1r1p1p/7k/8/4PP2/1P3P2/P1R2KP1/8 b - - 0 33",
+      "cp_white": 594,
+      "mate_white": null,
+      "depth": 20,
+      "nodes": 500367,
+      "line": "33...Kg6 34. f5+ Kg5 35. Ke3 h5 36. Rc8"
+    }
+  ]
+}
