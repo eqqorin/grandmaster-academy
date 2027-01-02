@@ -3,7 +3,7 @@ import { eligible, probe, cachedOutcomes } from './syzygy.js';
 
 
 // Keep the live review and opt-in contribution API independent of practice.
-export { evaluatePosition, submitEvaluation, searchLines } from './variationSearch.js';
+export { evaluatePosition, submitEvaluation, searchLines, searchBoardMate } from './variationSearch.js';
 import { GMA } from './release.js';
 export { GMA };
 const UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;

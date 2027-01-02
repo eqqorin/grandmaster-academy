@@ -1,7 +1,7 @@
 // Share the site's queued Worker, visibility handling and mobile limits.
 import '../../crownforge.js';
 import {legalPosition} from '../../engine140.js';
-import {analysisInfo, verifyGroup} from './variations.js';
+import {analysisInfo, isMateFinish, verifyGroup} from './variations.js';
 
 const clamp = (n, min, max, fallback) =>
   Number.isFinite(+n) ? Math.max(min, Math.min(max, Math.trunc(+n))) : fallback;
@@ -32,14 +32,36 @@ export async function submitEvaluation(result, contribute) {
 
 // Rich API for the existing variation browser. Never pair a bestmove with a
 // different PV or combine alternatives emitted at different depths.
-export async function searchLines(fen, {
+export function searchLines(fen, options) {
+  return runSearch(fen, options);
+}
+
+// Only the analysis board follows its quick evaluation with a timed mate
+// search. Ten plies cover mate in five even when the defender moves first.
+export async function searchBoardMate(fen, {count = 1, signal, workerFactory} = {}) {
+  const options = {count, signal, workerFactory, timeout: 10000};
+  // Try an equal-depth set first. The node limit selects ranked_variations
+  // even with a single line. A focused search can then go deeper on busy boards.
+  const ranked = await runSearch(fen, options, 'ranked');
+  if (ranked.timedOut || ranked.terminal) return null;
+  if (boardMate(ranked.lines[0])) return ranked;
+  if (ranked.complete) return null;
+  const best = await runSearch(fen, {...options, count: 1}, 'single');
+  return !best.timedOut && boardMate(best.lines[0]) ? best : null;
+}
+
+function boardMate(line) {
+  return isMateFinish(line) && Math.abs(line.value) <= 5;
+}
+
+async function runSearch(fen, {
   depth = 12, count = 3, full = false, review, signal, onProgress, timeout = 90000,
   workerFactory = url => globalThis.gmCrownforge.open(url)
-} = {}) {
+} = {}, scan) {
   if (signal?.aborted) throw stopped();
   const position = legalPosition(fen);
   const canonical = position.fen();
-  const target = globalThis.gmCrownforge.depth(clamp(depth, 1, 6, 4));
+  const target = scan ? 10 : globalThis.gmCrownforge.depth(clamp(depth, 1, 6, 4));
   const engine = 'Crownforge';
   const metadata = {fen: canonical, engine, requestedDepth: target};
   if (position.isGameOver()) {
@@ -150,7 +172,9 @@ export async function searchLines(fen, {
         if (line === 'readyok') {
           phase = 'search';
           send(root);
-          send('go depth ' + target);
+          const limits = scan === 'ranked' ? ' movetime 700 nodes 8000000'
+            : scan === 'single' ? ' movetime 2600 mate 5' : '';
+          send('go depth ' + target + limits);
         }
         return;
       }

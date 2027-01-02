@@ -60,6 +60,43 @@ module.exports=async function lines123(browser,baseURL,width){
     await top.click();
     assert.equal(await find("#turn66").innerText(),"Checkmate");
     assert.ok(new Chess(await find("#fen66").inputValue()).isCheckmate());
+    // Test exact distances in quiet positions and follow a tactical mate
+    // through every reply. The deeper line can replace the initial evaluation.
+    async function checkMate(fen,distance,side="White"){
+      const game=new Chess(fen);
+      const expected=side+" mates in "+distance;
+      await top.locator("strong").filter({hasText:expected}).waitFor({timeout:20000});
+      assert.equal(await top.locator("strong").innerText(),expected);
+      const san=(await top.locator("span").innerText()).split(/\s+/);
+      assert.equal(san.length,2*distance-(game.turn()===side[0].toLowerCase()?1:0));
+      for(const move of san)game.move(move,{strict:true});
+      assert.ok(game.isCheckmate());
+      assert.equal(game.turn(),side==="White"?"b":"w");
+    }
+    for(const [fen,distance,side] of [
+      ["7k/8/5K2/8/8/8/8/5Q2 w - - 0 1",2],
+      ["7k/8/8/5K2/8/8/8/5Q2 w - - 0 1",3],
+      ["7k/8/8/8/5K2/8/8/5Q2 w - - 0 1",4],
+      ["7k/8/8/8/8/5K2/8/5Q2 w - - 0 1",5],
+      ["7k/8/8/8/8/5K2/P7/5Q2 w - - 0 1",5],
+      ["r7/8/8/5k2/8/8/8/7K b - - 0 1",5,"Black"],
+      ["7k/8/8/8/8/8/5K2/6Q1 b - - 1 1",5],
+    ]){
+      await find("#fen66").fill(fen);
+      await find("#load66").click();
+      await checkMate(fen,distance,side);
+      await lines("#insight66 .engineLine123",new Chess(fen));
+    }
+    await find("#analysisLines123").selectOption("1");
+    await find("#fen66").fill("5rk1/6pp/8/4Q1N1/8/8/8/6K1 w - - 0 1");
+    await find("#load66").click();
+    for(const distance of [5,4,4,3,3,2,2,1,1]){
+      await checkMate(await find("#fen66").inputValue(),distance);
+      await top.click();
+    }
+    assert.equal(await find("#turn66").innerText(),"Checkmate");
+    assert.match(await find("#insight66").innerText(),/White wins/);
+    await find("#analysisLines123").selectOption("10");
     const constrained=new Chess("7k/8/5K2/8/8/8/8/R7 b - - 0 1");
     await find("#fen66").fill(constrained.fen());
     await find("#load66").click();
@@ -76,6 +113,6 @@ module.exports=async function lines123(browser,baseURL,width){
     if(!await find("#alts84").evaluate(el=>el.open))await find("#alts84 summary").click();
     await lines("#alts84 > div > p",new Chess());
     assert.deepEqual(errors,[]);
-    console.log("Crownforge showed Qg8#, ten distinct lines on the board and in review, and two in the constrained position",width);
+    console.log("Crownforge showed mates in 1–5, ten distinct lines on the board and in review, and two in the constrained position",width);
   }finally{await ctx.close();}
 };
