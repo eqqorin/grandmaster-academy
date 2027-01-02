@@ -1,4 +1,5 @@
-import './crownforge.js';
+import { searchLines } from "./src/engine/engineAdapter.js";
+import { scoreLabel } from "./src/engine/variations.js";
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
 import { installPgn123, parsePgn123, readPgn123, splitPgn123 } from "./pgn123.js?v=123";
@@ -43,8 +44,7 @@ let active = "",
   flipped = false,
   selection = "",
   revision = 0,
-  engine,
-  engineTimer,
+  boardSearch,
   table,
   editor = expand(start),
   ink = "K",
@@ -160,9 +160,8 @@ function setTool(tool, fen) {
   }
 }
 function stopBoardEngine() {
-  clearTimeout(engineTimer);
-  engine?.terminate();
-  engine = null;
+  boardSearch?.abort();
+  boardSearch = null;
 }
 function visit(id) {
   if(id==="scanner"||id==="chessClock")loadTool(id);
@@ -570,7 +569,7 @@ function render() {
       });
   }
 }
-function analyze(rev) {
+async function analyze(rev) {
   const heading=add(info,"div","");
   heading.className="engineHeading123";
   add(heading,"h3","Crownforge");
@@ -589,110 +588,50 @@ function analyze(rev) {
   const out=add(info,"p","");
   if(game.isGameOver()){out.textContent="Game over";return;}
   if(window.inMatch){out.textContent="Analysis pauses during live play.";return;}
-  const fen=game.fen(), legal=game.moves({verbose:true});
-  const count=Math.min(Number(lines.value)||1,legal.length);
+  const fen=game.fen(),turn=game.turn(),count=Number(lines.value)||1;
   const panel=add(info,"div","");
   panel.className="engineOptions123";
-  const status=add(info,"small","Depth 4 · Scores favor White when positive.");
-  out.textContent="Loading Crownforge…";
-  let w, identified=false, configured=false, searching=false;
-  const candidates=[];
+  const status=add(info,"small","Positive scores favor White.");
+  out.textContent="Evaluating…";
+  const controller=new AbortController();
+  boardSearch=controller;
+  const current=()=>rev===revision&&active==="analysisBoard"&&!window.inMatch;
   function failure(timedOut=false){
-    if(w && engine!==w)return;
-    stopBoardEngine();
-    if(rev!==revision||window.inMatch)return;
     out.textContent=timedOut?"Crownforge timed out. ":"Crownforge unavailable. ";
-    button(out,"Retry analysis",()=>{
-      if(rev===revision&&active==="analysisBoard"&&!window.inMatch)render();
-    });
-  }
-  function show(){
-    if(rev!==revision||window.inMatch)return;
-    const seen=new Set();
-    const fragment=document.createDocumentFragment();
-    for(const line of candidates){
-      if(!line||seen.has(line.moves[0]))continue;
-      const move=legal.find(m=>m.lan===line.moves[0]);
-      if(!move)continue;
-      const position=new Chess(fen),san=[];
-      for(const u of line.moves){
-        try{san.push(position.move(u).san);}catch{break;}
-      }
-      if(!san.length)continue;
-      seen.add(move.lan);
-      const row=button(fragment,"",()=>{
-        if(rev===revision&&active==="analysisBoard"&&!window.inMatch)play(move);
-      });
-      row.className="engineLine123";
-      row.dataset.move=move.lan;
-      row.setAttribute("aria-label","Play "+move.san+" · "+line.score+" · "+san.join(" "));
-      add(row,"strong",line.score);
-      row.append(" ");
-      add(row,"span",san.join(" "));
-    }
-    if(!seen.size)return failure();
-    panel.replaceChildren(fragment);
-    out.hidden=true;
-    status.textContent="Depth 4 · "+seen.size+(seen.size===1?" line":" lines")+
-      (count<Number(lines.value)?" available":"")+
-      " · Positive scores favor White. Select a line to play its first move.";
+    button(out,"Retry analysis",()=>{if(current())render()});
   }
   try {
-    w=engine=gmCrownforge.open(new URL("./src/engine/uciWorker.js",import.meta.url));
-  } catch { return failure(); }
-  engineTimer=setTimeout(()=>failure(true),60000);
-  w.onerror=w.onmessageerror=()=>failure();
-  w.onmessage=e=>{
-    if(engine!==w)return;
-    if(rev!==revision||window.inMatch||active!=="analysisBoard")return stopBoardEngine();
-    const s=String(e.data).trim();
-    if(s.startsWith("id name ")){
-      if(s!=="id name Crownforge WASM")return failure();
-      identified=true;
-      return;
+    // The shared search verifies all lines against bestmove. A mate in one
+    // can finish before depth 4, so display the returned depth.
+    const result=await searchLines(fen,{depth:4,count,signal:controller.signal,timeout:60000});
+    if(!current()||controller.signal.aborted)return;
+    if(!result.complete)return failure(result.timedOut);
+    const fragment=document.createDocumentFragment(),legal=game.moves({verbose:true});
+    for(const line of result.lines){
+      const move=legal.find(m=>m.lan===line.pv[0]);
+      if(!move)return failure();
+      const san=line.san.slice(0,6).join(" ");
+      // Only numeric scores use White's perspective. Mate labels name the winner.
+      const score=scoreLabel(line.kind==="cp"&&turn==="b"?{...line,value:-line.value}:line,turn);
+      const row=button(fragment,"",()=>{if(current())play(move)});
+      row.className="engineLine123";
+      row.dataset.move=move.lan;
+      row.setAttribute("aria-label","Play "+move.san+" · "+score+" · "+san);
+      add(row,"strong",score);
+      row.append(" ");
+      add(row,"span",san);
     }
-    if(s==="uciok"){
-      if(!identified||configured)return failure();
-      configured=true;
-      w.postMessage("setoption name Skill Level value 20");
-      w.postMessage("setoption name MultiPV value "+count);
-      w.postMessage("isready");
-      return;
-    }
-    if(s==="readyok"){
-      if(!configured||searching)return failure();
-      searching=true;
-      clearTimeout(engineTimer);
-      engineTimer=setTimeout(()=>failure(true),60000);
-      out.textContent="Evaluating…";
-      w.postMessage("position fen "+fen);
-      w.postMessage("go depth 4");
-      return;
-    }
-    if(!searching)return;
-    if(s.startsWith("bestmove ")){
-      if(candidates[0]?.moves[0]!==s.split(/\s+/)[1])return failure();
-      show();
-      stopBoardEngine();
-      return;
-    }
-    if(!s.startsWith("info ")||/lowerbound|upperbound/.test(s))return;
-    const m=s.match(/score (cp|mate) (-?\d+).*? pv (.+)/);
-    if(!m)return;
-    const rank=Number(s.match(/multipv (\d+)/)?.[1]||1);
-    if(rank<1||rank>count)return;
-    const score=Number(m[2])*(game.turn()==="w"?1:-1);
-    const display=m[1]==="mate"?(score>0?"White":"Black")+" mates in "+Math.abs(score):
-      (score>0?"+":"")+(score/100).toFixed(2);
-    const depth=Number(s.match(/\bdepth (\d+)/)?.[1]||0);
-    const moves=m[3].trim().split(/\s+/).slice(0,6);
-    if(depth===4)candidates[rank-1]={score:display,moves};
-    if(rank===1){
-      const first=legal.find(move=>move.lan===moves[0]);
-      out.textContent="Depth "+depth+" / 4 · "+display+(first?" · "+first.san:"");
-    }
-  };
-  try { w.postMessage("uci"); } catch { failure(); }
+    panel.replaceChildren(fragment);
+    out.hidden=true;
+    const shown=result.lines.length;
+    status.textContent="Depth "+result.depth+" · "+shown+(shown===1?" line":" lines")+
+      (shown<count?" available":"")+
+      " · Positive scores favor White. Select a line to play its first move.";
+  } catch(error) {
+    if(current()&&!controller.signal.aborted)failure(/timed out/i.test(error.message));
+  } finally {
+    if(boardSearch===controller)boardSearch=null;
+  }
 }
 // Extend a line without sharing mutable analysis nodes between boards.
 function extend350(source,moves) {

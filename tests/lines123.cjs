@@ -1,4 +1,4 @@
-// Exercise the bundled Stockfish worker as a guest. No synthetic engine output.
+// Exercise the bundled Crownforge worker as a guest. No synthetic engine output.
 const assert=require("node:assert/strict");
 
 module.exports=async function lines123(browser,baseURL,width){
@@ -49,6 +49,17 @@ module.exports=async function lines123(browser,baseURL,width){
     await find("#analysisLines123").selectOption("10");
     assert.equal(await find("#pv84").inputValue(),"10");
     await lines("#insight66 .engineLine123",new Chess());
+    const mate=new Chess("rnbQ4/ppp4k/7p/5pp1/2B5/5N2/PPPN1PPP/R3K2R w KQ - 1 18");
+    await find("#fen66").fill(mate.fen());
+    await find("#load66").click();
+    await lines("#insight66 .engineLine123",mate);
+    const top=find("#insight66 .engineLine123").first();
+    assert.equal(await top.locator("strong").innerText(),"White mates in 1");
+    assert.equal(await top.locator("span").innerText(),"Qg8#");
+    assert.match(await find("#insight66 small").innerText(),/^Depth 1 · 10 lines/);
+    await top.click();
+    assert.equal(await find("#turn66").innerText(),"Checkmate");
+    assert.ok(new Chess(await find("#fen66").inputValue()).isCheckmate());
     const constrained=new Chess("7k/8/5K2/8/8/8/8/R7 b - - 0 1");
     await find("#fen66").fill(constrained.fen());
     await find("#load66").click();
@@ -65,6 +76,6 @@ module.exports=async function lines123(browser,baseURL,width){
     if(!await find("#alts84").evaluate(el=>el.open))await find("#alts84 summary").click();
     await lines("#alts84 > div > p",new Chess());
     assert.deepEqual(errors,[]);
-    console.log("Stockfish supplied ten distinct lines on the board and in review, two in the constrained position",width);
+    console.log("Crownforge showed Qg8#, ten distinct lines on the board and in review, and two in the constrained position",width);
   }finally{await ctx.close();}
 };
