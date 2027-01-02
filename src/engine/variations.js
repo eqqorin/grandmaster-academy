@@ -34,6 +34,13 @@ export function verifyGroup(fen,rows,count){
     return {depth,lines};
   }catch{return null}
 }
+// verifyGroup replays each move legally. Check the engine's signed distance
+// against that replay before displaying a mating line on the board.
+export function isMateFinish(line){
+  return line?.kind==='mate' && line.value!==0 &&
+    line.san.length===2*Math.abs(line.value)-(line.value>0?1:0) &&
+    line.san.at(-1).endsWith('#');
+}
 export function scoreLabel(line,turn){
   const us=turn==='w'?'White':'Black',them=turn==='w'?'Black':'White';
   if(line.kind==='mate')return line.value>0?us+' mates in '+line.value:

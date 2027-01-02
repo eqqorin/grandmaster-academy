@@ -1,5 +1,5 @@
-import { searchLines } from "./src/engine/engineAdapter.js";
-import { scoreLabel } from "./src/engine/variations.js";
+import { searchLines, searchBoardMate } from "./src/engine/engineAdapter.js";
+import { scoreLabel, isMateFinish } from "./src/engine/variations.js";
 import { openings } from "./library-data.js?v=76";
 import { Chess } from "./assets/chess.mjs";
 import { installPgn123, parsePgn123, readPgn123, splitPgn123 } from "./pgn123.js?v=123";
@@ -586,7 +586,10 @@ async function analyze(rev) {
     el("analysisLines123")?.focus({preventScroll:true});
   };
   const out=add(info,"p","");
-  if(game.isGameOver()){out.textContent="Game over";return;}
+  if(game.isGameOver()){
+    out.textContent=game.isCheckmate()?"Checkmate · "+(game.turn()==="w"?"Black":"White")+" wins":"Game over";
+    return;
+  }
   if(window.inMatch){out.textContent="Analysis pauses during live play.";return;}
   const fen=game.fen(),turn=game.turn(),count=Number(lines.value)||1;
   const panel=add(info,"div","");
@@ -600,17 +603,18 @@ async function analyze(rev) {
     out.textContent=timedOut?"Crownforge timed out. ":"Crownforge unavailable. ";
     button(out,"Retry analysis",()=>{if(current())render()});
   }
-  try {
-    // The shared search verifies all lines against bestmove. A mate in one
-    // can finish before depth 4, so display the returned depth.
-    const result=await searchLines(fen,{depth:4,count,signal:controller.signal,timeout:60000});
-    if(!current()||controller.signal.aborted)return;
-    if(!result.complete)return failure(result.timedOut);
-    const fragment=document.createDocumentFragment(),legal=game.moves({verbose:true});
-    for(const line of result.lines){
+  const legal=game.moves({verbose:true});
+  function show(result,preview){
+    const fragment=document.createDocumentFragment();
+    const top=result.lines[0];
+    // A focused mate search can overturn the quick ranking. Keep other
+    // buttons distinct and identify their original depth separately.
+    const alternatives=preview && result.lines.length===1 && preview.lines.length>1
+      ? preview.lines.filter(line=>line.pv[0]!==top.pv[0]).slice(0,preview.lines.length-1) : [];
+    for(const line of [...result.lines,...alternatives]){
       const move=legal.find(m=>m.lan===line.pv[0]);
-      if(!move)return failure();
-      const san=line.san.slice(0,6).join(" ");
+      if(!move || (line.kind==="mate"&&!isMateFinish(line)))continue;
+      const san=(line.kind==="mate"?line.san:line.san.slice(0,6)).join(" ");
       // Only numeric scores use White's perspective. Mate labels name the winner.
       const score=scoreLabel(line.kind==="cp"&&turn==="b"?{...line,value:-line.value}:line,turn);
       const row=button(fragment,"",()=>{if(current())play(move)});
@@ -621,12 +625,30 @@ async function analyze(rev) {
       row.append(" ");
       add(row,"span",san);
     }
+    const shown=fragment.childElementCount;
+    if(!shown)return false;
     panel.replaceChildren(fragment);
     out.hidden=true;
-    const shown=result.lines.length;
-    status.textContent="Depth "+result.depth+" · "+shown+(shown===1?" line":" lines")+
+    const depth=alternatives.length?"Mate at depth "+result.depth+" · Alternatives at depth "+preview.depth:
+      "Depth "+result.depth;
+    status.textContent=depth+" · "+shown+(shown===1?" line":" lines")+
       (shown<count?" available":"")+
       " · Positive scores favor White. Select a line to play its first move.";
+    return true;
+  }
+  const options={count,signal:controller.signal};
+  try {
+    const quick=await searchLines(fen,{...options,depth:4,timeout:60000});
+    if(!current()||controller.signal.aborted)return;
+    if(!quick.complete)return failure(quick.timedOut);
+    if(!show(quick))return failure();
+    if(isMateFinish(quick.lines[0]))return;
+    const summary=status.textContent;
+    status.textContent="Checking for mate in up to 5 moves…";
+    // The quick lines stay playable even if the extra search is interrupted.
+    const mate=await searchBoardMate(fen,options).catch(()=>null);
+    if(!current()||controller.signal.aborted)return;
+    if(!mate||!show(mate,quick))status.textContent=summary;
   } catch(error) {
     if(current()&&!controller.signal.aborted)failure(/timed out/i.test(error.message));
   } finally {

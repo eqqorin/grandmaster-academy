@@ -1,6 +1,7 @@
 // The same command processor powers the public boards and the private
 // postgame scanner. All scores are from the root player's perspective.
 import { Chess } from '../../assets/chess.mjs';
+import { bareKingMate } from './bareKing.js';
 import { ranked_variations, play_position } from './wasm/gma_engine.js';
 
 export function protocol(send) {
@@ -36,7 +37,15 @@ export function protocol(send) {
       const limit = number(line,'nodes',8000000,8000000);
       const forced = line.split(' searchmoves ')[1]?.split(' ');
       if (!forced && count === 1 && line.includes('movetime') && !line.includes('nodes')) {
-        const r = play_position(fen, history, depth, ms, skill < 20 ? 800 + 100*skill : undefined, false,
+        // Board-only mate probe. Keep the proof and WASM fallback within
+        // the same clock. Practice, full games and history searches are unchanged.
+        let proof, remaining = ms;
+        if (skill === 20 && !history.length && depth === 10 && line.endsWith(' mate 5')) {
+          const started = performance.now();
+          proof = bareKingMate(game, Math.min(900, ms / 2));
+          remaining = Math.max(1, ms - Math.floor(performance.now() - started));
+        }
+        const r = proof ?? play_position(fen, history, depth, remaining, skill < 20 ? 800 + 100*skill : undefined, false,
           Math.floor(Math.random()*4294967296));
         if (r.bestMove) send('info depth '+r.depth+' multipv 1 score '+
           (r.mateIn == null ? 'cp '+r.scoreCp : 'mate '+r.mateIn)+' nodes '+r.nodes+' pv '+r.pv.join(' '));
