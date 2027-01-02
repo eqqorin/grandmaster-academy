@@ -165,8 +165,9 @@ export function mountCoach({sheet,rows,rating,active,walk,pause,side,depth,short
     jump.setAttribute('aria-label','Review with '+name.textContent);
     explanation.textContent=guidance(r,prefs.style,view,step);
     moves.replaceChildren();
-    put(moves,'span','Best line');
-    r.line.slice(0,6).forEach((san,k)=>{
+    const winner=(r.bestMate>0)===(r.side==='w')?'White':'Black';
+    put(moves,'span',r.bestMate?winner+' mates in '+Math.abs(r.bestMate)+' · Best line':'Best line');
+    (r.bestMate?r.line:r.line.slice(0,6)).forEach((san,k)=>{
       const b=button(moves,san,()=>{if(valid())walk(index,k)});
       b.setAttribute('aria-label','Show line step '+(k+1)+', '+san);
       if(view==='best'&&k===Math.max(0,step))b.setAttribute('aria-current','step');

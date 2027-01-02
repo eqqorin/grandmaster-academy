@@ -20,7 +20,7 @@
   let worker,
     run = 0,
     rows = [],
-    ChessRules,
+    ChessRules, mateStatus,
     chosen = -1,
     branch = -1,
     mode = "played",
@@ -674,6 +674,8 @@
       E("reviewPosition").textContent=r.number+" "+r.san+" · "+m.san;
       E("reason70").textContent="Engine continuation after your move. Select Played to return.";
     }
+    const outcome = mateStatus(r,mode,branch,g);
+    if (outcome) E("reviewPosition").textContent += " · " + outcome;
     lens?.describe(chosen,mode,branch);
     E("analysis70").dataset.grade = best ? "Best" : r.label || "";
     E("line70").hidden = pending;
@@ -1078,9 +1080,10 @@
     E("reviewStop").hidden = E("reviewStop").disabled = false;
     try {
       status("Opening game…");
-      const [{Chess},{reviewRoot,reviewCollector},{grade266},ui]=await reviewModules();
+      const [{Chess},{reviewRoot,reviewCollector,mateStatus:describeMate},{grade266},ui]=await reviewModules();
       if (token !== run) return;
       ChessRules = Chess;
+      mateStatus = describeMate;
       mountComparison266=ui.mountComparison266;
       const game = new Chess();
       if (E("reviewPGN").value.length > 100000)
@@ -1091,7 +1094,7 @@
       let moves = game.history({ verbose: true });
       if (!moves.length) throw Error("Paste a PGN containing moves first.");
       if (moves.length > 600) throw Error("Review supports up to 600 half-moves.");
-      const cacheID=JSON.stringify(["analysis266","crownforge-v1-d4",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+      const cacheID=JSON.stringify(["analysis266","crownforge-review-mate",analyzedEngine,moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
       const hit=cache().find(c=>c?.id===cacheID&&c.rows?.length===moves.length&&
         c.rows.every((r,i)=>r?.label && r.played===moves[i].lan && r.fen===moves[i].before));
       if(hit){
@@ -1176,16 +1179,16 @@
       const theory=await catalog;
       if(!active())return;
 
-      async function evaluate(fen, root, forced = "") {
-        try { return await search(fen,root,forced); }
+      async function evaluate(fen, root, forced = "", expectedDepth = Number(analyzedDepth)) {
+        try { return await search(fen,root,forced,expectedDepth); }
         catch(error){
           await recover(error);
           if(!active())throw Error("Review stopped.");
-          return search(fen,root,forced);
+          return search(fen,root,forced,expectedDepth);
         }
       }
-      async function search(fen,root,forced){
-        const collector=reviewCollector(fen,Number(analyzedDepth),Number(analyzedPV),forced);
+      async function search(fen,root,forced,expectedDepth){
+        const collector=reviewCollector(fen,expectedDepth,Number(analyzedPV),forced);
         const target=collector.count;
         if(size!==target){
           w.postMessage("setoption name MultiPV value "+target);
@@ -1207,7 +1210,9 @@
         const root=reviewRoot(initialFen,past);
         let prev = await evaluate(m.before,root);
         if (!active()) return;
-        let next = played === prev.u ? prev : await evaluate(m.before,root,played);
+        // A verified mate in one ends the whole ranked search at depth 1.
+        // Collect the played move from that same cached iteration.
+        let next = played === prev.u ? prev : await evaluate(m.before,root,played,prev.depth);
         if (!active()) return;
         let loss = Math.max(0, prev.score - next.score),
           book = loss<0.65 && i<theory.length && !m.san.endsWith("#") && !(prev.mate>0);
@@ -1287,6 +1292,7 @@
           turn,
           side: m.color,
           reason,
+          bestMate: prev.mate, playedMate: next.mate,
           line: variation,
           candidates:prev.lines,refutation,
           beforeText: scoreText(
@@ -1319,7 +1325,7 @@
     const moves=position.history({verbose:true});
     if(!moves.length||moves.length>600)throw Error("Review unavailable");
     const analyzedDepth=effectiveDepth(), analyzedPV=E("pv84").value||"1";
-    const id=JSON.stringify(["analysis266","crownforge-v1-d4","Crownforge",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
+    const id=JSON.stringify(["analysis266","crownforge-review-mate","Crownforge",moves[0].before,moves.map(m=>m.lan),analyzedDepth,analyzedPV]);
     const [{Chess},{reviewRoot,reviewCollector},{grade266},{counts266}]=await reviewModules();
     if(!active())return;
     const hit=cache().find(c=>c?.id===id&&c.rows?.length===moves.length&&
