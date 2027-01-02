@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Chess} from '../assets/chess.mjs';
-import {reviewRoot,reviewCollector} from '../review145.js';
+import {readFileSync} from 'node:fs';
+import {initSync} from '../src/engine/wasm/gma_engine.js';
+import {protocol} from '../src/engine/uci.js';
+import {mateStatus,reviewRoot,reviewCollector} from '../review145.js';
 const start=new Chess().fen();
 const a='info depth 8 multipv 1 score cp 42 pv e2e4 e7e5',b='info depth 8 multipv 2 score cp 30 pv d2d4 d7d5';
 test('complete exact-depth groups are verified before becoming completed review rows',()=>{
@@ -74,4 +77,49 @@ test('UCI lines preserve castling, en passant, both colors and all promotions',(
     r.observe('info depth 8 score cp 0 pv '+move);
     assert.throws(()=>r.finish('bestmove '+move,true),/complete, verified/);
   }
+});
+
+test('Crownforge review counts down a real forced line and names the winner',()=>{
+  initSync({module:readFileSync(new URL('../src/engine/wasm/gma_engine_bg.wasm',import.meta.url))});
+  let collector, result;
+  const send=protocol(message=>{
+    if(collector.observe(message))result=collector.finish(message,true);
+  });
+  function search(game,forced='',expected=4){
+    collector=reviewCollector(game.fen(),expected,1,forced);
+    send('position fen '+game.fen());
+    send('go depth 4'+(forced?' searchmoves '+forced:''));
+    return result;
+  }
+  const game=new Chess('7k/8/5K2/8/8/8/8/5Q2 w - - 0 1');
+  const top=search(game);
+  assert.equal(top.mate,2);
+  const row={side:'w',bestMate:top.mate,playedMate:top.mate};
+  assert.equal(mateStatus(row,'before',-1,game),'White mates in 2');
+  const labels=top.variation.map((san,i)=>{
+    game.move(san);
+    return mateStatus(row,'best',i,game);
+  });
+  assert.deepEqual(labels,['White mates in 1','White mates in 1','Checkmate · White wins']);
+  const missed=new Chess('7k/5Q2/6K1/8/8/8/8/8 w - - 0 1');
+  const win=search(missed);
+  assert.equal(win.depth,1);
+  assert.equal(win.mate,1);
+  assert.throws(()=>search(missed,'f7f3'),/complete, verified/);
+  const played=search(missed,'f7f3',win.depth);
+  assert.equal(played.depth,win.depth);
+  assert.equal(played.mate,null);
+  missed.move(played.u);
+  assert.match(mateStatus({bestMate:win.mate,best:win.best},'played',-1,missed),/Missed mate in 1 with Q.*#/);
+});
+
+test('Black mate threat, played checkmate and stalemate are distinct',()=>{
+  const game=new Chess();
+  for(const move of ['f3','e5','g4'])game.move(move);
+  const row={side:'w',playedMate:-1};
+  assert.equal(mateStatus(row,'played',-1,game),'Black mates in 1');
+  game.move('Qh4#');
+  assert.equal(mateStatus(row,'reply',-1,game),'Checkmate · Black wins');
+  assert.equal(mateStatus({},'played',-1,game),'Checkmate · Black wins');
+  assert.equal(mateStatus(row,'played',-1,new Chess('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1')),'');
 });

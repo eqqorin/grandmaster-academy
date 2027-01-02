@@ -32,7 +32,7 @@ export function reviewCollector(fen,requestedDepth,requestedLines,forced=''){
     const top=group.lines[0];
     // Reuse only the fully verified top line. No replay of UCI text is
     // needed to label the first twelve plies of the displayed variation.
-    return {...(includeDisplay?{variation:top.san.slice(0,12),legalCount}:{}),
+    return {...(includeDisplay?{variation:top.kind==='mate'?top.san:top.san.slice(0,12),legalCount}:{}),
       score:top.kind==='mate'?Math.sign(top.value)*100:top.value/100,
       mate:top.kind==='mate'?top.value:null,best:top.san[0],u:best,pv:top.pv.join(' '),
       depth:group.depth,runner:count>1?{
@@ -40,6 +40,23 @@ export function reviewCollector(fen,requestedDepth,requestedLines,forced=''){
         score:group.lines[1].kind==='mate'?Math.sign(group.lines[1].value)*100:group.lines[1].value/100,
         mate:group.lines[1].kind==='mate'?group.lines[1].value:null
       }:null,
-      lines:count>1?group.lines.map(r=>r.san.slice(0,7).join(' ')):[]};
+      lines:count>1?group.lines.map(r=>(r.kind==='mate'?r.san:r.san.slice(0,7)).join(' ')):[]};
   }};
+}
+
+// Distances are signed from the original mover's perspective. Only moves
+// by the mating side consume a turn from its countdown.
+export function mateStatus(row, mode, branch, board) {
+  if (board.isCheckmate()) return 'Checkmate · ' + (board.turn()==='w'?'Black':'White') + ' wins';
+  if (mode==='played' && row.bestMate===1 && row.best?.endsWith('#')) {
+    return 'Missed mate in 1 with '+row.best;
+  }
+  const best = mode==='best' || mode==='before';
+  const mate = best ? row.bestMate : row.playedMate;
+  if (!mate || board.isDraw()) return '';
+  const plies = mode==='before' ? 0 : mode==='reply' ? 2 : Math.max(1,branch+1);
+  const left = Math.abs(mate) - (mate>0 ? Math.ceil(plies/2) : Math.floor(plies/2));
+  if (left<=0) return '';
+  const winner = (mate > 0) === (row.side === 'w') ? 'White' : 'Black';
+  return winner+' mates in '+left;
 }
