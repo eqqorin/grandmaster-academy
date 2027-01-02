@@ -1,0 +1,605 @@
+{
+  "source": "3a1f0d45eb04963e48fbce039f83c07026b69f55b7434254e41d59810a35393e",
+  "turns": 718,
+  "records": [
+    {
+      "round": 169,
+      "side": "w",
+      "count": 43,
+      "turns": [
+        {
+          "ply": 99,
+          "played": "h1g1",
+          "win": false,
+          "threat": {
+            "move": "e1c3",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 101,
+          "played": "g1g3",
+          "win": false,
+          "threat": {
+            "move": "c3g3",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 169,
+      "side": "b",
+      "count": 46,
+      "turns": [
+        {
+          "ply": 106,
+          "played": "h6h7",
+          "win": false,
+          "threat": {
+            "move": "h5h6",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 108,
+          "played": "h7g8",
+          "win": false,
+          "threat": {
+            "move": "f6g7",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 170,
+      "side": "b",
+      "count": 43,
+      "turns": [
+        {
+          "ply": 100,
+          "played": "f3b7",
+          "win": false,
+          "threat": {
+            "move": "c7b7",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 102,
+          "played": "g5g4",
+          "win": false,
+          "threat": {
+            "move": "b7b8",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 170,
+      "side": "w",
+      "count": 51,
+      "turns": [
+        {
+          "ply": 115,
+          "played": "e5d6",
+          "win": false,
+          "threat": {
+            "move": "f7e7",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 117,
+          "played": "d6c6",
+          "win": false,
+          "threat": {
+            "move": "e7c7",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 171,
+      "side": "w",
+      "count": 39,
+      "turns": [
+        {
+          "ply": 91,
+          "played": "g3h3",
+          "win": false,
+          "threat": {
+            "move": "h7h5",
+            "distance": 2
+          },
+          "safe": [
+            "g3f4",
+            "g3f3"
+          ]
+        },
+        {
+          "ply": 93,
+          "played": "f6a1",
+          "win": false,
+          "threat": {
+            "move": "g1g4",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": [
+        {
+          "ply": 89,
+          "fen": "6k1/p6p/4pBp1/2b2P2/8/8/5K1P/3q4 w - - 1 45",
+          "actual": "Kg3",
+          "reply": "Qg1+",
+          "tracked": false,
+          "byMove": [
+            [
+              "Bd4",
+              false
+            ],
+            [
+              "Kg3",
+              false
+            ],
+            [
+              "Kg2",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "round": 171,
+      "side": "b",
+      "count": 57,
+      "turns": [
+        {
+          "ply": 128,
+          "played": "d4c5",
+          "win": false,
+          "threat": {
+            "move": "d8d3",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 130,
+          "played": "c5b5",
+          "win": false,
+          "threat": {
+            "move": "d8d5",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 172,
+      "side": "b",
+      "count": 36,
+      "turns": [
+        {
+          "ply": 86,
+          "played": "g7g8",
+          "win": false,
+          "threat": {
+            "move": "f5f7",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 88,
+          "played": "g8h8",
+          "win": false,
+          "threat": {
+            "move": "e7e8",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 172,
+      "side": "w",
+      "count": 66,
+      "turns": [
+        {
+          "ply": 145,
+          "played": "d4f6",
+          "win": false,
+          "threat": {
+            "move": "g1g8",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 147,
+          "played": "f7e7",
+          "win": false,
+          "threat": {
+            "move": "g8e6",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 173,
+      "side": "w",
+      "count": 42,
+      "turns": [
+        {
+          "ply": 97,
+          "played": "d1d3",
+          "win": false,
+          "threat": {
+            "move": "e4d3",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 99,
+          "played": "h4h5",
+          "win": false,
+          "threat": {
+            "move": "e3f2",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": [
+        {
+          "ply": 95,
+          "fen": "8/7p/3p4/3P4/4pk2/4q2P/8/3R1K2 w - - 0 48",
+          "actual": "h4",
+          "reply": "Kg3",
+          "tracked": {
+            "move": "f4g3",
+            "distance": 3
+          },
+          "byMove": [
+            [
+              "h4",
+              true
+            ],
+            [
+              "Rd2",
+              true
+            ],
+            [
+              "Rd3",
+              false
+            ],
+            [
+              "Rd4",
+              true
+            ],
+            [
+              "Re1",
+              false
+            ],
+            [
+              "Rc1",
+              false
+            ],
+            [
+              "Rb1",
+              false
+            ],
+            [
+              "Ra1",
+              false
+            ],
+            [
+              "Kg2",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "round": 173,
+      "side": "b",
+      "count": 36,
+      "turns": [
+        {
+          "ply": 86,
+          "played": "d8c8",
+          "win": false,
+          "threat": {
+            "move": "d6d7",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 88,
+          "played": "g4g3",
+          "win": false,
+          "threat": {
+            "move": "f7e8",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 174,
+      "side": "b",
+      "count": 50,
+      "turns": [
+        {
+          "ply": 114,
+          "played": "e7d7",
+          "win": false,
+          "threat": {
+            "move": "c4c8",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 116,
+          "played": "d7e7",
+          "win": false,
+          "threat": {
+            "move": "c8e8",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 174,
+      "side": "w",
+      "count": 47,
+      "turns": [
+        {
+          "ply": 107,
+          "played": "c8g4",
+          "win": false,
+          "threat": {
+            "move": "c5c1",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 109,
+          "played": "g4d1",
+          "win": false,
+          "threat": {
+            "move": "c1d1",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 175,
+      "side": "w",
+      "count": 25,
+      "turns": [
+        {
+          "ply": 63,
+          "played": "b2b3",
+          "win": false,
+          "threat": {
+            "move": "d3g6",
+            "distance": 2
+          },
+          "safe": [
+            "e1e4",
+            "e1g1"
+          ]
+        },
+        {
+          "ply": 65,
+          "played": "d2f1",
+          "win": false,
+          "threat": {
+            "move": "g6g2",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": [
+        {
+          "ply": 61,
+          "fen": "2kr4/4bp1p/4p3/2p1P3/7n/3q1P2/1P1N3P/2B1R1K1 w - - 1 31",
+          "actual": "Kh1",
+          "reply": "Rg8",
+          "tracked": false,
+          "byMove": [
+            [
+              "f4",
+              true
+            ],
+            [
+              "b3",
+              true
+            ],
+            [
+              "b4",
+              true
+            ],
+            [
+              "Nb3",
+              true
+            ],
+            [
+              "Nc4",
+              true
+            ],
+            [
+              "Ne4",
+              false
+            ],
+            [
+              "Nf1",
+              false
+            ],
+            [
+              "Nb1",
+              true
+            ],
+            [
+              "h3",
+              true
+            ],
+            [
+              "Re2",
+              true
+            ],
+            [
+              "Re3",
+              true
+            ],
+            [
+              "Re4",
+              false
+            ],
+            [
+              "Rf1",
+              true
+            ],
+            [
+              "Rd1",
+              true
+            ],
+            [
+              "Kf2",
+              false
+            ],
+            [
+              "Kh1",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "round": 175,
+      "side": "b",
+      "count": 33,
+      "turns": [
+        {
+          "ply": 80,
+          "played": "g6h6",
+          "win": false,
+          "threat": {
+            "move": "g8h8",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 82,
+          "played": "h6g6",
+          "win": false,
+          "threat": {
+            "move": "f3f6",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 176,
+      "side": "b",
+      "count": 74,
+      "turns": [
+        {
+          "ply": 162,
+          "played": "f1g1",
+          "win": false,
+          "threat": {
+            "move": "e8e2",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 164,
+          "played": "g1h1",
+          "win": false,
+          "threat": {
+            "move": "c3c1",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    },
+    {
+      "round": 176,
+      "side": "w",
+      "count": 30,
+      "turns": [
+        {
+          "ply": 73,
+          "played": "b8f8",
+          "win": false,
+          "threat": {
+            "move": "g7f8",
+            "distance": 2
+          },
+          "safe": []
+        },
+        {
+          "ply": 75,
+          "played": "g3g4",
+          "win": false,
+          "threat": {
+            "move": "c6c1",
+            "distance": 1
+          },
+          "safe": []
+        }
+      ],
+      "escapes": []
+    }
+  ]
+}

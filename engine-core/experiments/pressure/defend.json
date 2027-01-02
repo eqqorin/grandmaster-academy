@@ -1,0 +1,85 @@
+{
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "tactics": "d4bf62158fa0313d24c1f46d33078e07b9142b1e8790a43d381370af86dce48a",
+  "rows": [
+    {
+      "position": {
+        "round": 5,
+        "ply": 54,
+        "fen": "k1qrr3/2p1bpn1/2Pp2pp/p2P2P1/P6P/3QBP2/5P2/1R1K3R b - - 4 27",
+        "played": "Qb7",
+        "avoid": [
+          "Rd7",
+          "Rf8",
+          "Rg8",
+          "Rh8",
+          "Bf8",
+          "Bf6",
+          "Bxg5",
+          "f6",
+          "f5",
+          "Nh5",
+          "Nf5",
+          "Ne6",
+          "h5",
+          "hxg5"
+        ]
+      },
+      "lines": [
+        {
+          "requested": 2400000,
+          "used": 2400337,
+          "depth": 69,
+          "choice": "Nf5",
+          "pv": "27...Nf5 28. Rb8+ Kxb8 29. Qb5+ Ka8 30. Qxa5+ Qa6 31. Qxa6+ Kb8 32. Qb7#",
+          "cp": null,
+          "mate": -5
+        },
+        {
+          "requested": 2400000,
+          "used": 27514,
+          "depth": 245,
+          "choice": "Qb7",
+          "pv": "27...Qb7 28. Rxb7 hxg5 29. Qa6#",
+          "cp": null,
+          "mate": -2
+        }
+      ]
+    },
+    {
+      "position": {
+        "round": 7,
+        "ply": 142,
+        "fen": "5r1k/3r1p2/PP3P1q/4P1R1/6Qp/7B/7P/6RK b - - 1 71",
+        "played": "Qh7",
+        "avoid": [
+          "Rg8",
+          "Rd4",
+          "Rd2",
+          "Rd1",
+          "Qg6"
+        ]
+      },
+      "lines": [
+        {
+          "requested": 2400000,
+          "used": 2400066,
+          "depth": 160,
+          "choice": "Qg6",
+          "pv": "71...Qg6 72. Qh5+ Kg8 73. Rxg6+ fxg6 74. Rxg6+ Kf7 75. Rg7#",
+          "cp": null,
+          "mate": -4
+        },
+        {
+          "requested": 2400000,
+          "used": 21861,
+          "depth": 245,
+          "choice": "Qh7",
+          "pv": "71...Qh7 72. Rh5 Rd4 73. Qg7#",
+          "cp": null,
+          "mate": -2
+        }
+      ]
+    }
+  ]
+}

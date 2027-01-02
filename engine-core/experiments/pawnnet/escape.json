@@ -1,0 +1,75 @@
+[
+  {
+    "case": {
+      "round": 143,
+      "side": "w",
+      "ply": 63,
+      "actual": "Kc1",
+      "alternatives": [
+        [
+          "Kc3",
+          false
+        ],
+        [
+          "Kc1",
+          true
+        ]
+      ],
+      "nodes": 172864,
+      "depth": 7,
+      "fen": "1k1r4/ppp4p/8/7q/2P2n2/P2b1p2/1PBKrPPP/3R2R1 w - - 2 32"
+    },
+    "searches": [
+      {
+        "requested": 172864,
+        "used": 172864,
+        "depth": 7,
+        "choice": "Kc1",
+        "score": -2272,
+        "pv": "32. Kc1 Rxc2+ 33. Kb1 Rxf2+ 34. Ka1 fxg2 35. Rge1 Qxh2"
+      },
+      {
+        "requested": 12000,
+        "used": 12000,
+        "depth": 6,
+        "choice": "Kc1",
+        "score": -2170,
+        "pv": "32. Kc1 Rxc2+ 33. Kb1 Rxf2+ 34. Rxd3 Nxd3 35. gxf3 Rxb2+"
+      },
+      {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 7,
+        "choice": "Kc1",
+        "score": -2272,
+        "pv": "32. Kc1 Rxc2+ 33. Kb1 Rxf2+ 34. Ka1 fxg2 35. Rge1 Qxh2"
+      },
+      {
+        "requested": 600000,
+        "used": 600000,
+        "depth": 7,
+        "choice": "Kc1",
+        "score": -2272,
+        "pv": "32. Kc1 Rxc2+ 33. Kb1 Rxf2+ 34. Ka1 fxg2 35. Rge1 Qxh2"
+      }
+    ],
+    "forced": [
+      {
+        "requested": 600000,
+        "used": 600395,
+        "depth": 38,
+        "choice": "Kc3",
+        "score": -4995,
+        "pv": "32. Kc3 Qe5+ 33. Kb4 Nd5+ 34. Ka4 Nb6+ 35. Kb3 Bxc4+"
+      },
+      {
+        "requested": 600000,
+        "used": 600253,
+        "depth": 195,
+        "choice": "Kc1",
+        "score": -4997,
+        "pv": "32. Kc1 Rxc2+ 33. Kb1 Qe5 34. gxf3 Qxb2#"
+      }
+    ]
+  }
+]

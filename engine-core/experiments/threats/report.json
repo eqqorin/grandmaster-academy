@@ -1,0 +1,461 @@
+{
+  "recent": {
+    "digests": {
+      "coordination/coord-external.pgn": "f483cc5eebc9d23d51b7f0caf433496574c6dfaefbbba5048511aa087abbed2a",
+      "coordination/proof-external.pgn": "597d31149db63ac90ffe9633a6f230930936b6ff306d10d7b0307d45c6144a52",
+      "coordination/shorter-external.pgn": "d9ec1daf2a6f93862c4f8d0e00956d79c5547ac23316987253da7d822e1ffb44"
+    },
+    "actual": {
+      "report": {
+        "games": 44,
+        "turns": 1897,
+        "crownMateInOne": 0,
+        "crownMateInTwo": 0,
+        "allowedMateInOne": 44,
+        "allowedMateInTwo": 43,
+        "avoidableWithinTwo": 1,
+        "onlyDelay": 0,
+        "singleDefense": 0,
+        "overlapWithEarlierScreen": 1
+      },
+      "critical": [
+        {
+          "source": "coord-external",
+          "round": 66,
+          "side": "b",
+          "ply": 34,
+          "fen": "r1b2rk1/pp3ppp/2nbp3/6q1/3PQ3/1P1B2P1/PB1N1PKP/R4R2 b - - 1 17",
+          "played": "e6e5",
+          "opportunity": null,
+          "threat": {
+            "distance": 1,
+            "move": "e4h7"
+          },
+          "safe": [
+            "f7f5",
+            "f7f6",
+            "f8d8",
+            "f8e8",
+            "g5d5",
+            "g5f5",
+            "g5g3",
+            "g5g6",
+            "g5h4",
+            "g5h5",
+            "g5h6",
+            "g7g6"
+          ],
+          "delays": [],
+          "overlap": true
+        }
+      ]
+    },
+    "checked": {
+      "turns": 1897,
+      "roots": 46236,
+      "replies": 1635583,
+      "checks": 62647,
+      "mates": 1713,
+      "broad": 580919,
+      "rays": 73214,
+      "enPassant": 280,
+      "castles": 5429,
+      "promotions": 5652
+    },
+    "broad": {
+      "totals": {
+        "games": 44,
+        "turns": 1897,
+        "sameAsPlayed": 255,
+        "forced": 43,
+        "avoidable": 59
+      },
+      "stats": [
+        {
+          "cap": 8,
+          "corrected": 0,
+          "unresolved": 59,
+          "certified": 295,
+          "visits": 14800
+        },
+        {
+          "cap": 32,
+          "corrected": 22,
+          "unresolved": 37,
+          "certified": 1801,
+          "visits": 27184
+        },
+        {
+          "cap": 128,
+          "corrected": 53,
+          "unresolved": 6,
+          "certified": 1848,
+          "visits": 29420
+        }
+      ],
+      "misses": [
+        {
+          "source": "coord-external",
+          "round": 68,
+          "ply": 51,
+          "fen": "6k1/p6p/6pR/6P1/8/3b1p1P/PP1Prb2/R1B2K2 w - - 0 26",
+          "original": "a2a3",
+          "defense": "h6g6"
+        },
+        {
+          "source": "coord-external",
+          "round": 71,
+          "ply": 40,
+          "fen": "r2q1rk1/pppb1p2/1b3P2/4p1N1/3n3Q/3P3P/PPP1N1K1/R4R2 b - - 2 20",
+          "original": "e5e4",
+          "defense": "d7h3"
+        },
+        {
+          "source": "coord-external",
+          "round": 71,
+          "ply": 42,
+          "fen": "r2q1rk1/ppp2p2/1b3P2/4pRN1/3n3Q/3P3P/PPP1N1K1/R7 b - - 0 21",
+          "original": "e5e4",
+          "defense": "f8e8"
+        },
+        {
+          "source": "proof-external",
+          "round": 112,
+          "ply": 57,
+          "fen": "6rk/1Q2np1p/p2p2r1/P2p4/2PP1n2/6Nq/1P1N1P1P/3RR1K1 w - - 1 29",
+          "original": "b2b3",
+          "defense": "b7d5"
+        },
+        {
+          "source": "proof-external",
+          "round": 114,
+          "ply": 94,
+          "fen": "3b1k2/5p1p/5Q2/P2p2Q1/8/6P1/5P1P/1R4K1 b - - 0 47",
+          "original": "d5d4",
+          "defense": "d8f6"
+        },
+        {
+          "source": "shorter-external",
+          "round": 125,
+          "ply": 76,
+          "fen": "2r5/Q7/b6q/k1ppN3/6p1/4R3/P4PPP/1R4K1 b - - 2 38",
+          "original": "g4g3",
+          "defense": "h6h2"
+        }
+      ]
+    },
+    "refined": {
+      "totals": {
+        "games": 44,
+        "turns": 1897,
+        "sameAsPlayed": 255,
+        "forced": 43,
+        "avoidable": 59
+      },
+      "stats": [
+        {
+          "cap": 8,
+          "corrected": 9,
+          "unresolved": 50,
+          "certified": 1728,
+          "visits": 5852
+        },
+        {
+          "cap": 32,
+          "corrected": 51,
+          "unresolved": 8,
+          "certified": 1846,
+          "visits": 6813
+        },
+        {
+          "cap": 128,
+          "corrected": 59,
+          "unresolved": 0,
+          "certified": 1854,
+          "visits": 7308
+        }
+      ],
+      "misses": []
+    },
+    "proposals": {
+      "totals": {
+        "turns": 1897,
+        "firstChanged": 1,
+        "secondChanged": 0,
+        "secondIncomplete": 67,
+        "firstVisits": 6092,
+        "secondVisits": 20169,
+        "highestVisits": 256
+      },
+      "changes": [
+        {
+          "source": "coord-external",
+          "round": 66,
+          "ply": 34,
+          "fen": "r1b2rk1/pp3ppp/2nbp3/6q1/3PQ3/1P1B2P1/PB1N1PKP/R4R2 b - - 1 17",
+          "played": "e6e5",
+          "first": "f7f5",
+          "second": "f7f5",
+          "visits": [
+            12,
+            3
+          ],
+          "beforeThreat": {
+            "distance": 1,
+            "move": "e4h7"
+          },
+          "afterThreat": null
+        }
+      ]
+    }
+  },
+  "earlier": {
+    "digests": {
+      "center/centralrisk-external.pgn": "149471b9a81087949e920201eafca3b6d47c5ecc4ceb70007d1fac0fdada30c8",
+      "forks/ordering-external.pgn": "e0dfb07a75d2b04c5cb6fa9ad618788b1444e7852fdf0b071b19888e58fb09bb",
+      "forks/frontier-external.pgn": "a13982533393f342b32c35bd6dbc7b25138088248f7bad895e9b1d9c124ebca1"
+    },
+    "actual": {
+      "report": {
+        "games": 36,
+        "turns": 1652,
+        "crownMateInOne": 0,
+        "crownMateInTwo": 0,
+        "allowedMateInOne": 36,
+        "allowedMateInTwo": 35,
+        "avoidableWithinTwo": 2,
+        "onlyDelay": 0,
+        "singleDefense": 1,
+        "overlapWithEarlierScreen": 0
+      },
+      "critical": [
+        {
+          "source": "ordering-external",
+          "round": 34,
+          "side": "w",
+          "ply": 187,
+          "fen": "8/6pk/8/5p1P/5PnP/1q5K/6Q1/8 w - - 35 94",
+          "played": "g2f3",
+          "opportunity": null,
+          "threat": {
+            "distance": 1,
+            "move": "b3f3"
+          },
+          "safe": [
+            "g2g3"
+          ],
+          "delays": [],
+          "overlap": false
+        },
+        {
+          "source": "ordering-external",
+          "round": 35,
+          "side": "w",
+          "ply": 67,
+          "fen": "r5k1/6pp/p7/2p5/2P2b2/1PP2b1q/1B6/3RK1R1 w - - 0 34",
+          "played": "b3b4",
+          "opportunity": null,
+          "threat": {
+            "distance": 2,
+            "move": "a8e8",
+            "replies": 1
+          },
+          "safe": [
+            "b2c1",
+            "d1d2",
+            "d1d3",
+            "d1d4",
+            "d1d5",
+            "d1d6",
+            "d1d8",
+            "e1f2",
+            "g1g3",
+            "g1g4",
+            "g1g5",
+            "g1g6",
+            "g1g7"
+          ],
+          "delays": [],
+          "overlap": false
+        }
+      ]
+    },
+    "checked": {
+      "turns": 1652,
+      "roots": 41132,
+      "replies": 1462977,
+      "checks": 53571,
+      "mates": 1305,
+      "broad": 550629,
+      "rays": 61231,
+      "enPassant": 144,
+      "castles": 3720,
+      "promotions": 3932
+    },
+    "broad": {
+      "totals": {
+        "games": 36,
+        "turns": 1652,
+        "sameAsPlayed": 222,
+        "forced": 35,
+        "avoidable": 46
+      },
+      "stats": [
+        {
+          "cap": 8,
+          "corrected": 1,
+          "unresolved": 45,
+          "certified": 204,
+          "visits": 12983
+        },
+        {
+          "cap": 32,
+          "corrected": 13,
+          "unresolved": 33,
+          "certified": 1571,
+          "visits": 25247
+        },
+        {
+          "cap": 128,
+          "corrected": 40,
+          "unresolved": 6,
+          "certified": 1611,
+          "visits": 26943
+        }
+      ],
+      "misses": [
+        {
+          "source": "centralrisk-external",
+          "round": 45,
+          "ply": 54,
+          "fen": "2rbr1k1/pp1b1p1R/3p1P2/3P2P1/2n1P3/2Np1NK1/P2B4/7R b - - 0 27",
+          "original": "a7a5",
+          "defense": "d7h3"
+        },
+        {
+          "source": "centralrisk-external",
+          "round": 45,
+          "ply": 56,
+          "fen": "2r1r1k1/pp1b1p1R/3p1P2/3P4/2n1P3/2Np1NK1/P2B4/7R b - - 0 28",
+          "original": "a7a5",
+          "defense": "d7h3"
+        },
+        {
+          "source": "centralrisk-external",
+          "round": 46,
+          "ply": 75,
+          "fen": "7k/p6r/Pb5q/1p2PP2/1P4P1/8/5NP1/3R2K1 w - - 1 38",
+          "original": "g2g3",
+          "defense": "d1d4"
+        },
+        {
+          "source": "ordering-external",
+          "round": 32,
+          "ply": 69,
+          "fen": "1k6/2p3r1/1p1rp3/p2b4/P5qp/3Q1N2/1P3P2/2R2B1K w - - 0 35",
+          "original": "b2b3",
+          "defense": "d3e4"
+        },
+        {
+          "source": "ordering-external",
+          "round": 35,
+          "ply": 68,
+          "fen": "6k1/2qr1rB1/p4pN1/2p1nP1Q/3pP3/1P1P4/2P3RP/R6K b - - 0 34",
+          "original": "c5c4",
+          "defense": "e5g6"
+        },
+        {
+          "source": "frontier-external",
+          "round": 21,
+          "ply": 72,
+          "fen": "r4rk1/6p1/np4Q1/1p4N1/8/2P3P1/PP5P/R4RK1 b - - 4 36",
+          "original": "b5b4",
+          "defense": "f8f1"
+        }
+      ]
+    },
+    "refined": {
+      "totals": {
+        "games": 36,
+        "turns": 1652,
+        "sameAsPlayed": 222,
+        "forced": 35,
+        "avoidable": 46
+      },
+      "stats": [
+        {
+          "cap": 8,
+          "corrected": 14,
+          "unresolved": 32,
+          "certified": 1530,
+          "visits": 4917
+        },
+        {
+          "cap": 32,
+          "corrected": 38,
+          "unresolved": 8,
+          "certified": 1609,
+          "visits": 5717
+        },
+        {
+          "cap": 128,
+          "corrected": 46,
+          "unresolved": 0,
+          "certified": 1617,
+          "visits": 5955
+        }
+      ],
+      "misses": []
+    },
+    "proposals": {
+      "totals": {
+        "turns": 1652,
+        "firstChanged": 1,
+        "secondChanged": 1,
+        "secondIncomplete": 53,
+        "firstVisits": 5071,
+        "secondVisits": 16445,
+        "highestVisits": 202
+      },
+      "changes": [
+        {
+          "source": "ordering-external",
+          "round": 34,
+          "ply": 187,
+          "fen": "8/6pk/8/5p1P/5PnP/1q5K/6Q1/8 w - - 35 94",
+          "played": "g2f3",
+          "first": "g2g3",
+          "second": "g2g3",
+          "visits": [
+            6,
+            9
+          ],
+          "beforeThreat": {
+            "distance": 1,
+            "move": "b3f3"
+          },
+          "afterThreat": null
+        },
+        {
+          "source": "ordering-external",
+          "round": 35,
+          "ply": 67,
+          "fen": "r5k1/6pp/p7/2p5/2P2b2/1PP2b1q/1B6/3RK1R1 w - - 0 34",
+          "played": "b3b4",
+          "first": "b3b4",
+          "second": "b2c1",
+          "visits": [
+            8,
+            84
+          ],
+          "beforeThreat": {
+            "distance": 2,
+            "move": "a8e8",
+            "replies": 1
+          },
+          "afterThreat": null
+        }
+      ]
+    }
+  }
+}

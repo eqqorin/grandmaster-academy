@@ -1,0 +1,91 @@
+{
+  "pgn": "f6d2844e8e4faaf5788c4847fd6bc6c112e8797fcf9f2ce3f9e814bdd298ff16",
+  "log": "45c93ba08b2758eac8ff4216e6f59fa72e34548040d09e29dee81619e9feef42",
+  "results": [
+    {
+      "case": {
+        "round": 1,
+        "ply": 67,
+        "fen": "1kr5/7R/1r4p1/8/2b1P3/pB4P1/N1P3PP/6K1 w - - 1 34",
+        "move": "Bxc4",
+        "ms": 394.77
+      },
+      "retries": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rh6",
+          "score": -114,
+          "pv": "34. Rh6 Bxb3 35. cxb3 Re8 36. Rh7 Rxb3"
+        },
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 10,
+          "choice": "Rg7",
+          "score": -314,
+          "pv": "34. Rg7 Bxb3 35. cxb3 Rc2 36. Rg8+ Kc7 37. Rg7+ Kd8"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 11,
+          "choice": "Rh6",
+          "score": -332,
+          "pv": "34. Rh6 Bxb3 35. cxb3 Rxb3 36. h4 Rc2 37. Rxg6 Rb1+"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "h4",
+          "score": -373,
+          "pv": "34. h4 Bxb3 35. cxb3 Rxb3 36. Rg7 Rb2 37. Rxg6 Rxa2"
+        }
+      ],
+      "free": {
+        "requested": 2400000,
+        "used": 2400206,
+        "depth": 28,
+        "choice": "h4",
+        "score": -728,
+        "pv": "34. h4 Bxb3 35. cxb3 Rc2 36. Rh8+ Kb7 37. e5 Rxa2"
+      },
+      "forced": [
+        {
+          "requested": 2400000,
+          "used": 2400138,
+          "depth": 30,
+          "choice": "Bxc4",
+          "score": -741,
+          "pv": "34. Bxc4 Rxc4 35. Rh8+ Kb7 36. Rh7+ Ka6 37. c3 Rb1+"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400521,
+          "depth": 30,
+          "choice": "Rg7",
+          "score": -763,
+          "pv": "34. Rg7 Bxb3 35. cxb3 Rc2 36. Rg8+ Kb7 37. h4 Rxa2"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400116,
+          "depth": 30,
+          "choice": "Rh6",
+          "score": -772,
+          "pv": "34. Rh6 Bxb3 35. cxb3 Rc2 36. Rh8+ Kb7 37. h4 Rxa2"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400031,
+          "depth": 29,
+          "choice": "h4",
+          "score": -721,
+          "pv": "34. h4 Bxb3 35. cxb3 Rc2 36. Rh8+ Kb7 37. Rh7+ Ka6"
+        }
+      ]
+    }
+  ]
+}

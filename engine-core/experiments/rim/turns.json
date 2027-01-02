@@ -1,0 +1,226 @@
+{
+  "rim-external": {
+    "samples": {
+      "all": [
+        {
+          "moves": 619,
+          "median_nodes": 41664,
+          "median_depth": 7,
+          "median_ms": 249.91
+        },
+        {
+          "moves": 627,
+          "median_nodes": 18079,
+          "median_depth": 14,
+          "median_ms": 264.55
+        }
+      ],
+      "first_fifteen_each": [
+        {
+          "moves": 240,
+          "median_nodes": 36128.0,
+          "median_depth": 7.0,
+          "median_ms": 249.37
+        },
+        {
+          "moves": 240,
+          "median_nodes": 14188.5,
+          "median_depth": 13.0,
+          "median_ms": 265.99
+        }
+      ],
+      "twelve_or_fewer": [
+        {
+          "moves": 109,
+          "median_nodes": 52544,
+          "median_depth": 7,
+          "median_ms": 246.46
+        },
+        {
+          "moves": 114,
+          "median_nodes": 29548.0,
+          "median_depth": 25.5,
+          "median_ms": 260.45
+        }
+      ]
+    },
+    "sparse_games": [
+      [
+        0,
+        "white"
+      ],
+      [
+        0,
+        "black"
+      ],
+      [
+        1,
+        "white"
+      ],
+      [
+        2,
+        "black"
+      ],
+      [
+        3,
+        "black"
+      ],
+      [
+        3,
+        "white"
+      ],
+      [
+        4,
+        "white"
+      ],
+      [
+        4,
+        "black"
+      ],
+      [
+        7,
+        "black"
+      ]
+    ],
+    "incomplete": [],
+    "external_wins": []
+  },
+  "rim-parent": {
+    "samples": {
+      "all": [
+        {
+          "moves": 1773,
+          "median_nodes": 24000,
+          "median_depth": 7,
+          "median_ms": 112.17
+        },
+        {
+          "moves": 1772,
+          "median_nodes": 24000.0,
+          "median_depth": 7.0,
+          "median_ms": 110.38499999999999
+        }
+      ],
+      "first_fifteen_each": [
+        {
+          "moves": 353,
+          "median_nodes": 24000,
+          "median_depth": 7,
+          "median_ms": 150.2
+        },
+        {
+          "moves": 353,
+          "median_nodes": 24000,
+          "median_depth": 7,
+          "median_ms": 147.36
+        }
+      ],
+      "twelve_or_fewer": [
+        {
+          "moves": 1026,
+          "median_nodes": 24000.0,
+          "median_depth": 7.0,
+          "median_ms": 98.83500000000001
+        },
+        {
+          "moves": 1025,
+          "median_nodes": 24000,
+          "median_depth": 7,
+          "median_ms": 96.12
+        }
+      ]
+    },
+    "sparse_games": [
+      [
+        8,
+        "white"
+      ],
+      [
+        8,
+        "black"
+      ],
+      [
+        9,
+        "black"
+      ],
+      [
+        9,
+        "white"
+      ],
+      [
+        10,
+        "white"
+      ],
+      [
+        10,
+        "black"
+      ],
+      [
+        11,
+        "black"
+      ],
+      [
+        11,
+        "white"
+      ],
+      [
+        12,
+        "white"
+      ],
+      [
+        12,
+        "black"
+      ],
+      [
+        13,
+        "black"
+      ],
+      [
+        13,
+        "white"
+      ],
+      [
+        15,
+        "black"
+      ],
+      [
+        15,
+        "white"
+      ],
+      [
+        16,
+        "white"
+      ],
+      [
+        16,
+        "black"
+      ],
+      [
+        17,
+        "black"
+      ],
+      [
+        17,
+        "white"
+      ],
+      [
+        18,
+        "white"
+      ],
+      [
+        18,
+        "black"
+      ],
+      [
+        19,
+        "black"
+      ],
+      [
+        19,
+        "white"
+      ]
+    ],
+    "incomplete": [],
+    "external_wins": []
+  }
+}

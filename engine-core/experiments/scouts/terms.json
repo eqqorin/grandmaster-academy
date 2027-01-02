@@ -1,0 +1,166 @@
+{
+  "source": "986cc26f0aee7f0cad37975742530f2a3020eec34e9622b0c78b5b4cae85e794",
+  "units_per_cp": 24,
+  "rows": [
+    {
+      "after": "Bxh7",
+      "phase": 22,
+      "base": 100,
+      "units": {
+        "material": 1992,
+        "squares": -198,
+        "pawns": 0,
+        "shield_storm": 534,
+        "mobility": -756,
+        "activity": 440,
+        "ring_danger": 402
+      },
+      "net_king_cp": 39.0,
+      "search": [
+        -67,
+        -53,
+        -472
+      ]
+    },
+    {
+      "after": "f5",
+      "phase": 22,
+      "base": 89,
+      "units": {
+        "material": 1992,
+        "squares": -258,
+        "pawns": 0,
+        "shield_storm": 712,
+        "mobility": -814,
+        "activity": 440,
+        "ring_danger": 68
+      },
+      "net_king_cp": 32.5,
+      "search": [
+        -75,
+        -115,
+        -459
+      ]
+    },
+    {
+      "after": "Bxf5",
+      "phase": 22,
+      "base": 273,
+      "units": {
+        "material": 3984,
+        "squares": 1754,
+        "pawns": 246,
+        "shield_storm": 712,
+        "mobility": -410,
+        "activity": 208,
+        "ring_danger": 68
+      },
+      "net_king_cp": 32.5,
+      "search": [
+        -78,
+        -81,
+        -435
+      ]
+    },
+    {
+      "after": "Bxf3",
+      "phase": 21,
+      "base": -147,
+      "units": {
+        "material": -3912,
+        "squares": 324,
+        "pawns": 249,
+        "shield_storm": 684,
+        "mobility": -1095,
+        "activity": 204,
+        "ring_danger": 0
+      },
+      "net_king_cp": 28.5,
+      "search": [
+        -78,
+        -97,
+        -444
+      ]
+    },
+    {
+      "after": "gxf3",
+      "phase": 20,
+      "base": 221,
+      "units": {
+        "material": 4656,
+        "squares": 600,
+        "pawns": -768,
+        "shield_storm": 328,
+        "mobility": -504,
+        "activity": 936,
+        "ring_danger": 64
+      },
+      "net_king_cp": 16.33,
+      "search": [
+        -147,
+        -66,
+        -417
+      ]
+    },
+    {
+      "after": "Qg5+",
+      "phase": 20,
+      "base": 181,
+      "units": {
+        "material": 4656,
+        "squares": 480,
+        "pawns": -768,
+        "shield_storm": 328,
+        "mobility": -724,
+        "activity": 936,
+        "ring_danger": -552
+      },
+      "net_king_cp": -9.33,
+      "search": [
+        -102,
+        -102,
+        -432
+      ]
+    },
+    {
+      "after": "Bg4",
+      "phase": 20,
+      "base": 183,
+      "units": {
+        "material": 4656,
+        "squares": -112,
+        "pawns": -768,
+        "shield_storm": 328,
+        "mobility": -880,
+        "activity": 936,
+        "ring_danger": 248
+      },
+      "net_king_cp": 24.0,
+      "search": [
+        -102,
+        -84,
+        -448
+      ]
+    },
+    {
+      "after": "Rxf3",
+      "phase": 20,
+      "base": 74,
+      "units": {
+        "material": 2640,
+        "squares": -952,
+        "pawns": -252,
+        "shield_storm": 328,
+        "mobility": -1012,
+        "activity": 936,
+        "ring_danger": 104
+      },
+      "net_king_cp": 18.0,
+      "search": [
+        -78,
+        -73,
+        -405
+      ]
+    }
+  ]
+}

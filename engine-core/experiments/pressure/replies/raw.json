@@ -1,0 +1,837 @@
+{
+  "source": "f2bbedb71e0896f6c8b62132b561c18551cdba787306dd71f54dd0c8b9fc0444",
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "rows": [
+    {
+      "position": {
+        "round": 1,
+        "initial": 31,
+        "target": 32,
+        "fen": "2kr1b1r/pp1q4/2n5/2p2pp1/4p3/2P1P2P/P2PBPP1/R1BQ1RK1 b - - 1 16",
+        "predicted": "Ne5"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240190,
+          "depth": 17,
+          "choice": "g4",
+          "score": 347,
+          "pv": "16...g4 17. Qa4"
+        },
+        {
+          "requested": 240000,
+          "used": 240106,
+          "depth": 17,
+          "choice": "g4",
+          "score": 286,
+          "pv": "16...g4 17. Qa4"
+        },
+        {
+          "requested": 240000,
+          "used": 240268,
+          "depth": 18,
+          "choice": "Ne5",
+          "score": 309,
+          "pv": "16...Ne5 17. f4"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 1,
+        "initial": 31,
+        "target": 34,
+        "fen": "2kr1b1r/pp1q4/8/2p1npp1/4p3/2P1P2P/P2PBPP1/1RBQ1RK1 b - - 3 17",
+        "predicted": "Nd3"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240214,
+          "depth": 16,
+          "choice": "g4",
+          "score": 558,
+          "pv": "17...g4 18. Qb3 Nf3+ 19. Kh1 Rh6 20. Rd1 Qc7 21. g3"
+        },
+        {
+          "requested": 240000,
+          "used": 240211,
+          "depth": 17,
+          "choice": "g4",
+          "score": 537,
+          "pv": "17...g4 18. Qb3 Nf3+ 19. Bxf3 gxf3 20. d4 Rh6 21. Qg8"
+        },
+        {
+          "requested": 240000,
+          "used": 240163,
+          "depth": 17,
+          "choice": "Nd3",
+          "score": 100,
+          "pv": "17...Nd3 18. f3"
+        }
+      ],
+      "deep": [
+        {
+          "requested": 1200000,
+          "used": 1200164,
+          "depth": 18,
+          "choice": "g4",
+          "score": 586,
+          "pv": "17...g4 18. Kh1 c4 19. a4 Bd6 20. Rb5 Qe8 21. Rd5"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200557,
+          "depth": 19,
+          "choice": "g4",
+          "score": 566,
+          "pv": "17...g4 18. Qb3 Nf3+ 19. Kh1 Rh6 20. Rg1 Qh7 21. Bf1"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200527,
+          "depth": 20,
+          "choice": "Nd3",
+          "score": 66,
+          "pv": "17...Nd3 18. f3 b6 19. fxe4 g4 20. Rxf5 gxh3 21. Bg4"
+        }
+      ]
+    },
+    {
+      "position": {
+        "round": 1,
+        "initial": 31,
+        "target": 36,
+        "fen": "2kr1b1r/pp1q4/8/2p2pp1/4p3/2PnP2P/PB1PBPP1/1R1Q1RK1 b - - 5 18",
+        "predicted": "Bg7"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240056,
+          "depth": 17,
+          "choice": "c4",
+          "score": 207,
+          "pv": "18...c4 19. f3"
+        },
+        {
+          "requested": 240000,
+          "used": 240056,
+          "depth": 17,
+          "choice": "c4",
+          "score": 203,
+          "pv": "18...c4 19. f3 exf3 20. Bxd3 g4 21. Bc2 Kb8 22. Rf2"
+        },
+        {
+          "requested": 240000,
+          "used": 240254,
+          "depth": 18,
+          "choice": "Bg7",
+          "score": 113,
+          "pv": "18...Bg7 19. Bxd3"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 1,
+        "initial": 31,
+        "target": 38,
+        "fen": "2kr3r/pp1q2b1/8/2p2pp1/4pP2/2PnP2P/PB1PB1P1/1R1Q1RK1 b - f3 0 19",
+        "predicted": "gxf4"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240233,
+          "depth": 18,
+          "choice": "gxf4",
+          "score": 250,
+          "pv": "19...gxf4 20. Bxd3 f3 21. Bc4 fxg2 22. Rf2 Rxh3 23. Qb3"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 1,
+        "initial": 39,
+        "target": 40,
+        "fen": "2kr1b1r/ppq5/8/1Bp2p2/4p1p1/1QP1PP1P/P2P1P2/1RB2RK1 b - - 0 20",
+        "predicted": "gxf3"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240077,
+          "depth": 23,
+          "choice": "Rxh3",
+          "score": 730,
+          "pv": "20...Rxh3 21. Bd7+ Rxd7 22. f4 Qd6 23. Kg2 Rh2+ 24. Kxh2"
+        },
+        {
+          "requested": 240000,
+          "used": 240177,
+          "depth": 25,
+          "choice": "Rxh3",
+          "score": 702,
+          "pv": "20...Rxh3 21. Bd7+ Qxd7 22. fxe4 Qh7 23. Qxb7+ Qxb7 24. Rxb7"
+        },
+        {
+          "requested": 240000,
+          "used": 240127,
+          "depth": 14,
+          "choice": "gxf3",
+          "score": 573,
+          "pv": "20...gxf3 21. Qe6+"
+        }
+      ],
+      "deep": [
+        {
+          "requested": 1200000,
+          "used": 1200166,
+          "depth": 29,
+          "choice": "Rxh3",
+          "score": 871,
+          "pv": "20...Rxh3 21. Bd7+ Rxd7 22. Qxb7+ Qxb7 23. Rxb7 Rxb7 24. fxe4"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200027,
+          "depth": 29,
+          "choice": "Rxh3",
+          "score": 893,
+          "pv": "20...Rxh3 21. Bd7+ Rxd7 22. Qxb7+ Qxb7 23. Rxb7 Rxb7 24. fxg4"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200499,
+          "depth": 24,
+          "choice": "gxf3",
+          "score": 923,
+          "pv": "20...gxf3 21. Qe6+ Kb8 22. Qxf5 Rg8+ 23. Kh1 Qg7 24. Qg4"
+        }
+      ]
+    },
+    {
+      "position": {
+        "round": 1,
+        "initial": 39,
+        "target": 42,
+        "fen": "2kr1b1r/ppq5/4Q3/1Bp2p2/4p3/2P1Pp1P/P2P1P2/1RB2RK1 b - - 1 21",
+        "predicted": "Kb8"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240206,
+          "depth": 20,
+          "choice": "Kb8",
+          "score": 1001,
+          "pv": "21...Kb8 22. Bd7 Qxd7 23. Rxb7+ Kxb7 24. Qg6 Bd6 25. h4"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 1,
+        "initial": 39,
+        "target": 44,
+        "fen": "1k1r1b1r/ppq5/6Q1/1Bp2p2/4p3/2P1Pp1P/P2P1P2/1RB2RK1 b - - 3 22",
+        "predicted": "Rxh3"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240064,
+          "depth": 19,
+          "choice": "Rxh3",
+          "score": 1234,
+          "pv": "22...Rxh3 23. Re1 Rh6 24. Qg3 Bd6 25. Bc6 Qxc6 26. Bb2"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 1,
+        "initial": 39,
+        "target": 46,
+        "fen": "1k1r1b2/ppq5/6Q1/1Bp2p2/4p3/2P1Pp1r/P2P1P2/1RB1R1K1 b - - 1 23",
+        "predicted": "Qh2+"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240179,
+          "depth": 28,
+          "choice": "Be7",
+          "score": 4992,
+          "pv": "23...Be7 24. Be8 Qh2+ 25. Kf1 Qh1+ 26. Qg1 Rxe8 27. Rxb7+"
+        },
+        {
+          "requested": 240000,
+          "used": 240143,
+          "depth": 30,
+          "choice": "Be7",
+          "score": 4992,
+          "pv": "23...Be7 24. Be8 Qh2+ 25. Kf1 Qh1+ 26. Qg1 Qxg1+ 27. Kxg1"
+        },
+        {
+          "requested": 240000,
+          "used": 240028,
+          "depth": 39,
+          "choice": "Qh2+",
+          "score": 4994,
+          "pv": "23...Qh2+ 24. Kf1 Rh6 25. Qg3+ Bd6 26. Qxh2 Rxh2 27. Kg1"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 5,
+        "initial": 40,
+        "target": 41,
+        "fen": "1k1rr3/1ppqbpp1/3p1n1p/pP1P4/P5PP/2NQ1P2/3B1P2/R2K3R w - - 0 21",
+        "predicted": "Be3"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240208,
+          "depth": 18,
+          "choice": "g5",
+          "score": 259,
+          "pv": "21. g5 Ng8"
+        },
+        {
+          "requested": 240000,
+          "used": 240248,
+          "depth": 17,
+          "choice": "g5",
+          "score": 259,
+          "pv": "21. g5 Ng8"
+        },
+        {
+          "requested": 240000,
+          "used": 240063,
+          "depth": 17,
+          "choice": "Be3",
+          "score": 160,
+          "pv": "21. Be3 Rc8"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 5,
+        "initial": 40,
+        "target": 43,
+        "fen": "1kqrr3/1pp1bpp1/3p1n1p/pP1P4/P5PP/2NQBP2/5P2/R2K3R w - - 2 22",
+        "predicted": "g5"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240032,
+          "depth": 19,
+          "choice": "b6",
+          "score": 235,
+          "pv": "22. b6 cxb6 23. Bxb6 Nd7 24. Bxd8 Bxd8 25. Nb5 Nc5"
+        },
+        {
+          "requested": 240000,
+          "used": 240031,
+          "depth": 19,
+          "choice": "b6",
+          "score": 226,
+          "pv": "22. b6 cxb6 23. Bxb6 Nd7 24. Bxd8 Bxd8 25. Nb5 Qc5"
+        },
+        {
+          "requested": 240000,
+          "used": 240308,
+          "depth": 17,
+          "choice": "g5",
+          "score": 20,
+          "pv": "22. g5 Nd7"
+        }
+      ],
+      "deep": [
+        {
+          "requested": 1200000,
+          "used": 1200483,
+          "depth": 22,
+          "choice": "b6",
+          "score": 259,
+          "pv": "22. b6 cxb6"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200337,
+          "depth": 22,
+          "choice": "b6",
+          "score": 270,
+          "pv": "22. b6 cxb6 23. Bxb6 Nd7 24. Bxd8 Bxd8 25. Nb5 Nc5"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200522,
+          "depth": 22,
+          "choice": "g5",
+          "score": 19,
+          "pv": "22. g5 Nd7 23. Qf5 Rf8 24. Rc1 Rde8 25. gxh6 gxh6"
+        }
+      ]
+    },
+    {
+      "position": {
+        "round": 5,
+        "initial": 40,
+        "target": 45,
+        "fen": "1kqrr3/1pp1bpp1/3p1n2/pP1P2p1/P6P/2NQBP2/5P2/R2K3R w - - 0 23",
+        "predicted": "hxg5"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240003,
+          "depth": 19,
+          "choice": "hxg5",
+          "score": 44,
+          "pv": "23. hxg5 Nd7"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 5,
+        "initial": 40,
+        "target": 47,
+        "fen": "1kqrr3/1ppnbpp1/3p4/pP1P2P1/P7/2NQBP2/5P2/R2K3R w - - 1 24",
+        "predicted": "Qh7"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240286,
+          "depth": 19,
+          "choice": "Qf5",
+          "score": 44,
+          "pv": "24. Qf5 f6 25. g6 Ne5 26. Qxc8+ Kxc8 27. f4 Nxg6"
+        },
+        {
+          "requested": 240000,
+          "used": 240116,
+          "depth": 19,
+          "choice": "Qf5",
+          "score": 48,
+          "pv": "24. Qf5 f6 25. g6 Ne5 26. Qxc8+ Kxc8 27. b6 c6"
+        },
+        {
+          "requested": 240000,
+          "used": 240058,
+          "depth": 13,
+          "choice": "Qh7",
+          "score": -685,
+          "pv": "24. Qh7 Rh8 25. g6 fxg6 26. Ba7+ Ka8 27. Qxh8 Rxh8"
+        }
+      ],
+      "deep": [
+        {
+          "requested": 1200000,
+          "used": 1200555,
+          "depth": 21,
+          "choice": "Qd4",
+          "score": 20,
+          "pv": "24. Qd4 Nb6"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200002,
+          "depth": 22,
+          "choice": "Qd4",
+          "score": 30,
+          "pv": "24. Qd4 Nb6"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200059,
+          "depth": 15,
+          "choice": "Qh7",
+          "score": -647,
+          "pv": "24. Qh7 Rh8 25. Qxh8 Rxh8 26. Kc2 Rxh1 27. Rxh1 Qf8"
+        }
+      ]
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 32,
+        "target": 33,
+        "fen": "r1bq1rk1/1ppp2pp/6p1/3PN1n1/8/2p2NP1/P5K1/R2Q1B1R w - - 1 17",
+        "predicted": "d6"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240135,
+          "depth": 16,
+          "choice": "d6",
+          "score": 217,
+          "pv": "17. d6 Ne6"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 32,
+        "target": 35,
+        "fen": "r1bq1rk1/1ppp2pp/3Pn1p1/4N3/8/2p2NP1/P5K1/R2Q1B1R w - - 1 18",
+        "predicted": "Bc4"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240273,
+          "depth": 14,
+          "choice": "Bc4",
+          "score": 190,
+          "pv": "18. Bc4 b6"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 32,
+        "target": 37,
+        "fen": "r1bq1rk1/1p1p2pp/3pn1p1/4N3/2B5/2p2NP1/P5K1/R2Q3R w - - 0 19",
+        "predicted": "Qxd6"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240244,
+          "depth": 16,
+          "choice": "Qxd6",
+          "score": 275,
+          "pv": "19. Qxd6 Ra6"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 32,
+        "target": 39,
+        "fen": "r1bq1rk1/1p1p2pp/3Qn1p1/4N3/2B5/5NP1/P1p3K1/R6R w - - 0 20",
+        "predicted": "Rac1"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240286,
+          "depth": 17,
+          "choice": "Rac1",
+          "score": 375,
+          "pv": "20. Rac1 Ra6"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 40,
+        "target": 41,
+        "fen": "r1bq1rk1/2pp2p1/1p1Pn1p1/4N3/2B5/2p2NP1/P5K1/R6Q w - - 2 21",
+        "predicted": "Nxg6"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240110,
+          "depth": 17,
+          "choice": "Nxg6",
+          "score": 130,
+          "pv": "21. Nxg6 cxd6"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 40,
+        "target": 43,
+        "fen": "r1bq1rk1/3p2p1/1p1pn1N1/8/2B5/2p2NP1/P5K1/R6Q w - - 0 22",
+        "predicted": "Qh8+"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240174,
+          "depth": 17,
+          "choice": "Bd5",
+          "score": 153,
+          "pv": "22. Bd5 Bb7"
+        },
+        {
+          "requested": 240000,
+          "used": 240203,
+          "depth": 19,
+          "choice": "Bd5",
+          "score": 187,
+          "pv": "22. Bd5 Bb7"
+        },
+        {
+          "requested": 240000,
+          "used": 240077,
+          "depth": 15,
+          "choice": "Qh8+",
+          "score": -158,
+          "pv": "22. Qh8+ Kf7"
+        }
+      ],
+      "deep": [
+        {
+          "requested": 1200000,
+          "used": 1200022,
+          "depth": 22,
+          "choice": "Bd5",
+          "score": 176,
+          "pv": "22. Bd5 Bb7"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200137,
+          "depth": 24,
+          "choice": "Bd5",
+          "score": 187,
+          "pv": "22. Bd5 Bb7 23. Bxb7 Ra5 24. Nxf8 Kxf8 25. Rf1 Qf6"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200232,
+          "depth": 20,
+          "choice": "Qh8+",
+          "score": -3,
+          "pv": "22. Qh8+ Kf7"
+        }
+      ]
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 40,
+        "target": 45,
+        "fen": "r1bq1r1Q/3p1kp1/1p1pn1N1/8/2B5/2p2NP1/P5K1/R7 w - - 2 23",
+        "predicted": "Nfe5+"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240151,
+          "depth": 14,
+          "choice": "Qh5",
+          "score": -169,
+          "pv": "23. Qh5 Bb7"
+        },
+        {
+          "requested": 240000,
+          "used": 240149,
+          "depth": 15,
+          "choice": "Qh5",
+          "score": -92,
+          "pv": "23. Qh5 Bb7"
+        },
+        {
+          "requested": 240000,
+          "used": 240170,
+          "depth": 17,
+          "choice": "Nfe5+",
+          "score": -202,
+          "pv": "23. Nfe5+ dxe5"
+        }
+      ],
+      "deep": [
+        {
+          "requested": 1200000,
+          "used": 1200568,
+          "depth": 22,
+          "choice": "Qh5",
+          "score": -6,
+          "pv": "23. Qh5 Qf6"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200662,
+          "depth": 20,
+          "choice": "Qh5",
+          "score": -10,
+          "pv": "23. Qh5 Bb7"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200150,
+          "depth": 22,
+          "choice": "Nfe5+",
+          "score": -241,
+          "pv": "23. Nfe5+ dxe5 24. Rf1+ Kxg6 25. Bd3+ Rf5 26. Bxf5+ Kf7"
+        }
+      ]
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 40,
+        "target": 47,
+        "fen": "r1bq1r1Q/3p1kp1/1p2n1N1/4p3/2B5/2p3P1/P5K1/R7 w - - 0 24",
+        "predicted": "Rf1+"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240106,
+          "depth": 18,
+          "choice": "Rf1+",
+          "score": -238,
+          "pv": "24. Rf1+ Kxg6"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 39,
+        "target": 40,
+        "fen": "r1b1k2r/bpp2p1n/p2p1q2/P2Pp3/1PN1P1N1/2P3P1/5PB1/R2Q1RK1 b kq - 0 20",
+        "predicted": "Qg6"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240096,
+          "depth": 18,
+          "choice": "Qg6",
+          "score": 293,
+          "pv": "20...Qg6 21. Nce3"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 39,
+        "target": 42,
+        "fen": "r1b1k2r/bpp2p1n/p2p2q1/P2Pp3/1PN1P3/2P1N1P1/5PB1/R2Q1RK1 b kq - 2 21",
+        "predicted": "Ng5"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240154,
+          "depth": 19,
+          "choice": "Ng5",
+          "score": 331,
+          "pv": "21...Ng5 22. Re1 Bh3 23. Ng4 Ke7 24. Nce3 Bxg2 25. Kxg2"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 39,
+        "target": 44,
+        "fen": "r1b1k2r/bpp2p2/p2p2q1/P2Pp1n1/1PN1P3/2P1N1P1/2Q2PB1/R4RK1 b kq - 4 22",
+        "predicted": "Nh3+"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240122,
+          "depth": 17,
+          "choice": "Nh3+",
+          "score": 520,
+          "pv": "22...Nh3+ 23. Bxh3"
+        }
+      ],
+      "deep": []
+    },
+    {
+      "position": {
+        "round": 6,
+        "initial": 39,
+        "target": 46,
+        "fen": "r1b1k2r/bpp2p2/p2p2q1/P2Pp3/1PN1P3/2P1N1PB/2Q2P2/R4RK1 b kq - 0 23",
+        "predicted": "Rxh3"
+      },
+      "quick": [
+        {
+          "requested": 240000,
+          "used": 240060,
+          "depth": 18,
+          "choice": "Bxh3",
+          "score": 550,
+          "pv": "23...Bxh3 24. Qe2 Qxe4 25. Qc2 Qf3 26. Qd1 Qf6 27. Re1"
+        },
+        {
+          "requested": 240000,
+          "used": 240191,
+          "depth": 17,
+          "choice": "Bxh3",
+          "score": 521,
+          "pv": "23...Bxh3 24. b5 axb5 25. Nb6 Rd8 26. Qe2 cxb6 27. axb6"
+        },
+        {
+          "requested": 240000,
+          "used": 240075,
+          "depth": 18,
+          "choice": "Rxh3",
+          "score": -5,
+          "pv": "23...Rxh3 24. Kg2 Qh7 25. Rh1 Ke7 26. Raf1 Bxe3 27. Nxe3"
+        }
+      ],
+      "deep": [
+        {
+          "requested": 1200000,
+          "used": 1200357,
+          "depth": 20,
+          "choice": "Bxh3",
+          "score": 604,
+          "pv": "23...Bxh3 24. Qe2 Qxe4 25. Qc2 Qf3 26. Qd1 Qf6 27. Re1"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200067,
+          "depth": 21,
+          "choice": "Bxh3",
+          "score": 595,
+          "pv": "23...Bxh3 24. Rae1 Qh5 25. f3 Bxf1 26. Rxf1 Qg5 27. Qf2"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200309,
+          "depth": 23,
+          "choice": "Rxh3",
+          "score": -5,
+          "pv": "23...Rxh3 24. Kg2"
+        }
+      ]
+    }
+  ]
+}

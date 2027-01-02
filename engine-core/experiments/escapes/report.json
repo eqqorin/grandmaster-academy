@@ -1,0 +1,74 @@
+{
+  "archive": {
+    "games": 416,
+    "wins": 0,
+    "draws": 2,
+    "losses": 414
+  },
+  "plies": 15497,
+  "short_wins": 0,
+  "avoidable": 0,
+  "delay": 3,
+  "matches": {
+    "escape-external": {
+      "plies": 3542,
+      "turns": [
+        1507,
+        1523
+      ],
+      "available": [
+        257,
+        248
+      ],
+      "played": [
+        133,
+        85
+      ],
+      "multiple": [
+        18,
+        23
+      ],
+      "identical_pairs": 0
+    },
+    "escape-default": {
+      "plies": 6040,
+      "turns": [
+        2702,
+        2698
+      ],
+      "available": [
+        400,
+        306
+      ],
+      "played": [
+        228,
+        137
+      ],
+      "multiple": [
+        20,
+        14
+      ],
+      "identical_pairs": 0
+    },
+    "escape-parent": {
+      "plies": 5915,
+      "turns": [
+        2639,
+        2636
+      ],
+      "available": [
+        356,
+        380
+      ],
+      "played": [
+        189,
+        171
+      ],
+      "multiple": [
+        25,
+        23
+      ],
+      "identical_pairs": 0
+    }
+  }
+}

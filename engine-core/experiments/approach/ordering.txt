@@ -1,0 +1,100 @@
+START depth=1 window=1268/1269 n=210
+  d5d4 val=1275 best=-30001
+START depth=1 window=1219/1325 n=243
+  d5d4 val=1316 best=-30001
+  f5g4 val=1322 best=1316
+  KG7 d=1 i=6 trim=false best=1322 a=1322 b=1325
+  depth=1 reduction=0 next=0
+  scout=1215
+  g8g7 val=1215 best=1322
+START depth=2 window=1365/1366 n=684
+  f5g4 val=1396 best=-30001
+START depth=3 window=1364/1365 n=1976
+  f5g4 val=1369 best=-30001
+START depth=3 window=1414/1415 n=2168
+  f5g4 val=1477 best=-30001
+START depth=4 window=1414/1415 n=5556
+  f5g4 val=1415 best=-30001
+START depth=4 window=1464/1465 n=6136
+  f5g4 val=1465 best=-30001
+START depth=4 window=1564/1565 n=11117
+  f5g4 val=1564 best=-30001
+  KG7 d=4 i=14 trim=false best=1564 a=1564 b=1565
+  depth=4 reduction=2 next=3
+  scout=1564
+  g8g7 val=1564 best=1564
+START depth=5 window=1564/1565 n=11925
+  f5g4 val=1575 best=-30001
+START depth=5 window=1613/1614 n=23447
+  f5g4 val=1613 best=-30001
+  KG7 d=5 i=14 trim=false best=1613 a=1613 b=1614
+  depth=5 reduction=2 next=4
+  scout=1613
+  g8g7 val=1613 best=1613
+START depth=5 window=1365/1614 n=27446
+  f5g4 val=1578 best=-30001
+  KG7 d=5 i=14 trim=false best=1578 a=1578 b=1614
+  depth=5 reduction=2 next=4
+  scout=1578
+  g8g7 val=1578 best=1578
+START depth=5 window=1602/1603 n=31431
+  f5g4 val=1578 best=-30001
+  d5d4 val=1602 best=1578
+  KG7 d=5 i=14 trim=false best=1602 a=1602 b=1603
+  depth=5 reduction=2 next=4
+  scout=1602
+  g8g7 val=1602 best=1602
+START depth=6 window=1602/1603 n=32061
+  f5g4 val=1602 best=-30001
+  KG7 d=6 i=14 trim=false best=1602 a=1602 b=1603
+  depth=6 reduction=2 next=5
+  scout=1602
+  g8g7 val=1602 best=1602
+START depth=6 window=1553/1603 n=45891
+  f5g4 val=1578 best=-30001
+  KG7 d=6 i=14 trim=false best=1578 a=1578 b=1603
+  depth=6 reduction=2 next=5
+  scout=1578
+  g8g7 val=1578 best=1578
+START depth=5 window=1602/1603 n=58993
+  f5g4 val=1578 best=-30001
+  d5d4 val=1602 best=1578
+  KG7 d=5 i=14 trim=false best=1602 a=1602 b=1603
+  depth=5 reduction=2 next=4
+  scout=1602
+  g8g7 val=1602 best=1602
+START depth=7 window=1602/1603 n=59068
+  d5d4 val=1602 best=-30001
+  f5g4 val=1607 best=1602
+START depth=5 window=1652/1653 n=116731
+  f5g4 val=1652 best=-30001
+  KG7 d=5 i=14 trim=false best=1652 a=1652 b=1653
+  depth=5 reduction=2 next=4
+  scout=1652
+  g8g7 val=1652 best=1652
+START depth=7 window=1652/1653 n=117029
+  f5g4 val=1652 best=-30001
+  KG7 d=7 i=14 trim=false best=1652 a=1652 b=1653
+  depth=7 reduction=2 next=6
+  scout=1652
+  g8g7 val=1652 best=1652
+START depth=7 window=1553/1653 n=139111
+  f5g4 val=1653 best=-30001
+START depth=5 window=1752/1753 n=178775
+  f5g4 val=1652 best=-30001
+  d5d4 val=1752 best=1652
+  KG7 d=5 i=8 trim=false best=1752 a=1752 b=1753
+  depth=5 reduction=2 next=4
+  scout=1752
+  g8g7 val=1752 best=1752
+START depth=7 window=1752/1753 n=178815
+  f5g4 val=29990 best=-30001
+START depth=5 window=1952/1953 n=186094
+  f5g4 val=1652 best=-30001
+  d5d4 val=1952 best=1652
+  KG7 d=5 i=8 trim=false best=1952 a=1952 b=1953
+  depth=5 reduction=2 next=4
+  scout=1952
+  g8g7 val=1952 best=1952
+START depth=7 window=1952/1953 n=186134
+  f5g4 val=29990 best=-30001

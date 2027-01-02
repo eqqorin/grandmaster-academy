@@ -1,0 +1,163 @@
+{
+  "totals": {
+    "games": 176,
+    "games_with_pair": 66,
+    "decisions": 7833,
+    "qualifying": 734,
+    "own": 244,
+    "opposing": 484,
+    "both": 6
+  },
+  "studies": [
+    {
+      "pgn": "pressure-external.pgn",
+      "games": 8,
+      "games_with_pair": 0,
+      "decisions": 279,
+      "qualifying": 0,
+      "own": 0,
+      "opposing": 0,
+      "both": 0
+    },
+    {
+      "pgn": "trend-external.pgn",
+      "games": 8,
+      "games_with_pair": 1,
+      "decisions": 352,
+      "qualifying": 4,
+      "own": 0,
+      "opposing": 4,
+      "both": 0
+    },
+    {
+      "pgn": "expanded-external.pgn",
+      "games": 12,
+      "games_with_pair": 7,
+      "decisions": 613,
+      "qualifying": 41,
+      "own": 4,
+      "opposing": 37,
+      "both": 0
+    },
+    {
+      "pgn": "correct-external.pgn",
+      "games": 12,
+      "games_with_pair": 5,
+      "decisions": 726,
+      "qualifying": 74,
+      "own": 43,
+      "opposing": 31,
+      "both": 0
+    },
+    {
+      "pgn": "dual-external.pgn",
+      "games": 12,
+      "games_with_pair": 5,
+      "decisions": 500,
+      "qualifying": 22,
+      "own": 2,
+      "opposing": 20,
+      "both": 0
+    },
+    {
+      "pgn": "mono-external.pgn",
+      "games": 12,
+      "games_with_pair": 7,
+      "decisions": 524,
+      "qualifying": 93,
+      "own": 60,
+      "opposing": 33,
+      "both": 0
+    },
+    {
+      "pgn": "pawnroot-external.pgn",
+      "games": 12,
+      "games_with_pair": 5,
+      "decisions": 455,
+      "qualifying": 51,
+      "own": 2,
+      "opposing": 49,
+      "both": 0
+    },
+    {
+      "pgn": "frontier-external.pgn",
+      "games": 12,
+      "games_with_pair": 4,
+      "decisions": 530,
+      "qualifying": 51,
+      "own": 24,
+      "opposing": 27,
+      "both": 0
+    },
+    {
+      "pgn": "ordering-external.pgn",
+      "games": 12,
+      "games_with_pair": 2,
+      "decisions": 551,
+      "qualifying": 15,
+      "own": 12,
+      "opposing": 3,
+      "both": 0
+    },
+    {
+      "pgn": "quick-long.pgn",
+      "games": 8,
+      "games_with_pair": 1,
+      "decisions": 317,
+      "qualifying": 5,
+      "own": 0,
+      "opposing": 5,
+      "both": 0
+    },
+    {
+      "pgn": "centralrisk-external.pgn",
+      "games": 12,
+      "games_with_pair": 4,
+      "decisions": 571,
+      "qualifying": 92,
+      "own": 26,
+      "opposing": 66,
+      "both": 0
+    },
+    {
+      "pgn": "coord-external.pgn",
+      "games": 20,
+      "games_with_pair": 10,
+      "decisions": 916,
+      "qualifying": 127,
+      "own": 24,
+      "opposing": 100,
+      "both": 3
+    },
+    {
+      "pgn": "proof-external.pgn",
+      "games": 12,
+      "games_with_pair": 6,
+      "decisions": 495,
+      "qualifying": 49,
+      "own": 0,
+      "opposing": 49,
+      "both": 0
+    },
+    {
+      "pgn": "shorter-external.pgn",
+      "games": 12,
+      "games_with_pair": 4,
+      "decisions": 486,
+      "qualifying": 61,
+      "own": 14,
+      "opposing": 44,
+      "both": 3
+    },
+    {
+      "pgn": "protected-external.pgn",
+      "games": 12,
+      "games_with_pair": 5,
+      "decisions": 518,
+      "qualifying": 49,
+      "own": 33,
+      "opposing": 16,
+      "both": 0
+    }
+  ]
+}

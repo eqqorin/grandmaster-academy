@@ -1,0 +1,152 @@
+{
+  "approach-external": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "Stockfish 19"
+    ],
+    "hashes": [
+      "ff4c7c78532e4f070992d3504988f6493a05e43ca86417e49244a9dc55bc10a8",
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+    ],
+    "reference": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "book": "1e0b323f8f8a4588add99f9e5097b34052fb57ea7e3996d467d34a4ef92a52e0",
+    "offset": 104,
+    "opening_pairs": 8,
+    "jobs": 1,
+    "requested_ms": 150,
+    "nodes_per_move": null,
+    "median_elapsed_ms": [
+      145.56,
+      152.73
+    ],
+    "score_percent": 0.0,
+    "pairs_ahead": 0,
+    "pairs_tied": 0,
+    "pairs_behind": 8,
+    "zero_depth": [
+      0,
+      0
+    ],
+    "missing_depth": [
+      0,
+      0
+    ],
+    "missing_nodes": [
+      0,
+      0
+    ],
+    "complete": true,
+    "wins": 0,
+    "draws": 0,
+    "losses": 16,
+    "points": 0.0,
+    "pair_histogram": [
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_depth": [
+      9.3,
+      34.38
+    ],
+    "turns": [
+      641,
+      649
+    ],
+    "zero_nodes": [
+      0,
+      0
+    ],
+    "candidate_depth_zero": [],
+    "terminations": {
+      "checkmate": 16
+    },
+    "pgn_sha256": "dcafa0973885f894cde39b88cd6ef5cf0231bdf24f1f8f2c144cc26670ab907c",
+    "log_sha256": "62260942998364ed1d9066d7ce657f2e597aef3dad59af057d29cf488b5d11a6",
+    "at_least_twice_requested_time": [
+      18,
+      31
+    ]
+  },
+  "approach-default": {
+    "engines": [
+      "gma-engine-v1.1-smp-tb",
+      "gma-engine-v1.1-smp-tb"
+    ],
+    "hashes": [
+      "ff4c7c78532e4f070992d3504988f6493a05e43ca86417e49244a9dc55bc10a8",
+      "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8"
+    ],
+    "reference": null,
+    "book": "1e0b323f8f8a4588add99f9e5097b34052fb57ea7e3996d467d34a4ef92a52e0",
+    "offset": 112,
+    "opening_pairs": 24,
+    "jobs": 2,
+    "requested_ms": null,
+    "nodes_per_move": 12000,
+    "median_elapsed_ms": [
+      12.17,
+      12.32
+    ],
+    "score_percent": 51.042,
+    "pairs_ahead": 1,
+    "pairs_tied": 23,
+    "pairs_behind": 0,
+    "zero_depth": [
+      0,
+      0
+    ],
+    "missing_depth": [
+      0,
+      0
+    ],
+    "missing_nodes": [
+      0,
+      0
+    ],
+    "complete": true,
+    "wins": 17,
+    "draws": 15,
+    "losses": 16,
+    "points": 24.5,
+    "pair_histogram": [
+      0,
+      0,
+      23,
+      1,
+      0
+    ],
+    "mean_depth": [
+      6.17,
+      6.15
+    ],
+    "turns": [
+      3288,
+      3287
+    ],
+    "zero_nodes": [
+      0,
+      0
+    ],
+    "candidate_depth_zero": [],
+    "terminations": {
+      "checkmate": 33,
+      "threefold repetition": 8,
+      "insufficient material": 4,
+      "fifty moves": 3
+    },
+    "pgn_sha256": "7f1373b9216465f2d548d3799cb5041e51f0ff9274fa986b2e08de849f3fa449",
+    "log_sha256": "645fcb2082c268bf92901da662a47da95b824ab95984fe0225c5bd7d21aa55bf"
+  }
+}

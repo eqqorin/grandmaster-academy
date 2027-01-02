@@ -1,0 +1,107 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": 12,
+  "sources": {
+    "pawnroot-external.pgn": "4947d102b70f293c54e0e002dc8509debe93a20ba945495aafe89ade33e03a6d"
+  },
+  "decisions": [
+    {
+      "round": "91",
+      "fen": "r4rk1/2b1np1p/p5q1/5p2/3Np3/1QP4P/P3BPP1/3R1RK1 w - - 0 25",
+      "ply": 49,
+      "move": "h4",
+      "suggestion": "Rfe1",
+      "best_cp": -108,
+      "played_cp": -362,
+      "reply": "25. h4 Kh8 26. Kh1 Rg8 27. Rg1 Qf6",
+      "alternative": "25. Rfe1 Kh8"
+    },
+    {
+      "round": "93",
+      "fen": "r1b1R3/ppq2ppk/3b3p/3p4/8/2PP2PP/PP3PB1/RNB3K1 w - - 1 16",
+      "ply": 31,
+      "move": "Bxd5",
+      "suggestion": "Nd2",
+      "best_cp": -128,
+      "played_cp": -433,
+      "reply": "16. Bxd5 Bxg3 17. Be4+ f5 18. Bg2 Bh2+",
+      "alternative": "16. Nd2 Rb8"
+    },
+    {
+      "round": "93",
+      "fen": "r4rk1/ppq1bpp1/7p/3Nn3/2P1B3/6P1/PP2QP2/R1B2K2 b - - 0 18",
+      "ply": 36,
+      "move": "Qd6",
+      "suggestion": "Qd8",
+      "best_cp": -51,
+      "played_cp": -154,
+      "reply": "18... Qd6 19. Bf4",
+      "alternative": "18... Qd8 19. Bf4"
+    },
+    {
+      "round": "94",
+      "fen": "r1bqkb1r/1p1n1pp1/2p1p3/p2p2Np/P2PP1nP/2P3PB/1PQN1P2/R1B1K2R b KQkq - 0 11",
+      "ply": 22,
+      "move": "dxe4",
+      "suggestion": "Be7",
+      "best_cp": -114,
+      "played_cp": -218,
+      "reply": "11... dxe4 12. Ndxe4 Ndf6 13. O-O Nxe4 14. Nxe4",
+      "alternative": "11... Be7 12. Ndf3 dxe4 13. Nxe4 c5 14. O-O"
+    },
+    {
+      "round": "94",
+      "fen": "3r2k1/5pp1/5n2/4q2p/pB2P2P/2P2PPR/2Q5/1K6 w - - 0 29",
+      "ply": 57,
+      "move": "Qxa4",
+      "suggestion": "Qe2",
+      "best_cp": -147,
+      "played_cp": -594,
+      "reply": "29. Qxa4 Nxe4 30. Qa5 Nd2+ 31. Kc2 Rd5",
+      "alternative": "29. Qe2 Rb8"
+    },
+    {
+      "round": "95",
+      "fen": "r3r1k1/1p1n1pp1/2pqpn1p/p4b2/P4P2/2PPBNPP/1PQ1B3/R3K2R w KQ - 2 17",
+      "ply": 33,
+      "move": "O-O-O",
+      "suggestion": "g4",
+      "best_cp": -126,
+      "played_cp": -218,
+      "reply": "17. O-O-O Nd5",
+      "alternative": "17. g4 Bh7"
+    },
+    {
+      "round": "95",
+      "fen": "r3r1k1/1p1n1ppp/q1p1p3/p2nP3/P1PN1P2/8/1P2Q1PP/R1B2R1K b - - 0 18",
+      "ply": 36,
+      "move": "Nb4",
+      "suggestion": "Ne7",
+      "best_cp": -72,
+      "played_cp": -165,
+      "reply": "18... Nb4 19. Be3 Rad8 20. Rad1 f5 21. g4",
+      "alternative": "18... Ne7 19. Be3"
+    },
+    {
+      "round": "96",
+      "fen": "3q4/p1r1Rpbk/Pp1p2pp/1B6/2P5/3R1N1P/bP2QPP1/6K1 b - - 0 26",
+      "ply": 52,
+      "move": "Rxe7",
+      "suggestion": "Qxe7",
+      "best_cp": -125,
+      "played_cp": -539,
+      "reply": "26... Rxe7 27. Qc2 Qc8 28. Ra3 Bxc4 29. Qxc4",
+      "alternative": "26... Qxe7 27. Qxe7"
+    }
+  ]
+}

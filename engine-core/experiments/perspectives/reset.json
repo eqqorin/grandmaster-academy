@@ -1,0 +1,12 @@
+{
+  "engine": "55cf564be309519d615ac11548c95cfc0abb2a2f7adf49e9d913772da1cd2bbc",
+  "archive": "e545b4b0834c7e78edb6e2b5e06374e2aacee318020740f3754f8d6bb8aadf83",
+  "depth": 6,
+  "games": 32,
+  "reset_checks": 64,
+  "comparisons": 96,
+  "cold_nodes": 804553,
+  "warm_nodes": 813520,
+  "changed_moves": 21,
+  "changed_searches": 94
+}

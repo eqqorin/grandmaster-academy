@@ -1,0 +1,448 @@
+{
+  "fixed": {
+    "10000": {
+      "before": 1154,
+      "after": 1154,
+      "fixed": [
+        "01A5W"
+      ],
+      "lost": [
+        "00hCU"
+      ],
+      "other": []
+    },
+    "20000": {
+      "before": 1167,
+      "after": 1168,
+      "fixed": [
+        "04F9F"
+      ],
+      "lost": [],
+      "other": []
+    },
+    "500": {
+      "before": 12,
+      "after": 12,
+      "fixed": [],
+      "lost": [],
+      "other": []
+    },
+    "4000": {
+      "before": 80,
+      "after": 80,
+      "fixed": [],
+      "lost": [],
+      "other": []
+    }
+  },
+  "branches": {
+    "Nf6": {
+      "before": [
+        -5,
+        -52,
+        -54
+      ],
+      "after": [
+        -70,
+        -81,
+        -85
+      ]
+    },
+    "b5": {
+      "before": [
+        -83,
+        -71,
+        -77
+      ],
+      "after": [
+        -102,
+        -91,
+        -92
+      ]
+    }
+  },
+  "seven": [
+    {
+      "game": 4,
+      "moves": [
+        "Rfd1",
+        "h4",
+        "h4"
+      ],
+      "reference": "Nf3",
+      "gap": [
+        166,
+        19,
+        19
+      ]
+    },
+    {
+      "game": 5,
+      "moves": [
+        "Nf3",
+        "d4",
+        "d4"
+      ],
+      "reference": "Ne2",
+      "gap": [
+        250,
+        12,
+        12
+      ]
+    },
+    {
+      "game": 6,
+      "moves": [
+        "g6",
+        "g6",
+        "g6"
+      ],
+      "reference": "g6",
+      "gap": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "game": 14,
+      "moves": [
+        "Qd8",
+        "Qe7",
+        "Qe7"
+      ],
+      "reference": "Qe7",
+      "gap": [
+        39,
+        0,
+        0
+      ]
+    },
+    {
+      "game": 19,
+      "moves": [
+        "Nf6",
+        "Bg7",
+        "Bg7"
+      ],
+      "reference": "b5",
+      "gap": [
+        117,
+        58,
+        58
+      ]
+    },
+    {
+      "game": 21,
+      "moves": [
+        "Rad1",
+        "Rad1",
+        "Nf5"
+      ],
+      "reference": "Bf1",
+      "gap": [
+        159,
+        159,
+        114
+      ]
+    },
+    {
+      "game": 22,
+      "moves": [
+        "b6",
+        "a6",
+        "a6"
+      ],
+      "reference": "a6",
+      "gap": [
+        60,
+        0,
+        0
+      ]
+    }
+  ],
+  "gap_sum": [
+    791,
+    248,
+    203
+  ],
+  "positions": 34,
+  "sum_absolute_difference": {
+    "before": 3316,
+    "after": 3087
+  },
+  "trace": [
+    {
+      "game": 19,
+      "line": "Nf6",
+      "move": "Nf6",
+      "before": -5,
+      "after": -70,
+      "reference": -240
+    },
+    {
+      "game": 19,
+      "line": "Nf6",
+      "move": "f5",
+      "before": -42,
+      "after": -81,
+      "reference": -226
+    },
+    {
+      "game": 19,
+      "line": "Nf6",
+      "move": "Nd7",
+      "before": -78,
+      "after": -93,
+      "reference": -217
+    },
+    {
+      "game": 19,
+      "line": "Nf6",
+      "move": "Nf3",
+      "before": -81,
+      "after": -90,
+      "reference": -236
+    },
+    {
+      "game": 19,
+      "line": "Nf6",
+      "move": "Bg7",
+      "before": -69,
+      "after": -104,
+      "reference": -218
+    },
+    {
+      "game": 19,
+      "line": "Nf6",
+      "move": "h4",
+      "before": -24,
+      "after": -56,
+      "reference": -232
+    },
+    {
+      "game": 19,
+      "line": "Nf6",
+      "move": "Ne5",
+      "before": -102,
+      "after": -84,
+      "reference": -285
+    },
+    {
+      "game": 19,
+      "line": "Nf6",
+      "move": "h5",
+      "before": -42,
+      "after": -32,
+      "reference": -245
+    },
+    {
+      "game": 19,
+      "line": "b5",
+      "move": "b5",
+      "before": -83,
+      "after": -102,
+      "reference": -131
+    },
+    {
+      "game": 19,
+      "line": "b5",
+      "move": "cxb5",
+      "before": -71,
+      "after": -83,
+      "reference": -144
+    },
+    {
+      "game": 19,
+      "line": "b5",
+      "move": "a6",
+      "before": -74,
+      "after": -88,
+      "reference": -137
+    },
+    {
+      "game": 19,
+      "line": "b5",
+      "move": "a4",
+      "before": -75,
+      "after": -75,
+      "reference": -134
+    },
+    {
+      "game": 19,
+      "line": "b5",
+      "move": "axb5",
+      "before": -77,
+      "after": -82,
+      "reference": -126
+    },
+    {
+      "game": 19,
+      "line": "b5",
+      "move": "Bxb5",
+      "before": -70,
+      "after": -80,
+      "reference": -132
+    },
+    {
+      "game": 19,
+      "line": "b5",
+      "move": "Ba6",
+      "before": -102,
+      "after": -103,
+      "reference": -142
+    },
+    {
+      "game": 19,
+      "line": "b5",
+      "move": "Bxa6",
+      "before": -106,
+      "after": -107,
+      "reference": -124
+    },
+    {
+      "game": 21,
+      "line": "Bf1",
+      "move": "Bf1",
+      "before": -95,
+      "after": -95,
+      "reference": -43
+    },
+    {
+      "game": 21,
+      "line": "Bf1",
+      "move": "f6",
+      "before": -108,
+      "after": -108,
+      "reference": -49
+    },
+    {
+      "game": 21,
+      "line": "Bf1",
+      "move": "Qg3",
+      "before": -76,
+      "after": -76,
+      "reference": -45
+    },
+    {
+      "game": 21,
+      "line": "Bf1",
+      "move": "Kh8",
+      "before": -37,
+      "after": -37,
+      "reference": -52
+    },
+    {
+      "game": 21,
+      "line": "Bf1",
+      "move": "Nf5",
+      "before": -88,
+      "after": -88,
+      "reference": -52
+    },
+    {
+      "game": 21,
+      "line": "Bf1",
+      "move": "g6",
+      "before": -77,
+      "after": -77,
+      "reference": -38
+    },
+    {
+      "game": 21,
+      "line": "Bf1",
+      "move": "Qe3",
+      "before": -62,
+      "after": -62,
+      "reference": -45
+    },
+    {
+      "game": 21,
+      "line": "Bf1",
+      "move": "Qb4",
+      "before": -62,
+      "after": -62,
+      "reference": -52
+    },
+    {
+      "game": 21,
+      "line": "Nf5",
+      "move": "Nf5",
+      "before": -12,
+      "after": -12,
+      "reference": -150
+    },
+    {
+      "game": 21,
+      "line": "Nf5",
+      "move": "Bxf5",
+      "before": -43,
+      "after": -43,
+      "reference": -139
+    },
+    {
+      "game": 21,
+      "line": "Nf5",
+      "move": "exf5",
+      "before": -66,
+      "after": -66,
+      "reference": -151
+    },
+    {
+      "game": 21,
+      "line": "Nf5",
+      "move": "f6",
+      "before": -33,
+      "after": -33,
+      "reference": -158
+    },
+    {
+      "game": 21,
+      "line": "Nf5",
+      "move": "Qg3",
+      "before": -33,
+      "after": -33,
+      "reference": -150
+    },
+    {
+      "game": 21,
+      "line": "Nf5",
+      "move": "Nxd3",
+      "before": -38,
+      "after": -38,
+      "reference": -139
+    },
+    {
+      "game": 21,
+      "line": "Nf5",
+      "move": "cxd3",
+      "before": -45,
+      "after": -45,
+      "reference": -137
+    },
+    {
+      "game": 21,
+      "line": "Nf5",
+      "move": "c6",
+      "before": -38,
+      "after": -38,
+      "reference": -168
+    },
+    {
+      "game": 21,
+      "line": "Rad1",
+      "move": "Rad1",
+      "before": -22,
+      "after": -22,
+      "reference": -189
+    },
+    {
+      "game": 21,
+      "line": "Rad1",
+      "move": "f6",
+      "before": -42,
+      "after": -42,
+      "reference": -180
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "ordinary": [
+    {
+      "limit": 10000,
+      "scores": [
+        1149,
+        1151
+      ],
+      "gains": 7,
+      "losses": 5
+    },
+    {
+      "limit": 20000,
+      "scores": [
+        1163,
+        1166
+      ],
+      "gains": 9,
+      "losses": 6
+    }
+  ],
+  "promotion": [
+    {
+      "limit": 500,
+      "scores": [
+        2163,
+        2167
+      ],
+      "gains": 7,
+      "losses": 3
+    },
+    {
+      "limit": 4000,
+      "scores": [
+        2139,
+        2133
+      ],
+      "gains": 3,
+      "losses": 9
+    }
+  ],
+  "archive": {
+    "total": 121,
+    "different": 33,
+    "agreements": [
+      62,
+      61
+    ],
+    "better": 13,
+    "worse": 17,
+    "tied": 91,
+    "median": 0,
+    "sum_cp": -585,
+    "clipped_100_cp_sum": -142,
+    "changes": [
+      {
+        "round": "8",
+        "source": "forks/frontier-quick.pgn",
+        "ply": 61,
+        "moves": [
+          "b4",
+          "Nxd5"
+        ],
+        "cp": [
+          -129,
+          -495
+        ],
+        "delta": -366
+      },
+      {
+        "round": "88",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 34,
+        "moves": [
+          "O-O",
+          "Qc7"
+        ],
+        "cp": [
+          -195,
+          -475
+        ],
+        "delta": -280
+      },
+      {
+        "round": "41",
+        "source": "perspectives/mono-quick.pgn",
+        "ply": 75,
+        "moves": [
+          "Kd3",
+          "Na3"
+        ],
+        "cp": [
+          -390,
+          -661
+        ],
+        "delta": -271
+      },
+      {
+        "round": "50",
+        "source": "perspectives/dual-quick.pgn",
+        "ply": 98,
+        "moves": [
+          "a4",
+          "Be3"
+        ],
+        "cp": [
+          -303,
+          -547
+        ],
+        "delta": -244
+      },
+      {
+        "round": "87",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 73,
+        "moves": [
+          "Rxd5",
+          "Bf4"
+        ],
+        "cp": [
+          -407,
+          -643
+        ],
+        "delta": -236
+      },
+      {
+        "round": "99",
+        "source": "coordination/coord-correct.pgn",
+        "ply": 58,
+        "moves": [
+          "Bf6",
+          "Qf3"
+        ],
+        "cp": [
+          -589,
+          -694
+        ],
+        "delta": -105
+      },
+      {
+        "round": "83",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 78,
+        "moves": [
+          "Kf5",
+          "Re1+"
+        ],
+        "cp": [
+          -317,
+          -370
+        ],
+        "delta": -53
+      },
+      {
+        "round": "75",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 96,
+        "moves": [
+          "Re3",
+          "Be5"
+        ],
+        "cp": [
+          -649,
+          -700
+        ],
+        "delta": -51
+      },
+      {
+        "round": "5",
+        "source": "forks/ordering-quick.pgn",
+        "ply": 37,
+        "moves": [
+          "Rxa1",
+          "Qg7"
+        ],
+        "cp": [
+          -20,
+          -67
+        ],
+        "delta": -47
+      },
+      {
+        "round": "108",
+        "source": "coordination/coord-correct.pgn",
+        "ply": 147,
+        "moves": [
+          "Bc3",
+          "Be1"
+        ],
+        "cp": [
+          -664,
+          -698
+        ],
+        "delta": -34
+      },
+      {
+        "round": "16",
+        "source": "forks/ordering-quick.pgn",
+        "ply": 58,
+        "moves": [
+          "Ne6",
+          "Nh7"
+        ],
+        "cp": [
+          -772,
+          -806
+        ],
+        "delta": -34
+      },
+      {
+        "round": "94",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 80,
+        "moves": [
+          "Qg3+",
+          "Qg5+"
+        ],
+        "cp": [
+          852,
+          822
+        ],
+        "delta": -30
+      },
+      {
+        "round": "41",
+        "source": "perspectives/dual-quick.pgn",
+        "ply": 70,
+        "moves": [
+          "Kf7",
+          "f4"
+        ],
+        "cp": [
+          -844,
+          -869
+        ],
+        "delta": -25
+      },
+      {
+        "round": "14",
+        "source": "forks/ordering-quick.pgn",
+        "ply": 68,
+        "moves": [
+          "Bf5",
+          "Ke7"
+        ],
+        "cp": [
+          -364,
+          -370
+        ],
+        "delta": -6
+      },
+      {
+        "round": "80",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 81,
+        "moves": [
+          "Kc6",
+          "Kc7"
+        ],
+        "cp": [
+          742,
+          737
+        ],
+        "delta": -5
+      },
+      {
+        "round": "84",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 67,
+        "moves": [
+          "Rc1",
+          "a6"
+        ],
+        "cp": [
+          -1015,
+          -1017
+        ],
+        "delta": -2
+      },
+      {
+        "round": "6",
+        "source": "forks/ordering-quick.pgn",
+        "ply": 109,
+        "moves": [
+          "Kh7",
+          "Kg8"
+        ],
+        "cp": [
+          -4996,
+          -4997
+        ],
+        "delta": -1
+      },
+      {
+        "round": "88",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 77,
+        "moves": [
+          "Kxh4",
+          "Ra6+"
+        ],
+        "cp": [
+          -550,
+          -545
+        ],
+        "delta": 5
+      },
+      {
+        "round": "55",
+        "source": "perspectives/dual-quick.pgn",
+        "ply": 77,
+        "moves": [
+          "Nc5",
+          "Nd4"
+        ],
+        "cp": [
+          -753,
+          -741
+        ],
+        "delta": 12
+      },
+      {
+        "round": "60",
+        "source": "center/centralrisk-quick.pgn",
+        "ply": 113,
+        "moves": [
+          "Rd7",
+          "Bb3"
+        ],
+        "cp": [
+          -799,
+          -785
+        ],
+        "delta": 14
+      },
+      {
+        "round": "82",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 53,
+        "moves": [
+          "c4",
+          "Rg3"
+        ],
+        "cp": [
+          -11,
+          16
+        ],
+        "delta": 27
+      },
+      {
+        "round": "15",
+        "source": "forks/ordering-quick.pgn",
+        "ply": 100,
+        "moves": [
+          "Rc2",
+          "Rc1"
+        ],
+        "cp": [
+          -591,
+          -564
+        ],
+        "delta": 27
+      },
+      {
+        "round": "5",
+        "source": "forks/frontier-quick.pgn",
+        "ply": 69,
+        "moves": [
+          "bxc3",
+          "Qg8+"
+        ],
+        "cp": [
+          644,
+          675
+        ],
+        "delta": 31
+      },
+      {
+        "round": "46",
+        "source": "perspectives/mono-quick.pgn",
+        "ply": 70,
+        "moves": [
+          "Rg8",
+          "Nb2"
+        ],
+        "cp": [
+          215,
+          278
+        ],
+        "delta": 63
+      },
+      {
+        "round": "47",
+        "source": "perspectives/mono-quick.pgn",
+        "ply": 67,
+        "moves": [
+          "Rd5",
+          "Nd3"
+        ],
+        "cp": [
+          -204,
+          -133
+        ],
+        "delta": 71
+      },
+      {
+        "round": "73",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 38,
+        "moves": [
+          "Nfxd6",
+          "Nexd6"
+        ],
+        "cp": [
+          65,
+          161
+        ],
+        "delta": 96
+      },
+      {
+        "round": "59",
+        "source": "center/centralrisk-quick.pgn",
+        "ply": 41,
+        "moves": [
+          "Nf3",
+          "e4"
+        ],
+        "cp": [
+          -40,
+          63
+        ],
+        "delta": 103
+      },
+      {
+        "round": "83",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 57,
+        "moves": [
+          "Qf4",
+          "d5"
+        ],
+        "cp": [
+          -449,
+          -303
+        ],
+        "delta": 146
+      },
+      {
+        "round": "47",
+        "source": "perspectives/carry-quick.pgn",
+        "ply": 74,
+        "moves": [
+          "Kg6",
+          "Nxg3"
+        ],
+        "cp": [
+          187,
+          369
+        ],
+        "delta": 182
+      },
+      {
+        "round": "78",
+        "source": "coordination/coord-quick.pgn",
+        "ply": 113,
+        "moves": [
+          "Kh3",
+          "Kf3"
+        ],
+        "cp": [
+          11,
+          439
+        ],
+        "delta": 428
+      }
+    ]
+  }
+}

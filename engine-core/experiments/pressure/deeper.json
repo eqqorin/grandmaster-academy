@@ -1,0 +1,358 @@
+{
+  "source": "6032746c0aea98ef24caeb562a1b3d483f08f749f00c19c76ca4fe0d19e8fe7e",
+  "engines": [
+    "9cdf2e90306aa3630e4a002538e3ffaa64c524a463c8698ccf668ede7b962ec6",
+    "4705ddd8258bc88318fdb28cbf9fcaf8070d0681bb4ba324acafab16d7847412",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "rows": [
+    {
+      "item": {
+        "round": 1,
+        "ply": 31,
+        "fen": "2kr1b1r/pp1q4/2n5/2p2ppB/4p3/2P1P2P/P2P1PP1/R1BQ1RK1 w - - 0 16",
+        "compact": {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 9,
+          "choice": "Be2",
+          "score": 56,
+          "pv": "16. Be2 Ne5 17. Rb1 Nd3 18. Bb2 Bg7 19. f4 gxf4"
+        },
+        "reference": {
+          "requested": 240000,
+          "used": 240321,
+          "depth": 16,
+          "choice": "Be2",
+          "score": -311,
+          "pv": "16. Be2 g4 17. Qa4 Bd6 18. Rb1 Rdg8 19. Ba3 Rg6"
+        },
+        "after": "2kr3r/pp1q2b1/8/2p2p2/4pp2/2PnP2P/PB1PB1P1/1R1Q1RK1 w - - 0 20"
+      },
+      "deep": [
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Rb1",
+          "score": 29,
+          "pv": "16. Rb1 Ne5 17. f4 gxf4 18. Rxf4 Kb8 19. Rf1 Qe6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Be2",
+          "score": 38,
+          "pv": "16. Be2 Ne5 17. Qb3 Bg7 18. Rb1 b6 19. Qb5 Qxb5"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400475,
+          "depth": 22,
+          "choice": "Rb1",
+          "score": -336,
+          "pv": "16. Rb1 Ne5"
+        }
+      ],
+      "leaf": {
+        "requested": 240000,
+        "used": 240255,
+        "depth": 16,
+        "choice": "exf4",
+        "score": -265,
+        "pv": "20. exf4 Qc6"
+      }
+    },
+    {
+      "item": {
+        "round": 1,
+        "ply": 39,
+        "fen": "2kr1b1r/ppq5/8/1Bp2p2/4p1p1/1QP1Pn1P/P2P1PP1/1RB2RK1 w - - 4 20",
+        "compact": {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 10,
+          "choice": "gxf3",
+          "score": 36,
+          "pv": "20. gxf3 gxf3 21. Qe6+ Kb8 22. Qg6 Rxh3 23. Re1 Qh2+"
+        },
+        "reference": {
+          "requested": 240000,
+          "used": 240097,
+          "depth": 24,
+          "choice": "gxf3",
+          "score": -845,
+          "pv": "20. gxf3 Rxh3 21. Bd7+ Rxd7 22. Qxb7+ Qxb7 23. Rxb7 Rxb7"
+        },
+        "after": "1k1r1b2/pp6/6Q1/1Bp2p2/4p3/2P1Pp1r/P2P1P1q/1RB1R1K1 w - - 2 24"
+      },
+      "deep": [
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "gxf3",
+          "score": -240,
+          "pv": "20. gxf3 Rxh3 21. Bd7+ Rxd7 22. f4 Qd6 23. Rd1 Qg6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "gxf3",
+          "score": -197,
+          "pv": "20. gxf3 Rxh3 21. Bd7+ Rxd7 22. f4 Qd6 23. Qg8 Rg7"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400309,
+          "depth": 30,
+          "choice": "gxf3",
+          "score": -1092,
+          "pv": "20. gxf3 gxf3"
+        }
+      ],
+      "leaf": {
+        "requested": 240000,
+        "used": 240174,
+        "depth": 36,
+        "choice": "Kf1",
+        "score": -4995,
+        "pv": "24. Kf1 Rh6 25. Rd1 Rxg6 26. Ke1 Rg1+ 27. Bf1 Rxf1+"
+      }
+    },
+    {
+      "item": {
+        "round": 5,
+        "ply": 40,
+        "fen": "1k1rr3/1ppqbpp1/p2p1n1p/1P1P4/P5PP/2NQ1P2/3B1P2/R2K3R b - - 0 20",
+        "compact": {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 9,
+          "choice": "a5",
+          "score": 22,
+          "pv": "20...a5 21. Be3 Qc8 22. g5 hxg5 23. hxg5 Nd7 24. Qh7"
+        },
+        "reference": {
+          "requested": 240000,
+          "used": 240089,
+          "depth": 18,
+          "choice": "a5",
+          "score": -281,
+          "pv": "20...a5 21. g5"
+        },
+        "after": "1kqrr3/1ppnbppQ/3p4/pP1P2P1/P7/2N1BP2/5P2/R2K3R b - - 2 24"
+      },
+      "deep": [
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "a5",
+          "score": -35,
+          "pv": "20...a5 21. g5 Ng8 22. Qh7 hxg5 23. hxg5 f6 24. g6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "axb5",
+          "score": 7,
+          "pv": "20...axb5 21. axb5 Qc8 22. Be3 b6 23. g5 Nd7 24. gxh6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400151,
+          "depth": 25,
+          "choice": "a5",
+          "score": -272,
+          "pv": "20...a5 21. g5 Ng8 22. Ne2 b6 23. Nd4 Kb7 24. Qc4"
+        }
+      ],
+      "leaf": {
+        "requested": 240000,
+        "used": 240033,
+        "depth": 16,
+        "choice": "Rh8",
+        "score": 652,
+        "pv": "24...Rh8 25. Kc2 Rxh7 26. Rxh7 Nc5 27. Rah1 b6 28. Kb2"
+      }
+    },
+    {
+      "item": {
+        "round": 6,
+        "ply": 32,
+        "fen": "r1bqk2r/1ppp2pp/6p1/3PN1n1/8/2p2NP1/P5K1/R2Q1B1R b kq - 0 16",
+        "compact": {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 8,
+          "choice": "O-O",
+          "score": 4,
+          "pv": "16...O-O 17. d6 Ne6 18. Bc4 cxd6 19. Qxd6 c2 20. Rac1"
+        },
+        "reference": {
+          "requested": 240000,
+          "used": 240081,
+          "depth": 16,
+          "choice": "Qf6",
+          "score": -237,
+          "pv": "16...Qf6 17. Nxg5"
+        },
+        "after": "r1bq1rk1/1p1p2pp/3Qn1p1/4N3/2B5/5NP1/P1p3K1/2R4R b - - 1 20"
+      },
+      "deep": [
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "O-O",
+          "score": -19,
+          "pv": "16...O-O 17. d6 Ne6 18. Bc4 b5 19. Bxb5 Bb7 20. dxc7"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "O-O",
+          "score": 30,
+          "pv": "16...O-O 17. d6 Ne6 18. Bc4 Re8 19. Rc1 b5 20. dxc7"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400519,
+          "depth": 21,
+          "choice": "O-O",
+          "score": -194,
+          "pv": "16...O-O 17. d6"
+        }
+      ],
+      "leaf": {
+        "requested": 240000,
+        "used": 240028,
+        "depth": 17,
+        "choice": "Ra6",
+        "score": -412,
+        "pv": "20...Ra6 21. Bxa6 bxa6 22. Kh2 Bb7 23. Rhf1 Be4 24. Nxd7"
+      }
+    },
+    {
+      "item": {
+        "round": 6,
+        "ply": 40,
+        "fen": "r1bq1r2/2pp2pk/1p1Pn1p1/4N3/2B5/2p2NP1/P5K1/R6Q b - - 1 20",
+        "compact": {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 9,
+          "choice": "Kg8",
+          "score": 170,
+          "pv": "20...Kg8 21. Nxg6 cxd6 22. Qh8+ Kf7 23. Nfe5+ dxe5 24. Rf1+"
+        },
+        "reference": {
+          "requested": 240000,
+          "used": 240089,
+          "depth": 18,
+          "choice": "Kg8",
+          "score": -150,
+          "pv": "20...Kg8 21. Nxg6"
+        },
+        "after": "r1bq1r1Q/3p1kp1/1p2n1N1/4p3/2B5/2p3P1/P5K1/5R2 b - - 1 24"
+      },
+      "deep": [
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Kg8",
+          "score": 205,
+          "pv": "20...Kg8 21. Nxg6 cxd6 22. Qh8+ Kf7 23. Nfe5+ dxe5 24. Rf1+"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Kg8",
+          "score": 204,
+          "pv": "20...Kg8 21. Nxg6 cxd6 22. Qh8+ Kf7 23. Nfe5+ dxe5 24. Rf1+"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400433,
+          "depth": 22,
+          "choice": "Kg8",
+          "score": -168,
+          "pv": "20...Kg8 21. Nxg6"
+        }
+      ],
+      "leaf": {
+        "requested": 240000,
+        "used": 240067,
+        "depth": 17,
+        "choice": "Kxg6",
+        "score": 235,
+        "pv": "24...Kxg6 25. Bd3+"
+      }
+    },
+    {
+      "item": {
+        "round": 6,
+        "ply": 39,
+        "fen": "r1b1k2r/bpp2p1n/p2p1q2/P2Pp3/1PN1P1p1/2P1N1P1/5PB1/R2Q1RK1 w kq - 2 20",
+        "compact": {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 9,
+          "choice": "Nxg4",
+          "score": 85,
+          "pv": "20. Nxg4 Qg6 21. Nge3 Ng5 22. Qc2 Nh3+ 23. Bxh3 Rxh3"
+        },
+        "reference": {
+          "requested": 240000,
+          "used": 240121,
+          "depth": 17,
+          "choice": "b5",
+          "score": -202,
+          "pv": "20. b5 Bc5"
+        },
+        "after": "r1b1k3/bpp2p2/p2p2q1/P2Pp3/1PN1P3/2P1N1Pr/2Q2P2/R4RK1 w q - 0 24"
+      },
+      "deep": [
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Nxg4",
+          "score": 57,
+          "pv": "20. Nxg4 Qg6 21. Nge3 Ng5 22. Re1 Bd7 23. Rc1 Nxe4"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Nxg4",
+          "score": 48,
+          "pv": "20. Nxg4 Qg6 21. Nge3 Ng5 22. Re1 Nxe4 23. Qc2 Ng5"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400569,
+          "depth": 23,
+          "choice": "b5",
+          "score": -247,
+          "pv": "20. b5 Bc5 21. bxa6 bxa6 22. Nxg4 Qg6 23. Nce3 Rg8"
+        }
+      ],
+      "leaf": {
+        "requested": 240000,
+        "used": 240048,
+        "depth": 16,
+        "choice": "Kg2",
+        "score": -3,
+        "pv": "24. Kg2 Ke7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "engine": "18f818bd3b28a15de8e127bb7304907771075facc994c1ca18f6955134f6ce5a",
+  "wasm": "ef08760ba80a3d484c0265c079d964059dc91283729dfac32ea75cd406d487ca",
+  "matched": 768,
+  "cases": [
+    {
+      "nodes": 2400000,
+      "depth": 14,
+      "move": "f4f8"
+    },
+    {
+      "nodes": 8000000,
+      "depth": 16,
+      "move": "f4f8"
+    }
+  ]
+}

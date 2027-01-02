@@ -1,0 +1,224 @@
+{
+  "total": {
+    "positions": 2084,
+    "fallback": 911,
+    "searched": 1968,
+    "gains": 1065,
+    "regressions": 8,
+    "nodes": 19416702
+  },
+  "classes": {
+    "b-2-capture": {
+      "positions": 128,
+      "fallback": 125,
+      "searched": 128,
+      "gains": 3,
+      "regressions": 0,
+      "nodes": 1536000
+    },
+    "b-2-king": {
+      "positions": 128,
+      "fallback": 27,
+      "searched": 126,
+      "gains": 99,
+      "regressions": 0,
+      "nodes": 1536000
+    },
+    "b-2-quiet": {
+      "positions": 128,
+      "fallback": 33,
+      "searched": 127,
+      "gains": 94,
+      "regressions": 0,
+      "nodes": 1536000
+    },
+    "b-4-capture": {
+      "positions": 26,
+      "fallback": 26,
+      "searched": 26,
+      "gains": 0,
+      "regressions": 0,
+      "nodes": 336
+    },
+    "b-4-king": {
+      "positions": 128,
+      "fallback": 0,
+      "searched": 128,
+      "gains": 128,
+      "regressions": 0,
+      "nodes": 103089
+    },
+    "b-4-quiet": {
+      "positions": 94,
+      "fallback": 86,
+      "searched": 94,
+      "gains": 8,
+      "regressions": 0,
+      "nodes": 4286
+    },
+    "n-2-capture": {
+      "positions": 128,
+      "fallback": 123,
+      "searched": 128,
+      "gains": 5,
+      "regressions": 0,
+      "nodes": 1536000
+    },
+    "n-2-king": {
+      "positions": 128,
+      "fallback": 26,
+      "searched": 126,
+      "gains": 100,
+      "regressions": 0,
+      "nodes": 1536000
+    },
+    "n-2-quiet": {
+      "positions": 128,
+      "fallback": 41,
+      "searched": 126,
+      "gains": 85,
+      "regressions": 0,
+      "nodes": 1536000
+    },
+    "n-4-capture": {
+      "positions": 44,
+      "fallback": 32,
+      "searched": 44,
+      "gains": 12,
+      "regressions": 0,
+      "nodes": 344251
+    },
+    "n-4-king": {
+      "positions": 128,
+      "fallback": 6,
+      "searched": 124,
+      "gains": 118,
+      "regressions": 0,
+      "nodes": 467005
+    },
+    "n-4-quiet": {
+      "positions": 128,
+      "fallback": 58,
+      "searched": 127,
+      "gains": 69,
+      "regressions": 0,
+      "nodes": 126428
+    },
+    "r-2-capture": {
+      "positions": 128,
+      "fallback": 127,
+      "searched": 123,
+      "gains": 1,
+      "regressions": 5,
+      "nodes": 1536000
+    },
+    "r-2-king": {
+      "positions": 128,
+      "fallback": 15,
+      "searched": 91,
+      "gains": 77,
+      "regressions": 1,
+      "nodes": 1536000
+    },
+    "r-2-quiet": {
+      "positions": 128,
+      "fallback": 31,
+      "searched": 119,
+      "gains": 89,
+      "regressions": 1,
+      "nodes": 1536000
+    },
+    "r-4-capture": {
+      "positions": 128,
+      "fallback": 126,
+      "searched": 128,
+      "gains": 2,
+      "regressions": 0,
+      "nodes": 1536000
+    },
+    "r-4-king": {
+      "positions": 128,
+      "fallback": 18,
+      "searched": 92,
+      "gains": 75,
+      "regressions": 1,
+      "nodes": 1499190
+    },
+    "r-4-quiet": {
+      "positions": 128,
+      "fallback": 11,
+      "searched": 111,
+      "gains": 100,
+      "regressions": 0,
+      "nodes": 1512117
+    }
+  },
+  "first_misses": {
+    "b-2-king": {
+      "key": "0220311b0a0f0a11020d",
+      "fen": "8/1P6/8/P7/3K4/8/2k4b/8 b - - 0 1",
+      "best": "Kb3",
+      "played": "Bg3"
+    },
+    "b-2-quiet": {
+      "key": "022c350006303022020b",
+      "fen": "8/b4P2/4P3/8/8/8/8/K5k1 b - - 0 1",
+      "best": "Bc5",
+      "played": "Bd4+"
+    },
+    "n-2-king": {
+      "key": "012236121e2d1e25020f",
+      "fen": "8/6P1/5n2/2P5/6k1/2K5/8/8 b - - 0 1",
+      "best": "Kf5",
+      "played": "Kf4"
+    },
+    "n-2-quiet": {
+      "key": "0120373136161625020d",
+      "fen": "8/1K4kP/8/P7/8/6n1/8/8 b - - 0 1",
+      "best": "Nf5",
+      "played": "Ne4"
+    },
+    "n-4-king": {
+      "key": "012630382b032b32040c",
+      "fen": "K7/P7/3k4/6P1/8/8/8/3n4 b - - 0 1",
+      "best": "Kc7",
+      "played": "Ne3"
+    },
+    "n-4-quiet": {
+      "key": "0120373f2f232334040b",
+      "fen": "7K/7P/7k/P2n4/8/8/8/8 b - - 0 1",
+      "best": "Ne7",
+      "played": "Kg6"
+    },
+    "r-2-capture": {
+      "key": "0325333d131d1d250213",
+      "fen": "5K2/3P4/8/5P2/5r2/3k4/8/8 b - - 0 1",
+      "best": "Rxf5+",
+      "played": "Rd4"
+    },
+    "r-2-king": {
+      "key": "0320323a101d10180213",
+      "fen": "2K5/2P5/8/P7/5r2/k7/8/8 b - - 0 1",
+      "best": "Ka4",
+      "played": "Rb4"
+    },
+    "r-2-quiet": {
+      "key": "03243233161515130213",
+      "fen": "8/2PK4/8/4P3/8/5rk1/8/8 b - - 0 1",
+      "best": "Rd3+",
+      "played": "Rf7+"
+    },
+    "r-4-king": {
+      "key": "0325322438123831040f",
+      "fen": "k7/2P5/8/4KP2/8/2r5/8/8 b - - 0 1",
+      "best": "Kb7",
+      "played": "Rxc7"
+    },
+    "r-4-quiet": {
+      "key": "0322300e031d1d3d0413",
+      "fen": "8/P7/8/2P5/5r2/8/6K1/3k4 b - - 0 1",
+      "best": "Rf8",
+      "played": "Ra4"
+    }
+  }
+}

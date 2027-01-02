@@ -1,0 +1,35 @@
+{
+  "levers-external": {
+    "pgn": "51e89f600081f040304d31daf25b7050044c7641ac6c5a6957f0a6eccc24f592",
+    "games": 24,
+    "plies": 2522,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "levers-default": {
+    "pgn": "dac19c835d16585c03205eb7d563e34ee7b38c25edaf64e11ed4e483a20dc6a9",
+    "games": 40,
+    "plies": 6210,
+    "totals": [
+      10,
+      12,
+      18
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "levers-parent": {
+    "pgn": "2274a5efa2fc0656896ea89addbb193e167704907d62c64cd358e8c549580a8f",
+    "games": 40,
+    "plies": 5753,
+    "totals": [
+      17,
+      9,
+      14
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

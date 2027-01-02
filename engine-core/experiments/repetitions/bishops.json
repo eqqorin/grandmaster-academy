@@ -1,0 +1,1061 @@
+{
+  "pair": "fea52d0c87ca6a021d5544d00cd13791180dc7f9e3a75298822523a519f2f1c5",
+  "builds": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "ba6c5d220168136937691e673117c41623b50d8ff065e63256e47709b94e00c6",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "final": "B7/8/1k5p/1P2K2P/8/8/5b2/8 w - - 100 107",
+  "samples": [
+    {
+      "move": 9,
+      "played": "Bd3",
+      "budget": 100800,
+      "control": "Bd3",
+      "trial": "Bd3",
+      "reference": "Bd3",
+      "score": 29
+    },
+    {
+      "move": 10,
+      "played": "Nf3",
+      "budget": 97408,
+      "control": "Nf3",
+      "trial": "Nf3",
+      "reference": "O-O",
+      "score": 35
+    },
+    {
+      "move": 11,
+      "played": "Bd2",
+      "budget": 142528,
+      "control": "Bd2",
+      "trial": "Bd2",
+      "reference": "O-O",
+      "score": 29
+    },
+    {
+      "move": 12,
+      "played": "Qe2",
+      "budget": 119616,
+      "control": "Qe2",
+      "trial": "Qe2",
+      "reference": "O-O",
+      "score": 21
+    },
+    {
+      "move": 13,
+      "played": "Bc3",
+      "budget": 82624,
+      "control": "Bc3",
+      "trial": "Bc3",
+      "reference": "O-O",
+      "score": 15
+    },
+    {
+      "move": 14,
+      "played": "Bb5",
+      "budget": 16256,
+      "control": "Bb5",
+      "trial": "Bb5",
+      "reference": "b4",
+      "score": 5
+    },
+    {
+      "move": 15,
+      "played": "Bc6",
+      "budget": 29696,
+      "control": "Bc6",
+      "trial": "Bc6",
+      "reference": "O-O",
+      "score": -10
+    },
+    {
+      "move": 16,
+      "played": "Qe3",
+      "budget": 55724,
+      "control": "Qe3",
+      "trial": "Qe3",
+      "reference": "Qe3",
+      "score": -54
+    },
+    {
+      "move": 17,
+      "played": "O-O-O",
+      "budget": 12736,
+      "control": "O-O-O",
+      "trial": "O-O-O",
+      "reference": "O-O-O",
+      "score": -45
+    },
+    {
+      "move": 18,
+      "played": "Rd5",
+      "budget": 8256,
+      "control": "Rd5",
+      "trial": "Rd5",
+      "reference": "Rxd8",
+      "score": -47
+    },
+    {
+      "move": 19,
+      "played": "Nxe5",
+      "budget": 11584,
+      "control": "Nxe5",
+      "trial": "Nxe5",
+      "reference": "Rxe5",
+      "score": -33
+    },
+    {
+      "move": 20,
+      "played": "exd5",
+      "budget": 29952,
+      "control": "exd5",
+      "trial": "exd5",
+      "reference": "exd5",
+      "score": -68
+    },
+    {
+      "move": 21,
+      "played": "Nf3",
+      "budget": 19968,
+      "control": "Nf3",
+      "trial": "Nf3",
+      "reference": "Nd3",
+      "score": -86
+    },
+    {
+      "move": 22,
+      "played": "fxe3",
+      "budget": 33920,
+      "control": "fxe3",
+      "trial": "fxe3",
+      "reference": "fxe3",
+      "score": -73
+    },
+    {
+      "move": 23,
+      "played": "Nd4",
+      "budget": 29184,
+      "control": "Nd4",
+      "trial": "Nd4",
+      "reference": "Bd4",
+      "score": -97
+    },
+    {
+      "move": 24,
+      "played": "Re1",
+      "budget": 49088,
+      "control": "Bd2",
+      "trial": "Re1",
+      "reference": "Bd2",
+      "score": -136
+    },
+    {
+      "move": 25,
+      "played": "Kd2",
+      "budget": 44928,
+      "control": "Kd2",
+      "trial": "Kd2",
+      "reference": "Bd2",
+      "score": -137
+    },
+    {
+      "move": 26,
+      "played": "Re2",
+      "budget": 56256,
+      "control": "a4",
+      "trial": "Re2",
+      "reference": "Re2",
+      "score": -169
+    },
+    {
+      "move": 27,
+      "played": "d6",
+      "budget": 15808,
+      "control": "d6",
+      "trial": "d6",
+      "reference": "d6",
+      "score": 12
+    },
+    {
+      "move": 28,
+      "played": "dxc7",
+      "budget": 33408,
+      "control": "dxc7",
+      "trial": "dxc7",
+      "reference": "dxc7",
+      "score": 48
+    },
+    {
+      "move": 29,
+      "played": "Nb5",
+      "budget": 59520,
+      "control": "Nf3",
+      "trial": "Nb5",
+      "reference": "Kd1",
+      "score": 32
+    },
+    {
+      "move": 30,
+      "played": "Ke1",
+      "budget": 125952,
+      "control": "Ke1",
+      "trial": "Ke1",
+      "reference": "Kd3",
+      "score": 8
+    },
+    {
+      "move": 31,
+      "played": "Bxb5",
+      "budget": 252224,
+      "control": "Bxb5",
+      "trial": "Bxb5",
+      "reference": "Bxb5",
+      "score": 8
+    },
+    {
+      "move": 32,
+      "played": "bxc3",
+      "budget": 85952,
+      "control": "bxc3",
+      "trial": "bxc3",
+      "reference": "bxc3",
+      "score": 6
+    },
+    {
+      "move": 33,
+      "played": "c4",
+      "budget": 61824,
+      "control": "c4",
+      "trial": "c4",
+      "reference": "e4",
+      "score": 7
+    },
+    {
+      "move": 34,
+      "played": "e4",
+      "budget": 167168,
+      "control": "e4",
+      "trial": "e4",
+      "reference": "e4",
+      "score": 1
+    },
+    {
+      "move": 35,
+      "played": "Rxe4",
+      "budget": 198720,
+      "control": "Rxe4",
+      "trial": "Rxe4",
+      "reference": "Rxe4",
+      "score": 1
+    },
+    {
+      "move": 36,
+      "played": "Re2",
+      "budget": 156928,
+      "control": "Rxe7",
+      "trial": "Re2",
+      "reference": "Rxe7",
+      "score": 2
+    },
+    {
+      "move": 37,
+      "played": "Kxe2",
+      "budget": 48448,
+      "control": "Kxe2",
+      "trial": "Kxe2",
+      "reference": "Kxe2",
+      "score": 0
+    },
+    {
+      "move": 38,
+      "played": "g4",
+      "budget": 65024,
+      "control": "Bc6",
+      "trial": "g4",
+      "reference": "Kd3",
+      "score": 1
+    },
+    {
+      "move": 39,
+      "played": "Bc6",
+      "budget": 45440,
+      "control": "Bc6",
+      "trial": "Bc6",
+      "reference": "Bc6",
+      "score": 1
+    },
+    {
+      "move": 40,
+      "played": "Bd5",
+      "budget": 51968,
+      "control": "h4",
+      "trial": "Bd5",
+      "reference": "a4",
+      "score": 0
+    },
+    {
+      "move": 41,
+      "played": "a4",
+      "budget": 95616,
+      "control": "a4",
+      "trial": "a4",
+      "reference": "Kd3",
+      "score": 0
+    },
+    {
+      "move": 42,
+      "played": "Kf3",
+      "budget": 114304,
+      "control": "Kf3",
+      "trial": "Kf3",
+      "reference": "Kf3",
+      "score": -1
+    },
+    {
+      "move": 43,
+      "played": "h4",
+      "budget": 111232,
+      "control": "h4",
+      "trial": "h4",
+      "reference": "Be4",
+      "score": 1
+    },
+    {
+      "move": 44,
+      "played": "h5",
+      "budget": 135360,
+      "control": "h5",
+      "trial": "h5",
+      "reference": "g5",
+      "score": -1
+    },
+    {
+      "move": 45,
+      "played": "gxh5",
+      "budget": 18176,
+      "control": "gxh5",
+      "trial": "gxh5",
+      "reference": "gxh5",
+      "score": -1
+    },
+    {
+      "move": 46,
+      "played": "Ke3",
+      "budget": 100672,
+      "control": "Ke3",
+      "trial": "Ke3",
+      "reference": "Bc6",
+      "score": 0
+    },
+    {
+      "move": 47,
+      "played": "Kd4",
+      "budget": 74048,
+      "control": "Kd4",
+      "trial": "Kd4",
+      "reference": "Ke4",
+      "score": 3
+    },
+    {
+      "move": 48,
+      "played": "Ke4",
+      "budget": 139776,
+      "control": "Ke4",
+      "trial": "Ke4",
+      "reference": "Ke4",
+      "score": -1
+    },
+    {
+      "move": 49,
+      "played": "Kf5",
+      "budget": 64960,
+      "control": "Kf5",
+      "trial": "Kf5",
+      "reference": "c3",
+      "score": 0
+    },
+    {
+      "move": 50,
+      "played": "Kg6",
+      "budget": 285952,
+      "control": "Kg6",
+      "trial": "Kg6",
+      "reference": "Be4",
+      "score": -2
+    },
+    {
+      "move": 51,
+      "played": "c3",
+      "budget": 183296,
+      "control": "Kh7",
+      "trial": "c3",
+      "reference": "Bb7",
+      "score": -3
+    },
+    {
+      "move": 52,
+      "played": "axb5",
+      "budget": 256832,
+      "control": "axb5",
+      "trial": "axb5",
+      "reference": "axb5",
+      "score": 4
+    },
+    {
+      "move": 53,
+      "played": "Be4",
+      "budget": 93120,
+      "control": "Bf3",
+      "trial": "Be4",
+      "reference": "Bf3",
+      "score": 7
+    },
+    {
+      "move": 54,
+      "played": "Bd3",
+      "budget": 258176,
+      "control": "Bd3",
+      "trial": "Bd3",
+      "reference": "Bd3",
+      "score": 1
+    },
+    {
+      "move": 55,
+      "played": "Bc2",
+      "budget": 204352,
+      "control": "Bc2",
+      "trial": "Bc2",
+      "reference": "Bc2",
+      "score": 4
+    },
+    {
+      "move": 56,
+      "played": "Bxa4",
+      "budget": 12096,
+      "control": "Bxa4",
+      "trial": "Bxa4",
+      "reference": "Bxa4",
+      "score": 7
+    },
+    {
+      "move": 57,
+      "played": "Bd1",
+      "budget": 82624,
+      "control": "Bd1",
+      "trial": "Bd1",
+      "reference": "Bb3",
+      "score": 3
+    },
+    {
+      "move": 58,
+      "played": "Be2",
+      "budget": 79040,
+      "control": "Be2",
+      "trial": "Be2",
+      "reference": "b6",
+      "score": 1
+    },
+    {
+      "move": 59,
+      "played": "Bd3",
+      "budget": 195648,
+      "control": "Kf7",
+      "trial": "Bd3",
+      "reference": "Kh7",
+      "score": 0
+    },
+    {
+      "move": 60,
+      "played": "Bf5",
+      "budget": 274240,
+      "control": "Be4",
+      "trial": "Bf5",
+      "reference": "Bf1",
+      "score": 4
+    },
+    {
+      "move": 61,
+      "played": "Bd3",
+      "budget": 370240,
+      "control": "Bd7",
+      "trial": "Bd3",
+      "reference": "b6",
+      "score": 5
+    },
+    {
+      "move": 62,
+      "played": "Be4",
+      "budget": 83968,
+      "control": "Kf6",
+      "trial": "Be4",
+      "reference": "Be2",
+      "score": 15
+    },
+    {
+      "move": 63,
+      "played": "Bc6",
+      "budget": 114752,
+      "control": "Bc6",
+      "trial": "Bc6",
+      "reference": "b6",
+      "score": 0
+    },
+    {
+      "move": 64,
+      "played": "Kf6",
+      "budget": 118080,
+      "control": "Kf5",
+      "trial": "Kf6",
+      "reference": "Be8",
+      "score": 15
+    },
+    {
+      "move": 65,
+      "played": "Kg6",
+      "budget": 75264,
+      "control": "Kg7",
+      "trial": "Kg6",
+      "reference": "Be8",
+      "score": 44
+    },
+    {
+      "move": 66,
+      "played": "Kf5",
+      "budget": 115584,
+      "control": "Kg7",
+      "trial": "Kf5",
+      "reference": "Kf5",
+      "score": 0
+    },
+    {
+      "move": 67,
+      "played": "Kf6",
+      "budget": 198528,
+      "control": "Kf6",
+      "trial": "Kf6",
+      "reference": "b6",
+      "score": 2
+    },
+    {
+      "move": 68,
+      "played": "Kf7",
+      "budget": 187648,
+      "control": "Kf7",
+      "trial": "Kf7",
+      "reference": "Kf7",
+      "score": 0
+    },
+    {
+      "move": 69,
+      "played": "Kg6",
+      "budget": 341952,
+      "control": "Ke6",
+      "trial": "Kg6",
+      "reference": "Kg8",
+      "score": 28
+    },
+    {
+      "move": 70,
+      "played": "Kf5",
+      "budget": 178816,
+      "control": "Be8",
+      "trial": "Kf5",
+      "reference": "Kf5",
+      "score": 8
+    },
+    {
+      "move": 71,
+      "played": "Ke5",
+      "budget": 187072,
+      "control": "Ke6",
+      "trial": "Ke5",
+      "reference": "Bg2",
+      "score": 0
+    },
+    {
+      "move": 72,
+      "played": "Ke6",
+      "budget": 121792,
+      "control": "Bd7",
+      "trial": "Ke6",
+      "reference": "Kf4",
+      "score": 16
+    },
+    {
+      "move": 73,
+      "played": "Kf6",
+      "budget": 168896,
+      "control": "Ke7",
+      "trial": "Kf6",
+      "reference": "Kf7",
+      "score": 31
+    },
+    {
+      "move": 74,
+      "played": "Kg6",
+      "budget": 200192,
+      "control": "Ke7",
+      "trial": "Kg6",
+      "reference": "Kg6",
+      "score": 0
+    },
+    {
+      "move": 75,
+      "played": "Kf5",
+      "budget": 97728,
+      "control": "Kf7",
+      "trial": "Kf5",
+      "reference": "Kg7",
+      "score": 22
+    },
+    {
+      "move": 76,
+      "played": "Kf6",
+      "budget": 268416,
+      "control": "Be8",
+      "trial": "Kf6",
+      "reference": "Kg6",
+      "score": 4
+    },
+    {
+      "move": 77,
+      "played": "Kf7",
+      "budget": 254656,
+      "control": "Kf7",
+      "trial": "Kf7",
+      "reference": "Kf7",
+      "score": 8
+    },
+    {
+      "move": 78,
+      "played": "Kg7",
+      "budget": 212224,
+      "control": "Bd7",
+      "trial": "Kg7",
+      "reference": "Ke6",
+      "score": 26
+    },
+    {
+      "move": 79,
+      "played": "Kg6",
+      "budget": 155840,
+      "control": "b6",
+      "trial": "Kg6",
+      "reference": "b6",
+      "score": 1
+    },
+    {
+      "move": 80,
+      "played": "Kf6",
+      "budget": 180160,
+      "control": "Kh7",
+      "trial": "Kf6",
+      "reference": "b6",
+      "score": 12
+    },
+    {
+      "move": 81,
+      "played": "Kf5",
+      "budget": 89152,
+      "control": "Kg7",
+      "trial": "Kf5",
+      "reference": "Kg6",
+      "score": 3
+    },
+    {
+      "move": 82,
+      "played": "Kg6",
+      "budget": 259648,
+      "control": "Ke6",
+      "trial": "Kg6",
+      "reference": "b6",
+      "score": 1
+    },
+    {
+      "move": 83,
+      "played": "Kf6",
+      "budget": 114816,
+      "control": "b6",
+      "trial": "Kf6",
+      "reference": "b6",
+      "score": 0
+    },
+    {
+      "move": 84,
+      "played": "Kf7",
+      "budget": 128000,
+      "control": "Ke6",
+      "trial": "Kf7",
+      "reference": "Kg6",
+      "score": 0
+    },
+    {
+      "move": 85,
+      "played": "Kg6",
+      "budget": 208128,
+      "control": "Kg8",
+      "trial": "Kg6",
+      "reference": "Kg6",
+      "score": 1
+    },
+    {
+      "move": 86,
+      "played": "Kg7",
+      "budget": 170624,
+      "control": "Bd7",
+      "trial": "Kg7",
+      "reference": "b6",
+      "score": 2
+    },
+    {
+      "move": 87,
+      "played": "Kf7",
+      "budget": 115648,
+      "control": "Kf7",
+      "trial": "Kf7",
+      "reference": "Kf7",
+      "score": 19
+    },
+    {
+      "move": 88,
+      "played": "Kf6",
+      "budget": 137792,
+      "control": "Bd7",
+      "trial": "Kf6",
+      "reference": "Kf8",
+      "score": 22
+    },
+    {
+      "move": 89,
+      "played": "Kg7",
+      "budget": 74688,
+      "control": "Bd7",
+      "trial": "Kg7",
+      "reference": "Kf5",
+      "score": 9
+    },
+    {
+      "move": 90,
+      "played": "Bd7",
+      "budget": 102976,
+      "control": "Kh7",
+      "trial": "Bd7",
+      "reference": "Bd7",
+      "score": 0
+    },
+    {
+      "move": 91,
+      "played": "Kg6",
+      "budget": 66304,
+      "control": "Kg6",
+      "trial": "Kg6",
+      "reference": "Bc6",
+      "score": 0
+    },
+    {
+      "move": 92,
+      "played": "Be8",
+      "budget": 68864,
+      "control": "Kf6",
+      "trial": "Be8",
+      "reference": "b6",
+      "score": 1
+    },
+    {
+      "move": 93,
+      "played": "Bd7",
+      "budget": 113088,
+      "control": "Kf5",
+      "trial": "Bd7",
+      "reference": "b6",
+      "score": 5
+    },
+    {
+      "move": 94,
+      "played": "Kf7",
+      "budget": 36544,
+      "control": "Kf6",
+      "trial": "Kf7",
+      "reference": "b6",
+      "score": 1
+    },
+    {
+      "move": 95,
+      "played": "Bc6",
+      "budget": 22912,
+      "control": "Ke6",
+      "trial": "Bc6",
+      "reference": "Bc6",
+      "score": 27
+    },
+    {
+      "move": 96,
+      "played": "Be8",
+      "budget": 103616,
+      "control": "Kg8",
+      "trial": "Be8",
+      "reference": "Kg8",
+      "score": 20
+    },
+    {
+      "move": 97,
+      "played": "Kf6",
+      "budget": 114368,
+      "control": "Kf6",
+      "trial": "Kf6",
+      "reference": "Kg7",
+      "score": 0
+    },
+    {
+      "move": 98,
+      "played": "Ke6",
+      "budget": 115584,
+      "control": "Kg6",
+      "trial": "Ke6",
+      "reference": "Ke6",
+      "score": 4
+    },
+    {
+      "move": 99,
+      "played": "Kf6",
+      "budget": 130880,
+      "control": "Kf5",
+      "trial": "Kf6",
+      "reference": "Kf7",
+      "score": 3
+    },
+    {
+      "move": 100,
+      "played": "Kg7",
+      "budget": 82176,
+      "control": "Kg6",
+      "trial": "Kg7",
+      "reference": "Kg6",
+      "score": 0
+    },
+    {
+      "move": 101,
+      "played": "Kg6",
+      "budget": 83456,
+      "control": "Kg6",
+      "trial": "Kg6",
+      "reference": "Bd7",
+      "score": 0
+    },
+    {
+      "move": 102,
+      "played": "Bd7",
+      "budget": 66432,
+      "control": "Kf5",
+      "trial": "Bd7",
+      "reference": "Kf5",
+      "score": 0
+    },
+    {
+      "move": 103,
+      "played": "Bc6",
+      "budget": 79616,
+      "control": "Kf5",
+      "trial": "Bc6",
+      "reference": "Bc6",
+      "score": 0
+    },
+    {
+      "move": 104,
+      "played": "Kf6",
+      "budget": 120384,
+      "control": "Kf6",
+      "trial": "Kf6",
+      "reference": "Kh7",
+      "score": 0
+    },
+    {
+      "move": 105,
+      "played": "Ke5",
+      "budget": 74880,
+      "control": "Ke5",
+      "trial": "Ke5",
+      "reference": "Kf7",
+      "score": 0
+    },
+    {
+      "move": 106,
+      "played": "Ba8",
+      "budget": 211776,
+      "control": "Ba8",
+      "trial": "Ba8",
+      "reference": "Kd5",
+      "score": 0
+    }
+  ],
+  "detailed": {
+    "10": {
+      "fen": "r1bqk2r/ppp2pbp/5np1/4p3/4P3/3B3P/PPPN1PP1/R1BQK2R w KQkq - 2 10",
+      "search": {
+        "requested": 1200000,
+        "used": 1200634,
+        "depth": 24,
+        "choice": "O-O",
+        "score": 26,
+        "pv": "10. O-O O-O"
+      },
+      "forced": [
+        {
+          "requested": 1200000,
+          "used": 1200219,
+          "depth": 26,
+          "choice": "Nf3",
+          "score": 30,
+          "pv": "10. Nf3 Qe7"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200548,
+          "depth": 27,
+          "choice": "O-O",
+          "score": 29,
+          "pv": "10. O-O O-O"
+        }
+      ]
+    },
+    "18": {
+      "fen": "3r1rk1/2p1qpbp/bpB3p1/p1n1p3/4P3/2B1QN1P/PPP2PP1/2KR3R w - - 6 18",
+      "search": {
+        "requested": 1200000,
+        "used": 1200333,
+        "depth": 21,
+        "choice": "Rxd8",
+        "score": -53,
+        "pv": "18. Rxd8 Rxd8"
+      },
+      "forced": [
+        {
+          "requested": 1200000,
+          "used": 1200069,
+          "depth": 24,
+          "choice": "Rd5",
+          "score": -170,
+          "pv": "18. Rd5 Rd6 19. Rxe5 Bxe5 20. Nxe5 f6 21. Bd5+ Rxd5"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200251,
+          "depth": 22,
+          "choice": "Rxd8",
+          "score": -51,
+          "pv": "18. Rxd8 Rxd8 19. Bd5 Na4 20. Rd1 Bb5 21. Bd2 c6"
+        }
+      ]
+    },
+    "19": {
+      "fen": "3r1rk1/2p1qpbp/1pB3p1/p1nRp3/2b1P3/2B1QN1P/PPP2PP1/2K4R w - - 8 19",
+      "search": {
+        "requested": 1200000,
+        "used": 1200361,
+        "depth": 21,
+        "choice": "Rxe5",
+        "score": -44,
+        "pv": "19. Rxe5 Be6"
+      },
+      "forced": [
+        {
+          "requested": 1200000,
+          "used": 1200367,
+          "depth": 23,
+          "choice": "Nxe5",
+          "score": -61,
+          "pv": "19. Nxe5 Bxd5"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200101,
+          "depth": 20,
+          "choice": "Rxe5",
+          "score": -37,
+          "pv": "19. Rxe5 Be6"
+        }
+      ]
+    },
+    "27": {
+      "fen": "5rk1/2p1r2p/1pB3pb/p1nP1p2/3N4/2B1P2P/PPPKR1P1/8 w - - 4 27",
+      "search": {
+        "requested": 1200000,
+        "used": 1200272,
+        "depth": 28,
+        "choice": "d6",
+        "score": 0,
+        "pv": "27. d6 cxd6 28. Bd5+ Rff7 29. Nb5 Ne6 30. Nd4 Nc5"
+      },
+      "forced": [
+        {
+          "requested": 1200000,
+          "used": 1200519,
+          "depth": 24,
+          "choice": "d6",
+          "score": -3,
+          "pv": "27. d6 cxd6 28. Bd5+ Rff7 29. Nb5 Ne6 30. b3 Kf8"
+        }
+      ]
+    },
+    "28": {
+      "fen": "5rk1/2p4p/1pBP2pb/p1n1rp2/3N4/2B1P2P/PPPKR1P1/8 w - - 1 28",
+      "search": {
+        "requested": 1200000,
+        "used": 1200516,
+        "depth": 23,
+        "choice": "dxc7",
+        "score": 17,
+        "pv": "28. dxc7 Rc8 29. Nf3 Ne4+ 30. Bxe4 Rxe4 31. Be5 Bg7"
+      },
+      "forced": [
+        {
+          "requested": 1200000,
+          "used": 1200102,
+          "depth": 23,
+          "choice": "dxc7",
+          "score": 20,
+          "pv": "28. dxc7 Rc8"
+        }
+      ]
+    },
+    "65": {
+      "fen": "8/8/2B2K1p/1Pk4P/8/4b3/8/8 w - - 16 65",
+      "search": {
+        "requested": 1200000,
+        "used": 1200533,
+        "depth": 54,
+        "choice": "Kg7",
+        "score": 0,
+        "pv": "65. Kg7 Bg5 66. Be8 Kb6 67. Kf7 Bc1 68. Kg8 Kc7"
+      },
+      "forced": [
+        {
+          "requested": 1200000,
+          "used": 1200545,
+          "depth": 44,
+          "choice": "Be8",
+          "score": 0,
+          "pv": "65. Be8 Kb6 66. Kf5 Bd2 67. Kg4 Bc1 68. Kf5 Bd2"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200272,
+          "depth": 42,
+          "choice": "Kg6",
+          "score": 0,
+          "pv": "65. Kg6 Kb6 66. Kf6 Bg5+ 67. Kf5 Bd2 68. Kg4 Kc7"
+        },
+        {
+          "requested": 1200000,
+          "used": 1200143,
+          "depth": 39,
+          "choice": "Kg7",
+          "score": 3,
+          "pv": "65. Kg7 Bg5"
+        }
+      ]
+    }
+  }
+}

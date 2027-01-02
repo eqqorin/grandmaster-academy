@@ -1,0 +1,99 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": 92,
+  "wins": 0,
+  "draws": 0,
+  "losses": 92,
+  "matches": [
+    {
+      "pgn": "correct-external.pgn",
+      "pgn_sha256": "b8c0c5b98d7bd4832f44616c53447f3db38529eec09d3a576321dd0b91479f27",
+      "candidate": "a051bdc717e5fab4e12a80a78fb09e09d23ad47787da3c173548740256d4bcdc",
+      "requested_ms": 150,
+      "pairs": 6,
+      "wins": [],
+      "draws": 0,
+      "losses": 12
+    },
+    {
+      "pgn": "dual-external.pgn",
+      "pgn_sha256": "2f58d1ec058c09203db3b28ce010e71c9cb1c47a756945480d7a99b499c9e338",
+      "candidate": "5d22e661f98ab7078d7228df2a49f86950a462fe3510f065d0637efcd1f22140",
+      "requested_ms": 150,
+      "pairs": 6,
+      "wins": [],
+      "draws": 0,
+      "losses": 12
+    },
+    {
+      "pgn": "mono-external.pgn",
+      "pgn_sha256": "ea131da83bdfa948d31e5a0da13c089323a810653ff6875c49055fe25649f6f0",
+      "candidate": "ea12f4cec8670304f7e8dec6d738abf555cf62252cec153c148d58c675b166ff",
+      "requested_ms": 150,
+      "pairs": 6,
+      "wins": [],
+      "draws": 0,
+      "losses": 12
+    },
+    {
+      "pgn": "pawnroot-external.pgn",
+      "pgn_sha256": "4947d102b70f293c54e0e002dc8509debe93a20ba945495aafe89ade33e03a6d",
+      "candidate": "2662b1bfcc7c2e2fa4140cf561d4a6b5d53b4479358ca54097c5ac0112f21bdc",
+      "requested_ms": 250,
+      "pairs": 6,
+      "wins": [],
+      "draws": 0,
+      "losses": 12
+    },
+    {
+      "pgn": "frontier-external.pgn",
+      "pgn_sha256": "a13982533393f342b32c35bd6dbc7b25138088248f7bad895e9b1d9c124ebca1",
+      "candidate": "8b662a57a146db9cd83466f03266073474096cf04a7e39261e6dd8ace575662a",
+      "requested_ms": 150,
+      "pairs": 6,
+      "wins": [],
+      "draws": 0,
+      "losses": 12
+    },
+    {
+      "pgn": "ordering-external.pgn",
+      "pgn_sha256": "e0dfb07a75d2b04c5cb6fa9ad618788b1444e7852fdf0b071b19888e58fb09bb",
+      "candidate": "a3fa06bdc9b14452428cc0c59ebec2e261f1302e3dfc6e7d9e2ceab1bed3f89e",
+      "requested_ms": 150,
+      "pairs": 6,
+      "wins": [],
+      "draws": 0,
+      "losses": 12
+    },
+    {
+      "pgn": "quick-long.pgn",
+      "pgn_sha256": "ebe211052bc692b35f4da532f0afc151139bdd4ef1ecb3de933deb01105d857c",
+      "candidate": "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+      "requested_ms": 350,
+      "pairs": 4,
+      "wins": [],
+      "draws": 0,
+      "losses": 8
+    },
+    {
+      "pgn": "centralrisk-external.pgn",
+      "pgn_sha256": "149471b9a81087949e920201eafca3b6d47c5ecc4ceb70007d1fac0fdada30c8",
+      "candidate": "20008fc85bd78bd888772fc792517cf77a0021a7a48f85b689177392b8faeaea",
+      "requested_ms": 150,
+      "pairs": 6,
+      "wins": [],
+      "draws": 0,
+      "losses": 12
+    }
+  ]
+}

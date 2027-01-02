@@ -1,0 +1,11 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -9,0 +10 @@
++mod center;
+@@ -380 +381,5 @@
+-        sign(b.side) * score.tapered(phase).clamp(-28000, 28000)
++        let base = sign(b.side) * score.tapered(phase).clamp(-28000, 28000);
++        if SEARCH {
++            return center::adjust(b, base, phase);
++        }
++        base

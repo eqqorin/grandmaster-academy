@@ -1,0 +1,657 @@
+{
+  "positions": 240,
+  "selected": 24,
+  "confirmed_100": 7,
+  "scores_with_mate_encoding": 0,
+  "budgets": [
+    {
+      "nodes": 150000,
+      "reference_choice": 3,
+      "better": 7,
+      "worse": 1,
+      "same": 16,
+      "still_short_100": 5
+    },
+    {
+      "nodes": 600000,
+      "reference_choice": 8,
+      "better": 13,
+      "worse": 2,
+      "same": 9,
+      "still_short_100": 2
+    },
+    {
+      "nodes": 2400000,
+      "reference_choice": 9,
+      "better": 17,
+      "worse": 3,
+      "same": 4,
+      "still_short_100": 2
+    }
+  ],
+  "rows": [
+    {
+      "game": 1,
+      "round": 1,
+      "color": "white",
+      "ply": 31,
+      "fen": "5rk1/pbr1qppp/1p2pn2/n2pN3/3P4/2P3P1/P1QNPPBP/R2R2K1 w - - 6 16",
+      "played": "Qd3",
+      "screen_gap": 61,
+      "reference": "Rac1",
+      "confirmed_gap": 59,
+      "deep": [
+        "Rac1",
+        "Rab1",
+        "Rac1"
+      ],
+      "deltas": [
+        59,
+        27,
+        59
+      ],
+      "scores": {
+        "Qb2": -86,
+        "Qd3": -148,
+        "Rab1": -121,
+        "Rac1": -89
+      }
+    },
+    {
+      "game": 2,
+      "round": 1,
+      "color": "black",
+      "ply": 36,
+      "fen": "2rr2k1/1pq2ppp/p3pn2/n2p4/P7/N1P3P1/R2PPPBP/1RQ3K1 b - - 5 18",
+      "played": "Qe5",
+      "screen_gap": 12,
+      "reference": "d4",
+      "confirmed_gap": -17,
+      "deep": [
+        "Qe5",
+        "Qe5",
+        "Ng4"
+      ],
+      "deltas": [
+        0,
+        0,
+        -9
+      ],
+      "scores": {
+        "Ng4": 13,
+        "Qe5": 22,
+        "d4": 5,
+        "h5": 37
+      }
+    },
+    {
+      "game": 3,
+      "round": 2,
+      "color": "black",
+      "ply": 30,
+      "fen": "3rkb1r/2Qb1ppp/4q3/2p1p3/p1N1P1n1/2P1BN2/PP3PPP/2KR3R b k - 0 15",
+      "played": "Qxc4",
+      "screen_gap": 201,
+      "reference": "Rc8",
+      "confirmed_gap": -63,
+      "deep": [
+        "Qxc4",
+        "Qxc4",
+        "Nxe3"
+      ],
+      "deltas": [
+        0,
+        0,
+        9
+      ],
+      "scores": {
+        "Be7": -549,
+        "Nxe3": -398,
+        "Qxc4": -407,
+        "Rc8": -470
+      }
+    },
+    {
+      "game": 4,
+      "round": 2,
+      "color": "white",
+      "ply": 35,
+      "fen": "r4rk1/3b1pp1/2pR1nqp/p3p1N1/Q3P3/2P1B2P/PP3PP1/5RK1 w - - 0 18",
+      "played": "Rfd1",
+      "screen_gap": 120,
+      "reference": "Nf3",
+      "confirmed_gap": 176,
+      "deep": [
+        "Rfd1",
+        "h4",
+        "h4"
+      ],
+      "deltas": [
+        0,
+        179,
+        179
+      ],
+      "scores": {
+        "Nf3": -24,
+        "Rfd1": -200,
+        "h4": -21
+      }
+    },
+    {
+      "game": 5,
+      "round": 3,
+      "color": "white",
+      "ply": 19,
+      "fen": "r1bqkb1r/p2n1ppp/4p3/2ppP3/pP6/2P3Q1/1P1P1PPP/RNB1K1NR w KQkq - 0 10",
+      "played": "Nf3",
+      "screen_gap": 183,
+      "reference": "Ne2",
+      "confirmed_gap": 219,
+      "deep": [
+        "Nf3",
+        "d4",
+        "d4"
+      ],
+      "deltas": [
+        0,
+        181,
+        181
+      ],
+      "scores": {
+        "Ne2": -80,
+        "Nf3": -299,
+        "d4": -118
+      }
+    },
+    {
+      "game": 6,
+      "round": 3,
+      "color": "black",
+      "ply": 34,
+      "fen": "r3kb1r/1bqn1ppp/p1n1p3/1p1pP3/8/PNPp1NQ1/1P3PPP/R1BBR1K1 b kq - 3 17",
+      "played": "Rd8",
+      "screen_gap": 110,
+      "reference": "g6",
+      "confirmed_gap": 115,
+      "deep": [
+        "g6",
+        "g6",
+        "g6"
+      ],
+      "deltas": [
+        115,
+        115,
+        115
+      ],
+      "scores": {
+        "Rd8": -115,
+        "g6": 0
+      }
+    },
+    {
+      "game": 7,
+      "round": 4,
+      "color": "black",
+      "ply": 18,
+      "fen": "r1b1kb1r/1pq2ppp/p1n2n2/2ppP3/P7/2PBPN1P/1P1N1PP1/R1BQK2R b KQkq - 0 9",
+      "played": "Nd7",
+      "screen_gap": 88,
+      "reference": "Nxe5",
+      "confirmed_gap": 68,
+      "deep": [
+        "Nd7",
+        "Nd7",
+        "Nxe5"
+      ],
+      "deltas": [
+        0,
+        0,
+        68
+      ],
+      "scores": {
+        "Nd7": -79,
+        "Nxe5": -11
+      }
+    },
+    {
+      "game": 8,
+      "round": 4,
+      "color": "white",
+      "ply": 35,
+      "fen": "r3r1k1/1pq2ppp/p2b1n2/P2p1B2/2p5/2P1P2P/1P3PP1/R1BQ1RK1 w - - 1 18",
+      "played": "Qd4",
+      "screen_gap": 54,
+      "reference": "Bc2",
+      "confirmed_gap": 93,
+      "deep": [
+        "Qd4",
+        "Bc2",
+        "Qf3"
+      ],
+      "deltas": [
+        0,
+        93,
+        27
+      ],
+      "scores": {
+        "Bc2": -84,
+        "Qd4": -177,
+        "Qf3": -150
+      }
+    },
+    {
+      "game": 9,
+      "round": 5,
+      "color": "white",
+      "ply": 21,
+      "fen": "rnbq1rk1/1p2bppp/2p2n2/p2p4/2PP4/2N2N2/PPQ2PPP/R1B1KB1R w KQ - 2 11",
+      "played": "Bf4",
+      "screen_gap": 44,
+      "reference": "Be3",
+      "confirmed_gap": 42,
+      "deep": [
+        "Bf4",
+        "Bf4",
+        "c5"
+      ],
+      "deltas": [
+        0,
+        0,
+        35
+      ],
+      "scores": {
+        "Be3": -5,
+        "Bf4": -47,
+        "c5": -12
+      }
+    },
+    {
+      "game": 10,
+      "round": 5,
+      "color": "black",
+      "ply": 32,
+      "fen": "rnbqr1k1/4bppp/2p5/p2n4/1p1PN3/3BBN2/PPQ2PPP/R4RK1 b - - 3 16",
+      "played": "Bf5",
+      "screen_gap": 29,
+      "reference": "h6",
+      "confirmed_gap": 43,
+      "deep": [
+        "Bf5",
+        "a4",
+        "Nxe3"
+      ],
+      "deltas": [
+        0,
+        6,
+        -31
+      ],
+      "scores": {
+        "Ba6": -54,
+        "Bf5": -90,
+        "Nxe3": -121,
+        "a4": -84,
+        "h6": -47
+      }
+    },
+    {
+      "game": 11,
+      "round": 6,
+      "color": "black",
+      "ply": 36,
+      "fen": "r2r2k1/1p2ppbp/2n4p/2PpP3/p2N1Pb1/2P3P1/P5BP/1RN2RK1 b - - 1 18",
+      "played": "Rd7",
+      "screen_gap": 87,
+      "reference": "Ra5",
+      "confirmed_gap": 64,
+      "deep": [
+        "Rd7",
+        "Rd7",
+        "Rd7"
+      ],
+      "deltas": [
+        0,
+        0,
+        0
+      ],
+      "scores": {
+        "Ra5": -201,
+        "Rd7": -265
+      }
+    },
+    {
+      "game": 12,
+      "round": 6,
+      "color": "white",
+      "ply": 17,
+      "fen": "r1b1kb1r/pp2pp1p/1qn4p/2ppP3/3P4/2P2P2/PP1NN1PP/R2QKB1R w KQkq - 3 9",
+      "played": "Qb3",
+      "screen_gap": 35,
+      "reference": "dxc5",
+      "confirmed_gap": 27,
+      "deep": [
+        "Qb3",
+        "Qb3",
+        "Qb3"
+      ],
+      "deltas": [
+        0,
+        0,
+        0
+      ],
+      "scores": {
+        "Qb3": -5,
+        "dxc5": 22
+      }
+    },
+    {
+      "game": 13,
+      "round": 7,
+      "color": "white",
+      "ply": 19,
+      "fen": "r1bqk2r/pppn1pbp/2n3p1/4p3/Q1pP4/P1N1PN1P/1P2BPP1/R1B1K2R w KQkq - 2 10",
+      "played": "d5",
+      "screen_gap": 55,
+      "reference": "Qxc4",
+      "confirmed_gap": 65,
+      "deep": [
+        "Qxc4",
+        "Qxc4",
+        "Qxc4"
+      ],
+      "deltas": [
+        65,
+        65,
+        65
+      ],
+      "scores": {
+        "Qxc4": -36,
+        "d5": -101
+      }
+    },
+    {
+      "game": 14,
+      "round": 7,
+      "color": "black",
+      "ply": 26,
+      "fen": "r1b2rk1/ppp2pbp/2n3p1/4P3/Q1p2P1q/P1P1PN1P/4B1P1/R1B2K1R b - - 4 13",
+      "played": "Qg3",
+      "screen_gap": 416,
+      "reference": "Qe7",
+      "confirmed_gap": 510,
+      "deep": [
+        "Qd8",
+        "Qe7",
+        "Qe7"
+      ],
+      "deltas": [
+        470,
+        510,
+        510
+      ],
+      "scores": {
+        "Qd8": -150,
+        "Qe7": -110,
+        "Qg3": -620
+      }
+    },
+    {
+      "game": 15,
+      "round": 8,
+      "color": "black",
+      "ply": 36,
+      "fen": "3r1rk1/1p3pb1/p1n2qpp/P1p1p3/2Q1P3/2P2N1P/1P1N1PP1/R3K2R b KQ - 0 18",
+      "played": "Qf4",
+      "screen_gap": 26,
+      "reference": "Rd7",
+      "confirmed_gap": 56,
+      "deep": [
+        "Qd6",
+        "Qd6",
+        "Qd6"
+      ],
+      "deltas": [
+        26,
+        26,
+        26
+      ],
+      "scores": {
+        "Qd6": -104,
+        "Qf4": -130,
+        "Rd7": -74
+      }
+    },
+    {
+      "game": 16,
+      "round": 8,
+      "color": "white",
+      "ply": 21,
+      "fen": "r1bnk2r/1p2ppbp/p5p1/2p3B1/4n3/1NP1PN2/PP2BPPP/R3K2R w KQkq - 0 11",
+      "played": "Bd3",
+      "screen_gap": 15,
+      "reference": "Nbd2",
+      "confirmed_gap": 15,
+      "deep": [
+        "Bd3",
+        "Bh4",
+        "Bf4"
+      ],
+      "deltas": [
+        0,
+        -14,
+        -3
+      ],
+      "scores": {
+        "Bd3": -25,
+        "Bf4": -28,
+        "Bh4": -39,
+        "Nbd2": -10
+      }
+    },
+    {
+      "game": 17,
+      "round": 9,
+      "color": "white",
+      "ply": 35,
+      "fen": "r4rk1/pp3pp1/2n4p/3Q4/5B2/5NP1/Pq4BP/4R2K w - - 0 18",
+      "played": "Ne5",
+      "screen_gap": 67,
+      "reference": "Bf1",
+      "confirmed_gap": 44,
+      "deep": [
+        "Bc1",
+        "Qe4",
+        "Bc1"
+      ],
+      "deltas": [
+        19,
+        -10,
+        19
+      ],
+      "scores": {
+        "Bc1": -49,
+        "Bf1": -24,
+        "Ne5": -68,
+        "Qd2": -34,
+        "Qe4": -78
+      }
+    },
+    {
+      "game": 18,
+      "round": 9,
+      "color": "black",
+      "ply": 30,
+      "fen": "2rq1rk1/pp3ppp/2n5/2bb4/5B2/5NPP/PP3PB1/2RQ1RK1 b - - 3 15",
+      "played": "Be7",
+      "screen_gap": 13,
+      "reference": "Bb6",
+      "confirmed_gap": 14,
+      "deep": [
+        "Be7",
+        "Be7",
+        "Bb6"
+      ],
+      "deltas": [
+        0,
+        0,
+        14
+      ],
+      "scores": {
+        "Bb6": 1,
+        "Be7": -13
+      }
+    },
+    {
+      "game": 19,
+      "round": 10,
+      "color": "black",
+      "ply": 36,
+      "fen": "r1b2rk1/ppqnpp1p/3p2p1/2pP4/2PbPP2/PP1B4/R2N2PP/2BQ1R1K b - - 4 18",
+      "played": "Nf6",
+      "screen_gap": 93,
+      "reference": "b5",
+      "confirmed_gap": 109,
+      "deep": [
+        "Nf6",
+        "Nf6",
+        "Nf6"
+      ],
+      "deltas": [
+        0,
+        0,
+        0
+      ],
+      "scores": {
+        "Nf6": -237,
+        "b5": -128
+      }
+    },
+    {
+      "game": 20,
+      "round": 10,
+      "color": "white",
+      "ply": 31,
+      "fen": "r1r3k1/ppqbppbp/3p2p1/2pP4/3P4/PP2PB2/1B3PPP/2RQ1RK1 w - - 3 16",
+      "played": "Qe2",
+      "screen_gap": 60,
+      "reference": "Qd2",
+      "confirmed_gap": 55,
+      "deep": [
+        "Qe2",
+        "Qd2",
+        "Qd2"
+      ],
+      "deltas": [
+        0,
+        55,
+        55
+      ],
+      "scores": {
+        "Qd2": 1,
+        "Qe2": -54
+      }
+    },
+    {
+      "game": 21,
+      "round": 11,
+      "color": "white",
+      "ply": 35,
+      "fen": "3r1rk1/1pp2ppp/1n2b3/p1q1p1Q1/P3Pn2/2NBN3/1PP2PPP/R3R1K1 w - - 6 18",
+      "played": "Rad1",
+      "screen_gap": 147,
+      "reference": "Bf1",
+      "confirmed_gap": 133,
+      "deep": [
+        "Rad1",
+        "Rad1",
+        "Nf5"
+      ],
+      "deltas": [
+        0,
+        0,
+        26
+      ],
+      "scores": {
+        "Bf1": -54,
+        "Nf5": -161,
+        "Rad1": -187
+      }
+    },
+    {
+      "game": 22,
+      "round": 11,
+      "color": "black",
+      "ply": 30,
+      "fen": "2r2rk1/pp2qppp/3pbn2/4p3/2P1P3/1PNQBP2/P5PP/R4RK1 b - - 0 15",
+      "played": "Rfd8",
+      "screen_gap": 214,
+      "reference": "a6",
+      "confirmed_gap": 206,
+      "deep": [
+        "b6",
+        "a6",
+        "a6"
+      ],
+      "deltas": [
+        184,
+        206,
+        206
+      ],
+      "scores": {
+        "Rfd8": -358,
+        "a6": -152,
+        "b6": -174
+      }
+    },
+    {
+      "game": 23,
+      "round": 12,
+      "color": "black",
+      "ply": 36,
+      "fen": "3r1rk1/ppp2ppp/8/2nRP3/2p2P1P/P3P3/1P2KPB1/7R b - - 4 18",
+      "played": "Nd3",
+      "screen_gap": 148,
+      "reference": "Rxd5",
+      "confirmed_gap": 95,
+      "deep": [
+        "Na4",
+        "Rxd5",
+        "Nd3"
+      ],
+      "deltas": [
+        -78,
+        95,
+        0
+      ],
+      "scores": {
+        "Na4": -355,
+        "Nd3": -277,
+        "Rxd5": -182
+      }
+    },
+    {
+      "game": 24,
+      "round": 12,
+      "color": "white",
+      "ply": 17,
+      "fen": "r2qk2r/ppp2ppp/2n5/3pP3/1bP3b1/4PN2/PP1N1PPP/R2QKB1R w KQkq - 1 9",
+      "played": "Be2",
+      "screen_gap": 8,
+      "reference": "a3",
+      "confirmed_gap": 9,
+      "deep": [
+        "Be2",
+        "a3",
+        "a3"
+      ],
+      "deltas": [
+        0,
+        9,
+        9
+      ],
+      "scores": {
+        "Be2": 15,
+        "a3": 24
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "sample": "010a6e93ef08bc24629c526ba98006c254b442d22fd1656e1b120627ae6d8085",
+  "scale": 96,
+  "clip": 576,
+  "candidates": [
+    {
+      "penalty": 2,
+      "iterations": 215,
+      "train_loss": 77441.99020397838,
+      "validation": {
+        "count": 3219,
+        "choices": 102233,
+        "loss": 2.9346960821277683,
+        "rank": 8.234544889717304,
+        "top": 0.1750543647095371,
+        "unique_top": 559,
+        "saturated": 701
+      }
+    },
+    {
+      "penalty": 16,
+      "iterations": 95,
+      "train_loss": 79878.28655510859,
+      "validation": {
+        "count": 3219,
+        "choices": 102233,
+        "loss": 2.9752299041508916,
+        "rank": 8.301335818577197,
+        "top": 0.16387076731904318,
+        "unique_top": 523,
+        "saturated": 0
+      }
+    },
+    {
+      "penalty": 128,
+      "iterations": 39,
+      "train_loss": 84287.11059615752,
+      "validation": {
+        "count": 3219,
+        "choices": 102233,
+        "loss": 3.114037865898852,
+        "rank": 8.981981981981981,
+        "top": 0.12907735321528424,
+        "unique_top": 406,
+        "saturated": 0
+      }
+    }
+  ],
+  "chosen": 0,
+  "penalty": 2,
+  "weights": "f83b8a4c5388e79b629a844a7eb9490e1374aaa2722c1d15d2bcab9ea6ab98d4",
+  "values": "4fda0407c82a4458aeaf92051142de07176a1f2b0801e4aee32cfceb5bc62c61"
+}

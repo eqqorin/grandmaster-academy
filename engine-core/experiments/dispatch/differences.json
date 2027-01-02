@@ -1,0 +1,269 @@
+{
+  "reference_minus_trial": {
+    "positive": 9,
+    "equal": 0,
+    "negative": 3,
+    "median": 11.0
+  },
+  "default_deeper": {
+    "positive": 3,
+    "equal": 8,
+    "negative": 1,
+    "median": 0.0
+  },
+  "buffer_deeper": {
+    "positive": 3,
+    "equal": 8,
+    "negative": 1,
+    "median": 0.0
+  },
+  "rows": [
+    {
+      "round": 1,
+      "ply": 21,
+      "trial": "d4",
+      "reference": "O-O",
+      "gap": 38,
+      "free": "O-O",
+      "default": [
+        "d4",
+        "d4"
+      ],
+      "buffer": [
+        "d4",
+        "O-O"
+      ],
+      "scores": {
+        "O-O": -27,
+        "d4": -65
+      }
+    },
+    {
+      "round": 2,
+      "ply": 17,
+      "trial": "Nf3",
+      "reference": "Nd2",
+      "gap": -1,
+      "free": "Nf3",
+      "default": [
+        "Nd2",
+        "Nd2"
+      ],
+      "buffer": [
+        "Nf3",
+        "Nf3"
+      ],
+      "scores": {
+        "Nd2": -10,
+        "Nf3": -9
+      }
+    },
+    {
+      "round": 3,
+      "ply": 17,
+      "trial": "axb4",
+      "reference": "Bd1",
+      "gap": 48,
+      "free": "axb4",
+      "default": [
+        "axb4",
+        "axb4"
+      ],
+      "buffer": [
+        "axb4",
+        "axb4"
+      ],
+      "scores": {
+        "Bd1": -33,
+        "axb4": -81
+      }
+    },
+    {
+      "round": 4,
+      "ply": 17,
+      "trial": "Nxe5",
+      "reference": "dxe5",
+      "gap": 6,
+      "free": "dxe5",
+      "default": [
+        "Nxe5",
+        "Nxe5"
+      ],
+      "buffer": [
+        "Nxe5",
+        "Nxe5"
+      ],
+      "scores": {
+        "Nxe5": 18,
+        "dxe5": 24
+      }
+    },
+    {
+      "round": 5,
+      "ply": 17,
+      "trial": "Nf3",
+      "reference": "Qc2",
+      "gap": 5,
+      "free": "Qc2",
+      "default": [
+        "Bf4",
+        "d5"
+      ],
+      "buffer": [
+        "Nf3",
+        "Nf3"
+      ],
+      "scores": {
+        "Bf4": -45,
+        "Nf3": -2,
+        "Qc2": 3,
+        "d5": -43
+      }
+    },
+    {
+      "round": 6,
+      "ply": 17,
+      "trial": "Qb3",
+      "reference": "dxc5",
+      "gap": 27,
+      "free": "dxc5",
+      "default": [
+        "Qb3",
+        "Qb3"
+      ],
+      "buffer": [
+        "Qb3",
+        "Qb3"
+      ],
+      "scores": {
+        "Qb3": -5,
+        "dxc5": 22
+      }
+    },
+    {
+      "round": 7,
+      "ply": 17,
+      "trial": "Nf3",
+      "reference": "dxe5",
+      "gap": 33,
+      "free": "dxe5",
+      "default": [
+        "Nf3",
+        "Nf3"
+      ],
+      "buffer": [
+        "Nf3",
+        "Nf3"
+      ],
+      "scores": {
+        "Nf3": -41,
+        "dxe5": -8
+      }
+    },
+    {
+      "round": 8,
+      "ply": 17,
+      "trial": "Nb3",
+      "reference": "Qc2",
+      "gap": -8,
+      "free": "Bxf6",
+      "default": [
+        "Bxf6",
+        "Bxf6"
+      ],
+      "buffer": [
+        "Bxf6",
+        "Nb3"
+      ],
+      "scores": {
+        "Bxf6": 24,
+        "Nb3": 9,
+        "Qc2": 1
+      }
+    },
+    {
+      "round": 9,
+      "ply": 20,
+      "trial": "Bg4",
+      "reference": "Be6",
+      "gap": 13,
+      "free": "Be6",
+      "default": [
+        "cxd4",
+        "Be6"
+      ],
+      "buffer": [
+        "Be6",
+        "Be6"
+      ],
+      "scores": {
+        "Be6": 8,
+        "Bg4": -5,
+        "cxd4": -20
+      }
+    },
+    {
+      "round": 10,
+      "ply": 18,
+      "trial": "Bf5",
+      "reference": "Rd8",
+      "gap": -25,
+      "free": "e5",
+      "default": [
+        "e5",
+        "e5"
+      ],
+      "buffer": [
+        "Bf5",
+        "Bg7"
+      ],
+      "scores": {
+        "Bf5": -53,
+        "Bg7": -23,
+        "Rd8": -78,
+        "e5": -37
+      }
+    },
+    {
+      "round": 11,
+      "ply": 18,
+      "trial": "Nc5",
+      "reference": "Bc5",
+      "gap": 27,
+      "free": "Bc5",
+      "default": [
+        "Nc5",
+        "O-O"
+      ],
+      "buffer": [
+        "O-O",
+        "O-O"
+      ],
+      "scores": {
+        "Bc5": -17,
+        "Nc5": -44,
+        "O-O": -83
+      }
+    },
+    {
+      "round": 12,
+      "ply": 17,
+      "trial": "Be2",
+      "reference": "a3",
+      "gap": 9,
+      "free": "a3",
+      "default": [
+        "Be2",
+        "a3"
+      ],
+      "buffer": [
+        "Be2",
+        "a3"
+      ],
+      "scores": {
+        "Be2": 15,
+        "a3": 24
+      }
+    }
+  ]
+}

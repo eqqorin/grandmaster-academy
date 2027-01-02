@@ -1,0 +1,68 @@
+{
+  "hashes": [
+    "9cdf2e90306aa3630e4a002538e3ffaa64c524a463c8698ccf668ede7b962ec6",
+    "ae6610c6d3a36092e4cd604e931717b9e9175debf4e9f6616083ab997ca34b63",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "rows": 96,
+  "budgets": [
+    {
+      "nodes": 150000,
+      "changed": 13,
+      "mate": [],
+      "improved": 7,
+      "worse": 6,
+      "tied": 0,
+      "total": -226,
+      "mean_96": -2.3541666666666665,
+      "range": [
+        -181,
+        152
+      ]
+    },
+    {
+      "nodes": 600000,
+      "changed": 27,
+      "mate": [],
+      "improved": 15,
+      "worse": 11,
+      "tied": 1,
+      "total": 180,
+      "mean_96": 1.875,
+      "range": [
+        -307,
+        147
+      ]
+    }
+  ],
+  "focus": [
+    {
+      "white": [
+        "Bxg7",
+        "Bxg7",
+        "Bxg7",
+        "Bxg7"
+      ],
+      "black": [
+        "Nxc5",
+        "Nxc5",
+        "Nxc5",
+        "Nxc5"
+      ]
+    },
+    {
+      "white": [
+        "Bxg7",
+        "Bxg7",
+        "Bxg7",
+        "Bxg7"
+      ],
+      "black": [
+        "Nxc5",
+        "Nxc5",
+        "Nxc5",
+        "f6"
+      ]
+    }
+  ]
+}

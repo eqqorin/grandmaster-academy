@@ -1,0 +1,26 @@
+    #[test]
+    fn mirror_rescues() -> Result<(), &'static str> {
+        for (fen, mv, unsafe_mv) in [
+            ("3r2k1/8/8/8/5n2/3B4/2P5/6K1 w - -", "d3f1", "d3e2"),
+            ("6k1/2p5/3b4/5N2/8/8/8/3R2K1 b - -", "d6f8", "d6e7"),
+        ] {
+            let b = Board::from_fen(fen)?;
+            assert_eq!(escape(&b, mv), Some(true));
+            assert_eq!(escape(&b, unsafe_mv), Some(false));
+            assert_eq!(Escapes::coverage(&b).score(&b), 0);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn extra_defense_cancels_new_rescue() -> Result<(), &'static str> {
+        for fen in [
+            "3r2k1/8/8/8/5n2/3B4/2P1P3/6K1 w - -",
+            "3r2k1/8/8/8/5n2/3B4/2P5/3R2K1 w - -",
+            "6k1/8/8/8/5n2/3B4/2P5/6K1 w - -",
+        ] {
+            let b = Board::from_fen(fen)?;
+            assert_eq!(escape(&b, "d3b5"), Some(false));
+        }
+        Ok(())
+    }

@@ -1,0 +1,11 @@
+--- a/src/eval.rs
++++ b/src/eval.rs
+@@ -9,1 +9,2 @@
+-pub mod pressure;
++pub mod pressure;
++mod incursion;
+@@ -381,1 +382,3 @@
+-        sign(b.side) * score.tapered(phase).clamp(-28000, 28000)
++        let base = sign(b.side) * score.tapered(phase);
++        let delta = if SEARCH { incursion::adjustment(b) } else { 0 };
++        (base + delta).clamp(-28000, 28000)

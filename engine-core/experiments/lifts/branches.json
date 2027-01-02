@@ -1,0 +1,6167 @@
+{
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "aa34b196866f36ee7e0155b8b0683ecbb0083474ab07a85cc2cdf9cd99ae5d96",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "rows": [
+    {
+      "pair": {
+        "source": "expansion/pressure-external.pgn",
+        "round": 237,
+        "ply": 17,
+        "fen": "r1bqk2r/pp1nbpp1/2p2n1p/3p4/3P3B/2NBP3/PP3PPP/R2QK1NR w KQkq - 4 9",
+        "Crownforge": "g1f3",
+        "Stockfish": "d1c2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 14,
+          "choice": "Nf3",
+          "score": 25,
+          "pv": "9. Nf3 Ne4"
+        },
+        {
+          "requested": 32000,
+          "used": 32034,
+          "depth": 14,
+          "choice": "Qc2",
+          "score": 35,
+          "pv": "9. Qc2 Nh5"
+        }
+      ],
+      "gap": 10
+    },
+    {
+      "pair": {
+        "source": "expansion/pressure-external.pgn",
+        "round": 238,
+        "ply": 18,
+        "fen": "r1bqk2r/pppn1pbp/5np1/3P4/3N2P1/2N1B3/PPP2P1P/R2QKBR1 b Qkq - 0 9",
+        "Crownforge": "h7h5",
+        "Stockfish": "d7b6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 13,
+          "choice": "h5",
+          "score": -226,
+          "pv": "9...h5 10. gxh5"
+        },
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 15,
+          "choice": "Nb6",
+          "score": -107,
+          "pv": "9...Nb6 10. Bb5+ Bd7 11. Qf3 O-O 12. O-O-O Bxb5 13. Ndxb5"
+        }
+      ],
+      "gap": 119,
+      "review": {
+        "choices": [
+          {
+            "requested": 320000,
+            "used": 320301,
+            "depth": 19,
+            "choice": "h5",
+            "score": -206,
+            "pv": "9...h5 10. gxh5"
+          },
+          {
+            "requested": 320000,
+            "used": 320294,
+            "depth": 19,
+            "choice": "Nb6",
+            "score": -101,
+            "pv": "9...Nb6 10. Bb5+"
+          }
+        ],
+        "gap": 105,
+        "probes": [
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 9,
+              "choice": "Nb6",
+              "score": -32,
+              "pv": "9...Nb6 10. Bb5+ Bd7 11. d6 cxd6 12. g5 Nfd5 13. Bxd7+"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 11,
+              "choice": "Nb6",
+              "score": -47,
+              "pv": "9...Nb6 10. Ndb5 a6 11. g5 axb5 12. Bxb6 cxb6 13. gxf6"
+            }
+          ],
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 9,
+              "choice": "Nb6",
+              "score": -28,
+              "pv": "9...Nb6 10. Bb5+ Bd7 11. d6 cxd6 12. Bxd7+ Qxd7 13. g5"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 11,
+              "choice": "Nb6",
+              "score": -29,
+              "pv": "9...Nb6 10. Bb5+ Kf8 11. Qf3 Nfxd5 12. Nxd5 Nxd5 13. Bc4"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "pair": {
+        "source": "expansion/pressure-external.pgn",
+        "round": 239,
+        "ply": 17,
+        "fen": "rnb1k2r/pp3ppp/2p5/2b1p3/4P1n1/2N5/PPPN1PPP/R1B1KB1R w kq - 2 9",
+        "Crownforge": "c3d1",
+        "Stockfish": "h2h3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32006,
+          "depth": 13,
+          "choice": "Nd1",
+          "score": 26,
+          "pv": "9. Nd1 Be6"
+        },
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 11,
+          "choice": "h3",
+          "score": 18,
+          "pv": "9. h3 Nf6"
+        }
+      ],
+      "gap": -8
+    },
+    {
+      "pair": {
+        "source": "expansion/pressure-external.pgn",
+        "round": 240,
+        "ply": 19,
+        "fen": "r1bqr1k1/1ppnbppp/p1p5/4p3/4P3/2NPBN2/PPP2PPP/R2Q1RK1 w - - 5 10",
+        "Crownforge": "d3d4",
+        "Stockfish": "c3e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 14,
+          "choice": "d4",
+          "score": -11,
+          "pv": "10. d4 exd4 11. Nxd4 Bb4 12. f3 Ne5 13. Bf2 Qf6"
+        },
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 14,
+          "choice": "Ne2",
+          "score": 12,
+          "pv": "10. Ne2 Bd6 11. Nd2 b5 12. Ng3 Nc5 13. Nb3 Nxb3"
+        }
+      ],
+      "gap": 23
+    },
+    {
+      "pair": {
+        "source": "expansion/trend-external.pgn",
+        "round": 241,
+        "ply": 17,
+        "fen": "r2qkb1r/ppnb1ppp/2n5/2p1p3/8/2NP2P1/PP1NPPBP/R1BQK2R w KQkq - 2 9",
+        "Crownforge": "e1g1",
+        "Stockfish": "a2a4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 15,
+          "choice": "O-O",
+          "score": 25,
+          "pv": "9. O-O Be7"
+        },
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 12,
+          "choice": "a4",
+          "score": 13,
+          "pv": "9. a4 Be7"
+        }
+      ],
+      "gap": -12
+    },
+    {
+      "pair": {
+        "source": "expansion/trend-external.pgn",
+        "round": 242,
+        "ply": 18,
+        "fen": "rn1q1rk1/pp2bppp/2ppbn2/4p3/2P5/1PN2NP1/P2PPPBP/R1BQ1RK1 b - - 0 9",
+        "Crownforge": "b8a6",
+        "Stockfish": "b8d7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32002,
+          "depth": 13,
+          "choice": "Na6",
+          "score": -51,
+          "pv": "9...Na6 10. d4"
+        },
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 13,
+          "choice": "Nbd7",
+          "score": -42,
+          "pv": "9...Nbd7 10. d4"
+        }
+      ],
+      "gap": 9
+    },
+    {
+      "pair": {
+        "source": "expansion/trend-external.pgn",
+        "round": 243,
+        "ply": 17,
+        "fen": "r1bqkbnr/3p1ppp/p3p3/np6/4P3/1BN2N2/PP3PPP/R1BQ1RK1 w kq - 2 9",
+        "Crownforge": "c1g5",
+        "Stockfish": "b3c2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 15,
+          "choice": "Bg5",
+          "score": -84,
+          "pv": "9. Bg5 Be7 10. Bxe7 Nxe7 11. Qd6 Ng6 12. Rfd1 Qe7"
+        },
+        {
+          "requested": 32000,
+          "used": 32011,
+          "depth": 14,
+          "choice": "Bc2",
+          "score": -41,
+          "pv": "9. Bc2 Bb7"
+        }
+      ],
+      "gap": 43
+    },
+    {
+      "pair": {
+        "source": "expansion/trend-external.pgn",
+        "round": 244,
+        "ply": 17,
+        "fen": "r1bqkb1r/ppn1pp1p/1np3p1/8/3PP3/1Q4P1/PP3PBP/RNB1K1NR w KQkq - 1 9",
+        "Crownforge": "g1f3",
+        "Stockfish": "g1e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32035,
+          "depth": 11,
+          "choice": "Nf3",
+          "score": 7,
+          "pv": "9. Nf3 Be6"
+        },
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 14,
+          "choice": "Ne2",
+          "score": 29,
+          "pv": "9. Ne2 Bg7"
+        }
+      ],
+      "gap": 22
+    },
+    {
+      "pair": {
+        "source": "expansion/expanded-external.pgn",
+        "round": 245,
+        "ply": 17,
+        "fen": "rnbqk2r/1p2bppp/p3pn2/8/3N4/5B2/PPP2PPP/RNBQ1RK1 w kq - 3 9",
+        "Crownforge": "b1c3",
+        "Stockfish": "c1f4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32004,
+          "depth": 13,
+          "choice": "Nc3",
+          "score": 9,
+          "pv": "9. Nc3 Qc7"
+        },
+        {
+          "requested": 32000,
+          "used": 32002,
+          "depth": 13,
+          "choice": "Bf4",
+          "score": 65,
+          "pv": "9. Bf4 O-O"
+        }
+      ],
+      "gap": 56
+    },
+    {
+      "pair": {
+        "source": "expansion/expanded-external.pgn",
+        "round": 246,
+        "ply": 18,
+        "fen": "r1b1kb1r/1p2pppp/2p2n2/p1n5/P3P3/5P2/1PPN2PP/R1BKNB1R b kq - 0 9",
+        "Crownforge": "c8e6",
+        "Stockfish": "g7g6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 15,
+          "choice": "Be6",
+          "score": -39,
+          "pv": "9...Be6 10. Bc4 Bc8 11. h4 h5 12. Nb3 Nfd7 13. Nxc5"
+        },
+        {
+          "requested": 32000,
+          "used": 32017,
+          "depth": 15,
+          "choice": "g6",
+          "score": -17,
+          "pv": "9...g6 10. Nd3"
+        }
+      ],
+      "gap": 22
+    },
+    {
+      "pair": {
+        "source": "expansion/expanded-external.pgn",
+        "round": 247,
+        "ply": 19,
+        "fen": "r1bqk2r/1pp2pp1/p2p1n1p/4pP2/2BbP3/2NP4/PPP1Q1PP/R1B1K2R w KQkq - 0 10",
+        "Crownforge": "c1e3",
+        "Stockfish": "c3d5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32045,
+          "depth": 16,
+          "choice": "Be3",
+          "score": -13,
+          "pv": "10. Be3 b5 11. Bb3 Bb7 12. Bxd4 exd4 13. Nd5 Nxd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32007,
+          "depth": 13,
+          "choice": "Nd5",
+          "score": 40,
+          "pv": "10. Nd5 Bd7"
+        }
+      ],
+      "gap": 53
+    },
+    {
+      "pair": {
+        "source": "expansion/expanded-external.pgn",
+        "round": 248,
+        "ply": 19,
+        "fen": "r4rk1/pppqbppp/3p1n2/n3p3/4P3/2PP1N2/PP3PPP/RNBQR1K1 w - - 0 10",
+        "Crownforge": "b1d2",
+        "Stockfish": "h2h3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 15,
+          "choice": "Nbd2",
+          "score": 27,
+          "pv": "10. Nbd2 c5 11. Nf1 Nc6 12. Bg5 Rad8 13. Bxf6 Bxf6"
+        },
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 14,
+          "choice": "h3",
+          "score": 35,
+          "pv": "10. h3 Nc6 11. d4 exd4 12. cxd4 d5 13. e5 Ne4"
+        }
+      ],
+      "gap": 8
+    },
+    {
+      "pair": {
+        "source": "expansion/expanded-external.pgn",
+        "round": 249,
+        "ply": 17,
+        "fen": "rn1k3r/ppp3pp/4pn2/2b1p3/4P3/2N2P2/PPP3PP/R1B1K1NR w KQ - 1 9",
+        "Crownforge": "g1e2",
+        "Stockfish": "c3d1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 12,
+          "choice": "Nge2",
+          "score": 58,
+          "pv": "9. Nge2 Nc6"
+        },
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 13,
+          "choice": "Nd1",
+          "score": 45,
+          "pv": "9. Nd1 a5"
+        }
+      ],
+      "gap": -13
+    },
+    {
+      "pair": {
+        "source": "expansion/expanded-external.pgn",
+        "round": 250,
+        "ply": 17,
+        "fen": "r3kbnr/pp1n1ppp/2p1p3/8/4P3/8/PPP1KPPP/RNB1N2R w kq - 0 9",
+        "Crownforge": "c1e3",
+        "Stockfish": "b1d2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32016,
+          "depth": 15,
+          "choice": "Be3",
+          "score": 19,
+          "pv": "9. Be3 f5"
+        },
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 12,
+          "choice": "Nd2",
+          "score": 61,
+          "pv": "9. Nd2 f5"
+        }
+      ],
+      "gap": 42
+    },
+    {
+      "pair": {
+        "source": "perspectives/correct-external.pgn",
+        "round": 73,
+        "ply": 17,
+        "fen": "rn1qk2r/1bpp1pp1/p2bpn1p/p7/Q7/2P1PN2/1P1PBPPP/RNB2RK1 w kq - 2 9",
+        "Crownforge": "d2d4",
+        "Stockfish": "b1a3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 16,
+          "choice": "d4",
+          "score": 11,
+          "pv": "9. d4 c5 10. Nbd2 cxd4 11. Nc4 Bc7 12. exd4 Bc6"
+        },
+        {
+          "requested": 32000,
+          "used": 32002,
+          "depth": 14,
+          "choice": "Na3",
+          "score": 24,
+          "pv": "9. Na3 Be7"
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "pair": {
+        "source": "perspectives/correct-external.pgn",
+        "round": 74,
+        "ply": 17,
+        "fen": "r1bqk1nr/3n1pp1/pp1bp2p/2pp4/P7/2PPPN2/1P1NBPPP/R1BQ1RK1 w kq - 2 9",
+        "Crownforge": "a4a5",
+        "Stockfish": "b2b3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32006,
+          "depth": 14,
+          "choice": "a5",
+          "score": -24,
+          "pv": "9. a5 b5"
+        },
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 14,
+          "choice": "b3",
+          "score": -16,
+          "pv": "9. b3 Bb7"
+        }
+      ],
+      "gap": 8
+    },
+    {
+      "pair": {
+        "source": "perspectives/correct-external.pgn",
+        "round": 75,
+        "ply": 17,
+        "fen": "rn1qkb1r/1p3ppp/2p1pn2/p2p3b/P2P4/1PP1PNP1/5PBP/RNBQK2R w KQkq - 0 9",
+        "Crownforge": "c1b2",
+        "Stockfish": "d1c2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32016,
+          "depth": 16,
+          "choice": "Bb2",
+          "score": -20,
+          "pv": "9. Bb2 Nbd7 10. O-O Bd6 11. Qc1 Qe7 12. Nbd2 h6"
+        },
+        {
+          "requested": 32000,
+          "used": 32000,
+          "depth": 14,
+          "choice": "Qc2",
+          "score": -19,
+          "pv": "9. Qc2 h6"
+        }
+      ],
+      "gap": 1
+    },
+    {
+      "pair": {
+        "source": "perspectives/correct-external.pgn",
+        "round": 76,
+        "ply": 17,
+        "fen": "rn1qr1k1/1pp1ppbp/p4np1/3p1b2/1P6/2PPPN2/P1Q1BPPP/RNB2RK1 w - - 3 9",
+        "Crownforge": "f3d4",
+        "Stockfish": "b1d2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32012,
+          "depth": 12,
+          "choice": "Nd4",
+          "score": -37,
+          "pv": "9. Nd4 Bd7"
+        },
+        {
+          "requested": 32000,
+          "used": 32025,
+          "depth": 13,
+          "choice": "Nbd2",
+          "score": 15,
+          "pv": "9. Nbd2 e5"
+        }
+      ],
+      "gap": 52
+    },
+    {
+      "pair": {
+        "source": "perspectives/correct-external.pgn",
+        "round": 77,
+        "ply": 17,
+        "fen": "rn2kb1r/ppq1p1pp/2p5/3nQp2/8/2P2b2/PP1P1PPP/RNB1KB1R w KQkq - 0 9",
+        "Crownforge": "e5c7",
+        "Stockfish": "e5f5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 16,
+          "choice": "Qxc7",
+          "score": -32,
+          "pv": "9. Qxc7 Nxc7"
+        },
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 14,
+          "choice": "Qxf5",
+          "score": -15,
+          "pv": "9. Qxf5 Bxg2"
+        }
+      ],
+      "gap": 17
+    },
+    {
+      "pair": {
+        "source": "perspectives/correct-external.pgn",
+        "round": 78,
+        "ply": 17,
+        "fen": "r2qk1nr/pp1nbppp/2p5/3p4/3P2P1/P4N1P/1P2PP2/1RBQKB1R w Kkq - 1 9",
+        "Crownforge": "f1g2",
+        "Stockfish": "c1f4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32012,
+          "depth": 14,
+          "choice": "Bg2",
+          "score": -3,
+          "pv": "9. Bg2 Ngf6"
+        },
+        {
+          "requested": 32000,
+          "used": 32037,
+          "depth": 14,
+          "choice": "Bf4",
+          "score": 11,
+          "pv": "9. Bf4 Ngf6"
+        }
+      ],
+      "gap": 14
+    },
+    {
+      "pair": {
+        "source": "perspectives/dual-external.pgn",
+        "round": 79,
+        "ply": 18,
+        "fen": "r1bqk2r/pp2bppp/2p1p3/2p1P3/5n2/2N2N2/PPPP1PPP/R1B1KQ1R b KQkq - 4 9",
+        "Crownforge": "e8g8",
+        "Stockfish": "f4d5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 13,
+          "choice": "O-O",
+          "score": -49,
+          "pv": "9...O-O 10. d3"
+        },
+        {
+          "requested": 32000,
+          "used": 32033,
+          "depth": 18,
+          "choice": "Nd5",
+          "score": 0,
+          "pv": "9...Nd5 10. Qe2 Nf4 11. Qf1 Nd5"
+        }
+      ],
+      "gap": 49
+    },
+    {
+      "pair": {
+        "source": "perspectives/dual-external.pgn",
+        "round": 80,
+        "ply": 17,
+        "fen": "r1bqkb1r/p2n1ppp/4p1n1/Pp1p4/3P4/4BN2/1P2PPPP/RN1QKB1R w KQkq b6 0 9",
+        "Crownforge": "g2g3",
+        "Stockfish": "h2h4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 14,
+          "choice": "g3",
+          "score": -22,
+          "pv": "9. g3 Bd6 10. Nc3 a6 11. Bg2 Bb7 12. Bd2 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32031,
+          "depth": 12,
+          "choice": "h4",
+          "score": -29,
+          "pv": "9. h4 h6"
+        }
+      ],
+      "gap": -7
+    },
+    {
+      "pair": {
+        "source": "perspectives/dual-external.pgn",
+        "round": 81,
+        "ply": 17,
+        "fen": "rn2kb1r/ppq2ppp/4pn2/1P1p4/3P4/2N2Q2/1PP2PPP/R1B1K1NR w KQkq - 0 9",
+        "Crownforge": "c1f4",
+        "Stockfish": "g2g4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 14,
+          "choice": "Bf4",
+          "score": 13,
+          "pv": "9. Bf4 Bd6"
+        },
+        {
+          "requested": 32000,
+          "used": 32042,
+          "depth": 15,
+          "choice": "g4",
+          "score": -11,
+          "pv": "9. g4 Bb4 10. Ne2 O-O 11. O-O Nbd7 12. h4 Bxc3"
+        }
+      ],
+      "gap": -24
+    },
+    {
+      "pair": {
+        "source": "perspectives/dual-external.pgn",
+        "round": 82,
+        "ply": 18,
+        "fen": "rnbq1rk1/ppp2ppp/8/2bp4/3NnB2/2P3P1/PP1NPP1P/R2QKB1R b KQ - 7 9",
+        "Crownforge": "e4d2",
+        "Stockfish": "e4f6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 15,
+          "choice": "Nxd2",
+          "score": 21,
+          "pv": "9...Nxd2 10. Qxd2"
+        },
+        {
+          "requested": 32000,
+          "used": 32007,
+          "depth": 15,
+          "choice": "Nf6",
+          "score": 26,
+          "pv": "9...Nf6 10. Bg2"
+        }
+      ],
+      "gap": 5
+    },
+    {
+      "pair": {
+        "source": "perspectives/dual-external.pgn",
+        "round": 83,
+        "ply": 17,
+        "fen": "r1b1kb1r/pp1ppp2/6pp/n1P5/2P1n2B/4P3/PP3PPP/RN2KBNR w KQkq - 0 9",
+        "Crownforge": "b1d2",
+        "Stockfish": "b1a3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32005,
+          "depth": 15,
+          "choice": "Nd2",
+          "score": -8,
+          "pv": "9. Nd2 Nxd2"
+        },
+        {
+          "requested": 32000,
+          "used": 32002,
+          "depth": 13,
+          "choice": "Na3",
+          "score": 1,
+          "pv": "9. Na3 Bg7"
+        }
+      ],
+      "gap": 9
+    },
+    {
+      "pair": {
+        "source": "perspectives/dual-external.pgn",
+        "round": 84,
+        "ply": 20,
+        "fen": "r3kb1r/3npp1p/1qp2np1/pp1p1b2/P2P4/1QP2NP1/1P2PPBP/RNB2RK1 b kq - 2 10",
+        "Crownforge": "b5a4",
+        "Stockfish": "f8g7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32015,
+          "depth": 13,
+          "choice": "bxa4",
+          "score": -16,
+          "pv": "10...bxa4 11. Qxa4"
+        },
+        {
+          "requested": 32000,
+          "used": 32003,
+          "depth": 13,
+          "choice": "Bg7",
+          "score": 1,
+          "pv": "10...Bg7 11. axb5"
+        }
+      ],
+      "gap": 17
+    },
+    {
+      "pair": {
+        "source": "perspectives/mono-external.pgn",
+        "round": 85,
+        "ply": 22,
+        "fen": "r1b1k1nr/pppp1ppp/1b6/7q/1n2PB1P/2NB1P2/PP1QN1P1/R3K2R b KQkq - 2 11",
+        "Crownforge": "h5c5",
+        "Stockfish": "b4d3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 12,
+          "choice": "Qc5",
+          "score": -78,
+          "pv": "11...Qc5 12. Kd1"
+        },
+        {
+          "requested": 32000,
+          "used": 32000,
+          "depth": 13,
+          "choice": "Nxd3+",
+          "score": -36,
+          "pv": "11...Nxd3+ 12. Qxd3"
+        }
+      ],
+      "gap": 42
+    },
+    {
+      "pair": {
+        "source": "perspectives/mono-external.pgn",
+        "round": 86,
+        "ply": 17,
+        "fen": "r3kb1r/1pq1pppp/pnp2n2/3p1b2/2PP4/PPN1PN2/5PPP/R1BQKB1R w KQkq - 1 9",
+        "Crownforge": "c4c5",
+        "Stockfish": "f3h4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 14,
+          "choice": "c5",
+          "score": 28,
+          "pv": "9. c5 Nbd7"
+        },
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 16,
+          "choice": "Nh4",
+          "score": 21,
+          "pv": "9. Nh4 Bg4 10. Qc2 e5 11. h3 Be6 12. dxe5 Qxe5"
+        }
+      ],
+      "gap": -7
+    },
+    {
+      "pair": {
+        "source": "perspectives/mono-external.pgn",
+        "round": 87,
+        "ply": 17,
+        "fen": "r1bq1rk1/pp1n1pbp/2p1pnp1/3p4/2PP4/2N1PN1P/PPQ1BPP1/R1B1K2R w KQ - 6 9",
+        "Crownforge": "c4d5",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32020,
+          "depth": 14,
+          "choice": "cxd5",
+          "score": 8,
+          "pv": "9. cxd5 exd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32036,
+          "depth": 14,
+          "choice": "O-O",
+          "score": 31,
+          "pv": "9. O-O b6"
+        }
+      ],
+      "gap": 23
+    },
+    {
+      "pair": {
+        "source": "perspectives/mono-external.pgn",
+        "round": 88,
+        "ply": 17,
+        "fen": "r2qkb1r/2p1nppp/bpn1p3/p3P3/3p4/2PP1NP1/PPQN1P1P/R1B1KB1R w KQkq - 2 9",
+        "Crownforge": "f1e2",
+        "Stockfish": "a2a3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 15,
+          "choice": "Be2",
+          "score": -40,
+          "pv": "9. Be2 Bb7"
+        },
+        {
+          "requested": 32000,
+          "used": 32011,
+          "depth": 13,
+          "choice": "a3",
+          "score": -11,
+          "pv": "9. a3 Qd7"
+        }
+      ],
+      "gap": 29
+    },
+    {
+      "pair": {
+        "source": "perspectives/mono-external.pgn",
+        "round": 89,
+        "ply": 18,
+        "fen": "r1bqk2r/p3bppp/2p1pn2/3p4/8/1P2P3/PBP1BPPP/RN1Q1RK1 b kq - 1 9",
+        "Crownforge": "c6c5",
+        "Stockfish": "e8g8"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 14,
+          "choice": "c5",
+          "score": -24,
+          "pv": "9...c5 10. c4"
+        },
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 14,
+          "choice": "O-O",
+          "score": -10,
+          "pv": "9...O-O 10. c4"
+        }
+      ],
+      "gap": 14
+    },
+    {
+      "pair": {
+        "source": "perspectives/mono-external.pgn",
+        "round": 90,
+        "ply": 17,
+        "fen": "1rb1kb1r/p2ppppp/1pp2n2/8/2PP4/2N5/PP2PPPP/R3KBNR w k - 2 9",
+        "Crownforge": "g1f3",
+        "Stockfish": "e2e4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 13,
+          "choice": "Nf3",
+          "score": -32,
+          "pv": "9. Nf3 g6"
+        },
+        {
+          "requested": 32000,
+          "used": 32003,
+          "depth": 13,
+          "choice": "e4",
+          "score": -35,
+          "pv": "9. e4 d6 10. Nf3 g6 11. e5 Nd7 12. exd6 exd6"
+        }
+      ],
+      "gap": -3
+    },
+    {
+      "pair": {
+        "source": "forks/pawnroot-external.pgn",
+        "round": 91,
+        "ply": 18,
+        "fen": "r3kbnr/ppq1pppp/2n1b3/8/2N5/2P2N2/PP2BPPP/R1BQK2R b KQkq - 0 9",
+        "Crownforge": "a8d8",
+        "Stockfish": "e6c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32003,
+          "depth": 12,
+          "choice": "Rd8",
+          "score": -31,
+          "pv": "9...Rd8 10. Qa4"
+        },
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 14,
+          "choice": "Bxc4",
+          "score": -49,
+          "pv": "9...Bxc4 10. Bxc4"
+        }
+      ],
+      "gap": -18
+    },
+    {
+      "pair": {
+        "source": "forks/pawnroot-external.pgn",
+        "round": 92,
+        "ply": 18,
+        "fen": "r1bq1rk1/ppp2ppp/2np1n2/3N4/2Pp4/P2P2P1/1P2PP1P/R1BQKB1R b KQ - 0 9",
+        "Crownforge": "f8e8",
+        "Stockfish": "f6d5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 14,
+          "choice": "Re8",
+          "score": -30,
+          "pv": "9...Re8 10. Bg5"
+        },
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 16,
+          "choice": "Nxd5",
+          "score": 3,
+          "pv": "9...Nxd5 10. cxd5"
+        }
+      ],
+      "gap": 33
+    },
+    {
+      "pair": {
+        "source": "forks/pawnroot-external.pgn",
+        "round": 93,
+        "ply": 21,
+        "fen": "r1b2rk1/ppqnbpp1/5n1p/3pp3/8/2PP1NPP/PP2QPB1/RNB2RK1 w - - 4 11",
+        "Crownforge": "f1e1",
+        "Stockfish": "c3c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 13,
+          "choice": "Re1",
+          "score": -67,
+          "pv": "11. Re1 Re8"
+        },
+        {
+          "requested": 32000,
+          "used": 32017,
+          "depth": 13,
+          "choice": "c4",
+          "score": -9,
+          "pv": "11. c4 dxc4"
+        }
+      ],
+      "gap": 58
+    },
+    {
+      "pair": {
+        "source": "forks/pawnroot-external.pgn",
+        "round": 94,
+        "ply": 18,
+        "fen": "r1bqkb1r/1p1n1pp1/2ppp2p/p7/P2P2nP/2P2NPB/1PQNPP2/R1B1K2R b KQkq - 2 9",
+        "Crownforge": "h6h5",
+        "Stockfish": "d7f6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32024,
+          "depth": 14,
+          "choice": "h5",
+          "score": -113,
+          "pv": "9...h5 10. Ng5"
+        },
+        {
+          "requested": 32000,
+          "used": 32006,
+          "depth": 12,
+          "choice": "Ndf6",
+          "score": -21,
+          "pv": "9...Ndf6 10. Ng1"
+        }
+      ],
+      "gap": 92
+    },
+    {
+      "pair": {
+        "source": "forks/pawnroot-external.pgn",
+        "round": 95,
+        "ply": 17,
+        "fen": "rn2k2r/1p3ppp/1qpbpn2/p2p4/P4Pb1/2PPPN2/1P1NB1PP/R1BQK2R w KQkq - 4 9",
+        "Crownforge": "d1b3",
+        "Stockfish": "f3d4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 14,
+          "choice": "Qb3",
+          "score": -46,
+          "pv": "9. Qb3 Qc7"
+        },
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 13,
+          "choice": "Nd4",
+          "score": -24,
+          "pv": "9. Nd4 Bxe2"
+        }
+      ],
+      "gap": 22
+    },
+    {
+      "pair": {
+        "source": "forks/pawnroot-external.pgn",
+        "round": 96,
+        "ply": 17,
+        "fen": "r1bqk2r/pp1ppp2/2p2bpp/3Pn3/8/2P2N1P/PP1NPPP1/R2QKB1R w KQkq - 0 9",
+        "Crownforge": "d2e4",
+        "Stockfish": "e2e4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32037,
+          "depth": 13,
+          "choice": "Ne4",
+          "score": -56,
+          "pv": "9. Ne4 Nxf3+"
+        },
+        {
+          "requested": 32000,
+          "used": 32026,
+          "depth": 15,
+          "choice": "e4",
+          "score": -14,
+          "pv": "9. e4 Qc7"
+        }
+      ],
+      "gap": 42
+    },
+    {
+      "pair": {
+        "source": "forks/frontier-external.pgn",
+        "round": 17,
+        "ply": 17,
+        "fen": "rnbqk2r/p2nb1pp/1pp1p3/2PpNp2/1P1P4/8/P2NPPPP/1RBQKB1R w Kkq - 4 9",
+        "Crownforge": "d2f3",
+        "Stockfish": "e5d3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32003,
+          "depth": 14,
+          "choice": "Ndf3",
+          "score": 3,
+          "pv": "9. Ndf3 a5"
+        },
+        {
+          "requested": 32000,
+          "used": 32018,
+          "depth": 15,
+          "choice": "Nd3",
+          "score": 0,
+          "pv": "9. Nd3 a5"
+        }
+      ],
+      "gap": -3
+    },
+    {
+      "pair": {
+        "source": "forks/frontier-external.pgn",
+        "round": 18,
+        "ply": 22,
+        "fen": "r3kb1r/1pqnpppp/p1p2n2/8/2QP4/4PN2/PP1B1PPP/RN3RK1 b kq - 2 11",
+        "Crownforge": "a8d8",
+        "Stockfish": "e7e6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32012,
+          "depth": 14,
+          "choice": "Rd8",
+          "score": -48,
+          "pv": "11...Rd8 12. Qa4"
+        },
+        {
+          "requested": 32000,
+          "used": 32016,
+          "depth": 12,
+          "choice": "e6",
+          "score": -21,
+          "pv": "11...e6 12. Rc1"
+        }
+      ],
+      "gap": 27
+    },
+    {
+      "pair": {
+        "source": "forks/frontier-external.pgn",
+        "round": 19,
+        "ply": 18,
+        "fen": "rnbqk2r/pp3ppp/2pB4/3p4/3Pn3/2PB1N1P/PP3PP1/RN1QK2R b KQkq - 0 9",
+        "Crownforge": "d8d6",
+        "Stockfish": "e4d6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32033,
+          "depth": 14,
+          "choice": "Qxd6",
+          "score": -50,
+          "pv": "9...Qxd6 10. Qe2"
+        },
+        {
+          "requested": 32000,
+          "used": 32031,
+          "depth": 14,
+          "choice": "Nxd6",
+          "score": -14,
+          "pv": "9...Nxd6 10. O-O"
+        }
+      ],
+      "gap": 36
+    },
+    {
+      "pair": {
+        "source": "forks/frontier-external.pgn",
+        "round": 20,
+        "ply": 19,
+        "fen": "r2qk2r/pp1n1ppp/2p1p3/3p1b2/P2PNb2/2P1P3/1P2BPPP/RN1QK2R w KQkq - 0 10",
+        "Crownforge": "e4g3",
+        "Stockfish": "e3f4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 14,
+          "choice": "Ng3",
+          "score": -15,
+          "pv": "10. Ng3 Bc7 11. Nxf5 exf5 12. Nd2 Nf6 13. Qc2 g6"
+        },
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 15,
+          "choice": "exf4",
+          "score": -3,
+          "pv": "10. exf4 Bxe4 11. O-O a5 12. Nd2 Bf5 13. g3 Qb6"
+        }
+      ],
+      "gap": 12
+    },
+    {
+      "pair": {
+        "source": "forks/frontier-external.pgn",
+        "round": 21,
+        "ply": 17,
+        "fen": "r1bqkb1r/pppp1ppp/4n3/4Pn2/2B5/2P5/PP1Q1PPP/RNB1K1NR w KQkq - 1 9",
+        "Crownforge": "g2g3",
+        "Stockfish": "g1f3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32004,
+          "depth": 13,
+          "choice": "g3",
+          "score": -34,
+          "pv": "9. g3 d6 10. Nf3 g6 11. O-O Bg7 12. Re1 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32026,
+          "depth": 14,
+          "choice": "Nf3",
+          "score": 20,
+          "pv": "9. Nf3 c6"
+        }
+      ],
+      "gap": 54
+    },
+    {
+      "pair": {
+        "source": "forks/frontier-external.pgn",
+        "round": 22,
+        "ply": 17,
+        "fen": "rnq1kb1r/1p3ppp/2p2n2/p2p1p2/3P4/1QP4P/PP1NPPP1/R1B1KB1R w KQkq - 0 9",
+        "Crownforge": "e2e3",
+        "Stockfish": "b3c2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 14,
+          "choice": "e3",
+          "score": 1,
+          "pv": "9. e3 a4 10. Qc2 g6 11. c4 Bd6 12. Bd3 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 13,
+          "choice": "Qc2",
+          "score": -9,
+          "pv": "9. Qc2 h5"
+        }
+      ],
+      "gap": -10
+    },
+    {
+      "pair": {
+        "source": "forks/ordering-external.pgn",
+        "round": 31,
+        "ply": 17,
+        "fen": "r3kb1r/ppp1n1pp/2n2p2/4pbN1/2Bq4/3P4/PPP2PPP/R1BQK1NR w KQkq - 0 9",
+        "Crownforge": "g5f7",
+        "Stockfish": "c4f7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32007,
+          "depth": 13,
+          "choice": "Nf7",
+          "score": -231,
+          "pv": "9. Nf7 Rg8"
+        },
+        {
+          "requested": 32000,
+          "used": 32031,
+          "depth": 13,
+          "choice": "Bf7+",
+          "score": 8,
+          "pv": "9. Bf7+ Kd8"
+        }
+      ],
+      "gap": 239,
+      "review": {
+        "choices": [
+          {
+            "requested": 320000,
+            "used": 320332,
+            "depth": 13,
+            "choice": "Nf7",
+            "score": -379,
+            "pv": "9. Nf7 Rg8"
+          },
+          {
+            "requested": 320000,
+            "used": 320046,
+            "depth": 19,
+            "choice": "Bf7+",
+            "score": 13,
+            "pv": "9. Bf7+ Kd7"
+          }
+        ],
+        "gap": 392,
+        "probes": [
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 8,
+              "choice": "Bf7+",
+              "score": 76,
+              "pv": "9. Bf7+ Kd7 10. Be3 Qxb2 11. Rb1 Qc3+ 12. Bd2 Qa3"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 11,
+              "choice": "Bf7+",
+              "score": 67,
+              "pv": "9. Bf7+ Kd8 10. Ne6+ Bxe6 11. Bxe6 Ke8 12. Bd2 Qd6"
+            }
+          ],
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 9,
+              "choice": "c3",
+              "score": 57,
+              "pv": "9. c3 Qg4 10. Qxg4 Bxg4 11. Bf7+ Kd7 12. Ne4 Kc8"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 10,
+              "choice": "c3",
+              "score": 55,
+              "pv": "9. c3 Qg4 10. Qxg4 Bxg4 11. Bf7+ Kd7 12. h3 Bf5"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "pair": {
+        "source": "forks/ordering-external.pgn",
+        "round": 32,
+        "ply": 17,
+        "fen": "r1bqk2r/2p2ppp/ppnbpn2/8/P1pP4/4PN2/1P2BPPP/RNBQ1RK1 w kq - 0 9",
+        "Crownforge": "b1d2",
+        "Stockfish": "f3d2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 17,
+          "choice": "Nbd2",
+          "score": 10,
+          "pv": "9. Nbd2 Na5 10. Nxc4 Nxc4 11. Bxc4 Qe7 12. b3 Ne4"
+        },
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 14,
+          "choice": "Nfd2",
+          "score": 20,
+          "pv": "9. Nfd2 Bb7"
+        }
+      ],
+      "gap": 10
+    },
+    {
+      "pair": {
+        "source": "forks/ordering-external.pgn",
+        "round": 33,
+        "ply": 23,
+        "fen": "rn1qk2r/1p2bppp/p3pn2/8/2Pp4/2N2N2/PP3PPP/R1BQ1RK1 w kq - 0 12",
+        "Crownforge": "d1d4",
+        "Stockfish": "f3d4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 14,
+          "choice": "Qxd4",
+          "score": -8,
+          "pv": "12. Qxd4 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32012,
+          "depth": 13,
+          "choice": "Nxd4",
+          "score": -12,
+          "pv": "12. Nxd4 O-O"
+        }
+      ],
+      "gap": -4
+    },
+    {
+      "pair": {
+        "source": "forks/ordering-external.pgn",
+        "round": 34,
+        "ply": 19,
+        "fen": "rn1qkb1r/1b1n1pp1/p2Pp2p/1pp5/8/P1N2N1P/1PPPBPP1/R1BQ1RK1 w kq - 1 10",
+        "Crownforge": "d2d3",
+        "Stockfish": "d2d4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32002,
+          "depth": 15,
+          "choice": "d3",
+          "score": -16,
+          "pv": "10. d3 Bxd6 11. d4 O-O 12. dxc5 Bxc5 13. Bf4 Ba7"
+        },
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 15,
+          "choice": "d4",
+          "score": 19,
+          "pv": "10. d4 Bxd6 11. d5 exd5 12. Nxd5 O-O 13. a4 Nb6"
+        }
+      ],
+      "gap": 35
+    },
+    {
+      "pair": {
+        "source": "forks/ordering-external.pgn",
+        "round": 35,
+        "ply": 18,
+        "fen": "r1bqkb1r/1p1n1ppp/p1n5/P1p1p3/2NpP3/3P1N2/1PP2PPP/R1BQKB1R b KQkq - 0 9",
+        "Crownforge": "f8e7",
+        "Stockfish": "d8c7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 13,
+          "choice": "Be7",
+          "score": -64,
+          "pv": "9...Be7 10. g3"
+        },
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 13,
+          "choice": "Qc7",
+          "score": -39,
+          "pv": "9...Qc7 10. Be2"
+        }
+      ],
+      "gap": 25
+    },
+    {
+      "pair": {
+        "source": "forks/ordering-external.pgn",
+        "round": 36,
+        "ply": 17,
+        "fen": "r1bqkbnr/pp3ppp/4p3/2p1p3/2N5/3P4/PPP1BPPP/R2QK1NR w KQkq - 0 9",
+        "Crownforge": "g1f3",
+        "Stockfish": "c4e5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32026,
+          "depth": 13,
+          "choice": "Nf3",
+          "score": -122,
+          "pv": "9. Nf3 f6"
+        },
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 14,
+          "choice": "Nxe5",
+          "score": -31,
+          "pv": "9. Nxe5 Qc7"
+        }
+      ],
+      "gap": 91
+    },
+    {
+      "pair": {
+        "source": "forks/quick-long.pgn",
+        "round": 37,
+        "ply": 17,
+        "fen": "r2qkb1r/pb1p1p1p/1p3pp1/2p5/3nP3/2NP1N2/PPP1BPPP/R2QK2R w KQkq - 2 9",
+        "Crownforge": "c3d5",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32024,
+          "depth": 14,
+          "choice": "Nd5",
+          "score": -107,
+          "pv": "9. Nd5 Bxd5 10. exd5 Nxf3+ 11. Bxf3 Bd6 12. O-O h5"
+        },
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 15,
+          "choice": "O-O",
+          "score": -29,
+          "pv": "9. O-O a6"
+        }
+      ],
+      "gap": 78
+    },
+    {
+      "pair": {
+        "source": "forks/quick-long.pgn",
+        "round": 38,
+        "ply": 17,
+        "fen": "r1bq1rk1/ppp2ppp/5n2/n2pN3/2B1P3/2PP4/P1P1QPPP/R1B1K2R w KQ - 0 9",
+        "Crownforge": "e4d5",
+        "Stockfish": "c4b3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32009,
+          "depth": 14,
+          "choice": "exd5",
+          "score": -31,
+          "pv": "9. exd5 Re8"
+        },
+        {
+          "requested": 32000,
+          "used": 32016,
+          "depth": 13,
+          "choice": "Bb3",
+          "score": 17,
+          "pv": "9. Bb3 Nxb3"
+        }
+      ],
+      "gap": 48
+    },
+    {
+      "pair": {
+        "source": "forks/quick-long.pgn",
+        "round": 39,
+        "ply": 18,
+        "fen": "r1bq1rk1/p1p2ppp/1pnppn2/8/PPP1P3/2P2N2/2Q2PPP/R1B1KB1R b KQ - 0 9",
+        "Crownforge": "c6e5",
+        "Stockfish": "c8b7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 15,
+          "choice": "Ne5",
+          "score": -97,
+          "pv": "9...Ne5 10. Nxe5 dxe5 11. a5 Rb8 12. Be2 c5 13. f3"
+        },
+        {
+          "requested": 32000,
+          "used": 32004,
+          "depth": 13,
+          "choice": "Bb7",
+          "score": 35,
+          "pv": "9...Bb7 10. Bg5"
+        }
+      ],
+      "gap": 132,
+      "review": {
+        "choices": [
+          {
+            "requested": 320000,
+            "used": 320419,
+            "depth": 20,
+            "choice": "Ne5",
+            "score": -104,
+            "pv": "9...Ne5 10. Nxe5"
+          },
+          {
+            "requested": 320000,
+            "used": 320321,
+            "depth": 18,
+            "choice": "Bb7",
+            "score": 19,
+            "pv": "9...Bb7 10. a5"
+          }
+        ],
+        "gap": 123,
+        "probes": [
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 10,
+              "choice": "Ne5",
+              "score": -27,
+              "pv": "9...Ne5 10. Nxe5 dxe5 11. Be2 Bb7 12. Bf3 Qd6 13. b5"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 12,
+              "choice": "Bb7",
+              "score": -48,
+              "pv": "9...Bb7 10. b5 Ne5 11. Nxe5 dxe5 12. Bd3 c5 13. O-O"
+            }
+          ],
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 10,
+              "choice": "Bb7",
+              "score": -29,
+              "pv": "9...Bb7 10. Bd3 Ng4 11. O-O Nce5 12. Nxe5 Nxe5 13. Be3"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 13,
+              "choice": "Bb7",
+              "score": -37,
+              "pv": "9...Bb7 10. Bd3 Ng4 11. Bg5 f6 12. Bf4 Nce5 13. Nxe5"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "pair": {
+        "source": "forks/quick-long.pgn",
+        "round": 40,
+        "ply": 19,
+        "fen": "r2qkb1r/pppn1ppp/4p3/3p4/3PbPP1/2P2N1P/PP2P1B1/R1BQK2R w KQkq - 0 10",
+        "Crownforge": "c1e3",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32017,
+          "depth": 14,
+          "choice": "Be3",
+          "score": -66,
+          "pv": "10. Be3 Bd6"
+        },
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 14,
+          "choice": "O-O",
+          "score": -43,
+          "pv": "10. O-O Bd6"
+        }
+      ],
+      "gap": 23
+    },
+    {
+      "pair": {
+        "source": "center/centralrisk-external.pgn",
+        "round": 41,
+        "ply": 17,
+        "fen": "r1bq1rk1/p2nbppp/1pp1pn2/3p4/P7/2PP1NP1/1P2PPBP/RNBQK2R w KQ - 2 9",
+        "Crownforge": "c1f4",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32016,
+          "depth": 14,
+          "choice": "Bf4",
+          "score": -48,
+          "pv": "9. Bf4 a5"
+        },
+        {
+          "requested": 32000,
+          "used": 32044,
+          "depth": 12,
+          "choice": "O-O",
+          "score": -35,
+          "pv": "9. O-O a5"
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "pair": {
+        "source": "center/centralrisk-external.pgn",
+        "round": 42,
+        "ply": 19,
+        "fen": "2kr1b1r/pppq1ppp/3p1n2/8/8/2PP4/PP3PPP/RNBQ1RK1 w - - 1 10",
+        "Crownforge": "f1e1",
+        "Stockfish": "b1d2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 13,
+          "choice": "Re1",
+          "score": -1,
+          "pv": "10. Re1 g6"
+        },
+        {
+          "requested": 32000,
+          "used": 32040,
+          "depth": 14,
+          "choice": "Nd2",
+          "score": 12,
+          "pv": "10. Nd2 g6"
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "pair": {
+        "source": "center/centralrisk-external.pgn",
+        "round": 43,
+        "ply": 19,
+        "fen": "r1b1k2r/1pq2ppp/p1n2n2/2b1p3/2P5/2N2N1P/PPQP1PP1/R1B1KB1R w KQkq - 0 10",
+        "Crownforge": "c3d5",
+        "Stockfish": "f1e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32009,
+          "depth": 15,
+          "choice": "Nd5",
+          "score": -217,
+          "pv": "10. Nd5 Nxd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32047,
+          "depth": 13,
+          "choice": "Be2",
+          "score": 19,
+          "pv": "10. Be2 O-O"
+        }
+      ],
+      "gap": 236,
+      "review": {
+        "choices": [
+          {
+            "requested": 320000,
+            "used": 320233,
+            "depth": 19,
+            "choice": "Nd5",
+            "score": -255,
+            "pv": "10. Nd5 Nxd5 11. cxd5 Nb4 12. Qc3 Bf5 13. Nh4 Nxd5"
+          },
+          {
+            "requested": 320000,
+            "used": 320207,
+            "depth": 19,
+            "choice": "Be2",
+            "score": 11,
+            "pv": "10. Be2 O-O 11. O-O Re8 12. d3 Bf5 13. Nh4 Nd4"
+          }
+        ],
+        "gap": 266,
+        "probes": [
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 9,
+              "choice": "a3",
+              "score": -15,
+              "pv": "10. a3 Be6 11. Nd5 Qd8 12. b4 Nd4 13. Nxd4 Bxd4"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 11,
+              "choice": "Nd5",
+              "score": -7,
+              "pv": "10. Nd5 Qd6 11. Be2 Bd7 12. Qb3 Nxd5 13. cxd5 Nb4"
+            }
+          ],
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 10,
+              "choice": "Nd5",
+              "score": -20,
+              "pv": "10. Nd5 Qd6 11. Nxf6+ Qxf6 12. Qe4 Be6 13. Bd3 O-O-O"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 11,
+              "choice": "Nd5",
+              "score": -15,
+              "pv": "10. Nd5 Qd6 11. Nxf6+ Qxf6 12. Qe4 O-O 13. Bd3 Qg6"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "pair": {
+        "source": "center/centralrisk-external.pgn",
+        "round": 44,
+        "ply": 17,
+        "fen": "rn1q1rk1/pp2bppp/4pn2/2p5/2pP2b1/1P2PN2/PB2BPPP/RN1Q1RK1 w - - 0 9",
+        "Crownforge": "d4c5",
+        "Stockfish": "b3c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32005,
+          "depth": 16,
+          "choice": "dxc5",
+          "score": -48,
+          "pv": "9. dxc5 cxb3 10. h3 Bh5 11. axb3 Bxc5 12. g4 Bg6"
+        },
+        {
+          "requested": 32000,
+          "used": 32036,
+          "depth": 15,
+          "choice": "bxc4",
+          "score": -13,
+          "pv": "9. bxc4 cxd4"
+        }
+      ],
+      "gap": 35
+    },
+    {
+      "pair": {
+        "source": "center/centralrisk-external.pgn",
+        "round": 45,
+        "ply": 21,
+        "fen": "rnb1k2r/pp2bppp/3p4/2pP3n/4P3/2N5/P2B1PPP/2R1KBNR w Kkq - 1 11",
+        "Crownforge": "g1f3",
+        "Stockfish": "h2h3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 15,
+          "choice": "Nf3",
+          "score": 1,
+          "pv": "11. Nf3 O-O 12. Be2 a6 13. a4 Nd7 14. Be3 g6"
+        },
+        {
+          "requested": 32000,
+          "used": 32018,
+          "depth": 13,
+          "choice": "h3",
+          "score": 14,
+          "pv": "11. h3 Nd7 12. g4 Nhf6 13. f4 a6 14. a4 Bd8"
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "pair": {
+        "source": "center/centralrisk-external.pgn",
+        "round": 46,
+        "ply": 17,
+        "fen": "r1b1k2r/pp1nqppp/3b1n2/2ppp3/P2P4/2PBP1B1/1P2NPPP/RN1QK2R w KQkq - 0 9",
+        "Crownforge": "e1g1",
+        "Stockfish": "b1d2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 12,
+          "choice": "O-O",
+          "score": -1,
+          "pv": "9. O-O h5"
+        },
+        {
+          "requested": 32000,
+          "used": 32002,
+          "depth": 12,
+          "choice": "Nd2",
+          "score": -5,
+          "pv": "9. Nd2 cxd4"
+        }
+      ],
+      "gap": -4
+    },
+    {
+      "pair": {
+        "source": "coordination/coord-external.pgn",
+        "round": 63,
+        "ply": 17,
+        "fen": "r2qk1nr/1ppnbppp/p3p3/3p1b2/1PPP4/P3PN1P/3N1PP1/R1BQKB1R w KQkq - 1 9",
+        "Crownforge": "c4d5",
+        "Stockfish": "d2b3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32006,
+          "depth": 15,
+          "choice": "cxd5",
+          "score": 5,
+          "pv": "9. cxd5 exd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32004,
+          "depth": 15,
+          "choice": "Nb3",
+          "score": 18,
+          "pv": "9. Nb3 c6 10. Bd3 Ngf6 11. Bb2 O-O 12. O-O Bxd3"
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "pair": {
+        "source": "coordination/coord-external.pgn",
+        "round": 64,
+        "ply": 17,
+        "fen": "rn1qkb1r/1pp2pp1/p3pn1p/3pN3/3P4/P3P2P/1PP1QPP1/RNB1K2R w KQkq - 0 9",
+        "Crownforge": "b1d2",
+        "Stockfish": "c2c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32005,
+          "depth": 14,
+          "choice": "Nd2",
+          "score": 1,
+          "pv": "9. Nd2 c5"
+        },
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 13,
+          "choice": "c4",
+          "score": 4,
+          "pv": "9. c4 Bd6"
+        }
+      ],
+      "gap": 3
+    },
+    {
+      "pair": {
+        "source": "coordination/coord-external.pgn",
+        "round": 65,
+        "ply": 17,
+        "fen": "r1bqkbnr/3npppp/p7/1p6/3PP3/1p3N2/4BPPP/RNBQK2R w KQkq - 0 9",
+        "Crownforge": "b1c3",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 11,
+          "choice": "Nc3",
+          "score": -26,
+          "pv": "9. Nc3 b4"
+        },
+        {
+          "requested": 32000,
+          "used": 32015,
+          "depth": 12,
+          "choice": "O-O",
+          "score": -10,
+          "pv": "9. O-O Bb7"
+        }
+      ],
+      "gap": 16
+    },
+    {
+      "pair": {
+        "source": "coordination/coord-external.pgn",
+        "round": 66,
+        "ply": 20,
+        "fen": "r1b1k2r/pp2bppp/2n1pn2/q7/2BP4/1P3N2/PB1N1PPP/R2QK2R b KQkq - 0 10",
+        "Crownforge": "e8g8",
+        "Stockfish": "b7b5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32011,
+          "depth": 14,
+          "choice": "O-O",
+          "score": 23,
+          "pv": "10...O-O 11. Qe2"
+        },
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 15,
+          "choice": "b5",
+          "score": 32,
+          "pv": "10...b5 11. Bd3"
+        }
+      ],
+      "gap": 9
+    },
+    {
+      "pair": {
+        "source": "coordination/coord-external.pgn",
+        "round": 67,
+        "ply": 17,
+        "fen": "r1bqkb1r/p2n1ppp/1p2pn2/2p5/2PPN3/1P3N2/P1Q2PPP/R1B1KB1R w KQkq - 0 9",
+        "Crownforge": "d4c5",
+        "Stockfish": "e4f6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 13,
+          "choice": "dxc5",
+          "score": -8,
+          "pv": "9. dxc5 Nxc5"
+        },
+        {
+          "requested": 32000,
+          "used": 32016,
+          "depth": 13,
+          "choice": "Nxf6+",
+          "score": 23,
+          "pv": "9. Nxf6+ Nxf6"
+        }
+      ],
+      "gap": 31
+    },
+    {
+      "pair": {
+        "source": "coordination/coord-external.pgn",
+        "round": 68,
+        "ply": 17,
+        "fen": "r2qk2r/pp2bppp/2n2nb1/4p3/4P3/2N3P1/PP1P1PBP/R1BQK1NR w KQkq - 1 9",
+        "Crownforge": "g1f3",
+        "Stockfish": "d2d3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 15,
+          "choice": "Nf3",
+          "score": -21,
+          "pv": "9. Nf3 Nxe4"
+        },
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 12,
+          "choice": "d3",
+          "score": 14,
+          "pv": "9. d3 Nb4"
+        }
+      ],
+      "gap": 35
+    },
+    {
+      "pair": {
+        "source": "coordination/coord-external.pgn",
+        "round": 69,
+        "ply": 17,
+        "fen": "r2qk2r/pppb1ppp/2n2n2/1N6/1b2p3/2N5/PPP1BPPP/R1BQ1RK1 w kq - 4 9",
+        "Crownforge": "c1f4",
+        "Stockfish": "c3d5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 13,
+          "choice": "Bf4",
+          "score": -13,
+          "pv": "9. Bf4 Ba5 10. Nd5 O-O 11. Nbxc7 Rc8 12. Nxf6+ Qxf6"
+        },
+        {
+          "requested": 32000,
+          "used": 32038,
+          "depth": 14,
+          "choice": "Nd5",
+          "score": 31,
+          "pv": "9. Nd5 Nxd5"
+        }
+      ],
+      "gap": 44
+    },
+    {
+      "pair": {
+        "source": "coordination/coord-external.pgn",
+        "round": 70,
+        "ply": 18,
+        "fen": "r1bqk2r/1pp1ppbp/5np1/pP1n4/3P4/P3PN2/1B3PPP/RN1QKB1R b KQkq - 0 9",
+        "Crownforge": "c8f5",
+        "Stockfish": "c7c6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 15,
+          "choice": "Bf5",
+          "score": -51,
+          "pv": "9...Bf5 10. Nbd2"
+        },
+        {
+          "requested": 32000,
+          "used": 32031,
+          "depth": 13,
+          "choice": "c6",
+          "score": -11,
+          "pv": "9...c6 10. Nbd2"
+        }
+      ],
+      "gap": 40
+    },
+    {
+      "pair": {
+        "source": "coordination/coord-external.pgn",
+        "round": 71,
+        "ply": 19,
+        "fen": "r1bq1rk1/ppp1bpp1/2n2n1p/4p3/8/2NP2PP/PPP1NPB1/R1BQ1RK1 w - - 1 10",
+        "Crownforge": "c1e3",
+        "Stockfish": "g3g4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32015,
+          "depth": 15,
+          "choice": "Be3",
+          "score": -2,
+          "pv": "10. Be3 Nd4"
+        },
+        {
+          "requested": 32000,
+          "used": 32034,
+          "depth": 14,
+          "choice": "g4",
+          "score": -21,
+          "pv": "10. g4 h5 11. g5 Nh7 12. f4 h4 13. Ne4 exf4"
+        }
+      ],
+      "gap": -19
+    },
+    {
+      "pair": {
+        "source": "coordination/coord-external.pgn",
+        "round": 72,
+        "ply": 17,
+        "fen": "r3kbnr/pp1n1pp1/1q2p2p/3p1b2/3P4/1Q3N1P/PP1BPPP1/RN2KB1R w KQkq - 2 9",
+        "Crownforge": "b1c3",
+        "Stockfish": "b3b6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 15,
+          "choice": "Nc3",
+          "score": -14,
+          "pv": "9. Nc3 a6"
+        },
+        {
+          "requested": 32000,
+          "used": 32025,
+          "depth": 16,
+          "choice": "Qxb6",
+          "score": -10,
+          "pv": "9. Qxb6 Nxb6"
+        }
+      ],
+      "gap": 4
+    },
+    {
+      "pair": {
+        "source": "coordination/proof-external.pgn",
+        "round": 109,
+        "ply": 20,
+        "fen": "r2qkb1r/ppp2ppp/4b3/3p4/3PP3/5P2/PP4PP/RNB1QRK1 b kq - 0 10",
+        "Crownforge": "c7c5",
+        "Stockfish": "d5e4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 15,
+          "choice": "c5",
+          "score": -14,
+          "pv": "10...c5 11. Nc3"
+        },
+        {
+          "requested": 32000,
+          "used": 32015,
+          "depth": 16,
+          "choice": "dxe4",
+          "score": 29,
+          "pv": "10...dxe4 11. Qxe4 c6 12. Nc3 Bd6 13. Bf4 Bxf4 14. Qxf4"
+        }
+      ],
+      "gap": 43
+    },
+    {
+      "pair": {
+        "source": "coordination/proof-external.pgn",
+        "round": 110,
+        "ply": 19,
+        "fen": "2rqkb1r/pp1bpppp/1n3n2/3P4/3P4/P1NQ3P/1P3PP1/R1B1KBNR w KQk - 3 10",
+        "Crownforge": "d3f3",
+        "Stockfish": "g1f3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 13,
+          "choice": "Qf3",
+          "score": -49,
+          "pv": "10. Qf3 Nfxd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 13,
+          "choice": "Nf3",
+          "score": 6,
+          "pv": "10. Nf3 g6"
+        }
+      ],
+      "gap": 55
+    },
+    {
+      "pair": {
+        "source": "coordination/proof-external.pgn",
+        "round": 111,
+        "ply": 17,
+        "fen": "rn1qk2r/pp2bppp/2p1pn2/5b2/2BP4/2N2N1P/PPP2PP1/R1BQ1RK1 w kq - 1 9",
+        "Crownforge": "c1f4",
+        "Stockfish": "d1e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32000,
+          "depth": 14,
+          "choice": "Bf4",
+          "score": 22,
+          "pv": "9. Bf4 O-O 10. Re1 Nbd7 11. Nh4 Nh5 12. Nxf5 Nxf4"
+        },
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 13,
+          "choice": "Qe2",
+          "score": 20,
+          "pv": "9. Qe2 b5"
+        }
+      ],
+      "gap": -2
+    },
+    {
+      "pair": {
+        "source": "coordination/proof-external.pgn",
+        "round": 112,
+        "ply": 18,
+        "fen": "1r2kb1r/pppq1ppp/2n2n2/3p1p2/3P1B2/1QP1P3/PP2NPPP/RN3RK1 b k - 5 9",
+        "Crownforge": "f8e7",
+        "Stockfish": "f8d6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 13,
+          "choice": "Be7",
+          "score": -26,
+          "pv": "9...Be7 10. Nd2"
+        },
+        {
+          "requested": 32000,
+          "used": 32000,
+          "depth": 15,
+          "choice": "Bd6",
+          "score": -26,
+          "pv": "9...Bd6 10. Rc1 O-O 11. Nd2 Rfc8 12. a4 h6 13. Bxd6"
+        }
+      ],
+      "gap": 0
+    },
+    {
+      "pair": {
+        "source": "coordination/proof-external.pgn",
+        "round": 113,
+        "ply": 21,
+        "fen": "r1b1kb1r/2q1nppp/2p1p3/p2pP3/Q7/2P1B3/PP1N1PPP/R3KB1R w KQkq - 6 11",
+        "Crownforge": "f1d3",
+        "Stockfish": "f2f4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32031,
+          "depth": 13,
+          "choice": "Bd3",
+          "score": -40,
+          "pv": "11. Bd3 Qxe5"
+        },
+        {
+          "requested": 32000,
+          "used": 32004,
+          "depth": 15,
+          "choice": "f4",
+          "score": -18,
+          "pv": "11. f4 Nf5 12. Bf2 Be7 13. Nf3 Nh6 14. h3 O-O"
+        }
+      ],
+      "gap": 22
+    },
+    {
+      "pair": {
+        "source": "coordination/proof-external.pgn",
+        "round": 114,
+        "ply": 17,
+        "fen": "r1b1k2r/1pppqppp/p1nb1n2/4p3/N3P3/1PPP1N2/P3BPPP/R1BQK2R w KQkq - 0 9",
+        "Crownforge": "a4b2",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32003,
+          "depth": 14,
+          "choice": "Nb2",
+          "score": 8,
+          "pv": "9. Nb2 Ba3 10. Nc4 Bxc1 11. Qxc1 d5 12. exd5 Nxd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32033,
+          "depth": 13,
+          "choice": "O-O",
+          "score": 14,
+          "pv": "9. O-O b5"
+        }
+      ],
+      "gap": 6
+    },
+    {
+      "pair": {
+        "source": "coordination/shorter-external.pgn",
+        "round": 123,
+        "ply": 17,
+        "fen": "r1bqk2r/pppnbpp1/4pn1p/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 2 9",
+        "Crownforge": "c4d5",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32040,
+          "depth": 15,
+          "choice": "cxd5",
+          "score": -26,
+          "pv": "9. cxd5 exd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32015,
+          "depth": 14,
+          "choice": "O-O",
+          "score": 25,
+          "pv": "9. O-O c6"
+        }
+      ],
+      "gap": 51
+    },
+    {
+      "pair": {
+        "source": "coordination/shorter-external.pgn",
+        "round": 124,
+        "ply": 18,
+        "fen": "rn1qk2r/pp2bpp1/2pp4/3n3p/3P2b1/8/PPPQBPPP/RNB1K1NR b KQkq - 3 9",
+        "Crownforge": "e8g8",
+        "Stockfish": "g4e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32042,
+          "depth": 12,
+          "choice": "O-O",
+          "score": 5,
+          "pv": "9...O-O 10. Bxg4"
+        },
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 15,
+          "choice": "Bxe2",
+          "score": 10,
+          "pv": "9...Bxe2 10. Qxe2 O-O 11. Nf3 Re8 12. O-O Nf6 13. c4"
+        }
+      ],
+      "gap": 5
+    },
+    {
+      "pair": {
+        "source": "coordination/shorter-external.pgn",
+        "round": 125,
+        "ply": 19,
+        "fen": "r1bqkbr1/pp2pp2/2n4p/1BppP1pQ/8/2P4N/P1PP1PPP/R1B1K2R w KQq - 0 10",
+        "Crownforge": "h3g1",
+        "Stockfish": "b5c6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32034,
+          "depth": 14,
+          "choice": "Ng1",
+          "score": -134,
+          "pv": "10. Ng1 Qb6 11. a4 Bd7 12. Bxc6 Qxc6 13. Ne2 Bf5"
+        },
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 16,
+          "choice": "Bxc6+",
+          "score": -22,
+          "pv": "10. Bxc6+ bxc6 11. O-O Qd7 12. Qe2 Qg4 13. f3 Qa4"
+        }
+      ],
+      "gap": 112,
+      "review": {
+        "choices": [
+          {
+            "requested": 320000,
+            "used": 320067,
+            "depth": 19,
+            "choice": "Ng1",
+            "score": -125,
+            "pv": "10. Ng1 Qc7 11. Ne2 Qxe5 12. O-O Bd7 13. d4 Qe4"
+          },
+          {
+            "requested": 320000,
+            "used": 320310,
+            "depth": 19,
+            "choice": "Bxc6+",
+            "score": 3,
+            "pv": "10. Bxc6+ bxc6"
+          }
+        ],
+        "gap": 128,
+        "probes": [
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 8,
+              "choice": "Ng1",
+              "score": -70,
+              "pv": "10. Ng1 Rg6 11. Bb2 Bg7 12. Nf3 g4 13. Bd3 gxf3"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 9,
+              "choice": "Ng1",
+              "score": -76,
+              "pv": "10. Ng1 Rg6 11. Rb1 Bg7 12. Ba3 Bf5 13. Bxc5 Bxe5"
+            }
+          ],
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 9,
+              "choice": "O-O",
+              "score": -16,
+              "pv": "10. O-O g4 11. Nf4 Rg5 12. Qh4 Bg7 13. d4 Bf5"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 10,
+              "choice": "O-O",
+              "score": -36,
+              "pv": "10. O-O g4 11. Nf4 Rg5 12. Qh4 Rxe5 13. Nd3 Rg5"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "pair": {
+        "source": "coordination/shorter-external.pgn",
+        "round": 126,
+        "ply": 21,
+        "fen": "2rqk2r/1pp1ppbp/p1b2np1/8/2NP4/4PN1P/PP3PP1/R1BQK2R w KQk - 1 11",
+        "Crownforge": "c4e5",
+        "Stockfish": "b2b3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 15,
+          "choice": "Nce5",
+          "score": -32,
+          "pv": "11. Nce5 Bd5 12. O-O Ne4 13. b3 c5 14. Bb2 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32025,
+          "depth": 15,
+          "choice": "b3",
+          "score": -22,
+          "pv": "11. b3 b5 12. Nce5 Bb7 13. O-O c5 14. Ba3 cxd4"
+        }
+      ],
+      "gap": 10
+    },
+    {
+      "pair": {
+        "source": "coordination/shorter-external.pgn",
+        "round": 127,
+        "ply": 18,
+        "fen": "r1bqk2r/3nbppp/p3pn2/Pppp4/3P1B2/2P1PN1P/1P1N1PP1/R2QKB1R b KQkq - 0 9",
+        "Crownforge": "c8b7",
+        "Stockfish": "c5c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32018,
+          "depth": 15,
+          "choice": "Bb7",
+          "score": 9,
+          "pv": "9...Bb7 10. Bd3 Rc8 11. Bc2 O-O 12. Ne5 Nxe5 13. Bxe5"
+        },
+        {
+          "requested": 32000,
+          "used": 32011,
+          "depth": 13,
+          "choice": "c4",
+          "score": 1,
+          "pv": "9...c4 10. g4"
+        }
+      ],
+      "gap": -8
+    },
+    {
+      "pair": {
+        "source": "coordination/shorter-external.pgn",
+        "round": 128,
+        "ply": 17,
+        "fen": "r2qkb1r/pp1npp1p/2p2n2/6p1/2p1b3/4PN1P/PP1P1PP1/RNBQKB1R w KQkq - 0 9",
+        "Crownforge": "f3g5",
+        "Stockfish": "f1c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 12,
+          "choice": "Nxg5",
+          "score": -113,
+          "pv": "9. Nxg5 Ne5"
+        },
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 14,
+          "choice": "Bxc4",
+          "score": -33,
+          "pv": "9. Bxc4 Bxf3"
+        }
+      ],
+      "gap": 80
+    },
+    {
+      "pair": {
+        "source": "threats/protected-external.pgn",
+        "round": 47,
+        "ply": 18,
+        "fen": "r1bqk2r/pppp1ppp/5n2/2b1n3/4P3/2N5/PP2BPPP/RNBQ1R1K b kq - 6 9",
+        "Crownforge": "e8g8",
+        "Stockfish": "d7d5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 12,
+          "choice": "O-O",
+          "score": -2,
+          "pv": "9...O-O 10. f4"
+        },
+        {
+          "requested": 32000,
+          "used": 32037,
+          "depth": 14,
+          "choice": "d5",
+          "score": 3,
+          "pv": "9...d5 10. f4"
+        }
+      ],
+      "gap": 5
+    },
+    {
+      "pair": {
+        "source": "threats/protected-external.pgn",
+        "round": 48,
+        "ply": 17,
+        "fen": "r1b1kb1r/pppp1pp1/2n2q1p/8/4P3/2N1Q3/PPP2PPP/R2K1BNR w kq - 2 9",
+        "Crownforge": "d1c1",
+        "Stockfish": "g1f3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 13,
+          "choice": "Kc1",
+          "score": -37,
+          "pv": "9. Kc1 b6"
+        },
+        {
+          "requested": 32000,
+          "used": 32031,
+          "depth": 11,
+          "choice": "Nf3",
+          "score": -4,
+          "pv": "9. Nf3 Bb4"
+        }
+      ],
+      "gap": 33
+    },
+    {
+      "pair": {
+        "source": "threats/protected-external.pgn",
+        "round": 49,
+        "ply": 17,
+        "fen": "r2qk2r/pp1bbppp/2n1pn2/3p4/5B2/2P2N2/PPQNPPPP/R3KB1R w KQkq - 3 9",
+        "Crownforge": "a2a3",
+        "Stockfish": "e2e4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 14,
+          "choice": "a3",
+          "score": -66,
+          "pv": "9. a3 Nh5"
+        },
+        {
+          "requested": 32000,
+          "used": 32015,
+          "depth": 13,
+          "choice": "e4",
+          "score": -16,
+          "pv": "9. e4 Nh5"
+        }
+      ],
+      "gap": 50
+    },
+    {
+      "pair": {
+        "source": "threats/protected-external.pgn",
+        "round": 50,
+        "ply": 19,
+        "fen": "r1b1kb1r/pp1p1pp1/1qn1p2p/8/3P4/P4N2/1PQ1PPPP/RN2KB1R w KQkq - 3 10",
+        "Crownforge": "e2e3",
+        "Stockfish": "b1c3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 13,
+          "choice": "e3",
+          "score": -9,
+          "pv": "10. e3 d5"
+        },
+        {
+          "requested": 32000,
+          "used": 32003,
+          "depth": 13,
+          "choice": "Nc3",
+          "score": -2,
+          "pv": "10. Nc3 d5"
+        }
+      ],
+      "gap": 7
+    },
+    {
+      "pair": {
+        "source": "threats/protected-external.pgn",
+        "round": 51,
+        "ply": 20,
+        "fen": "rnbq1rk1/pp3ppp/3bp3/2p1N3/2NP4/2P1P3/P4PPP/R2QKB1R b KQ - 0 10",
+        "Crownforge": "d6e5",
+        "Stockfish": "c5d4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 14,
+          "choice": "Bxe5",
+          "score": -15,
+          "pv": "10...Bxe5 11. dxe5 Bd7 12. a4 Nc6 13. Ra2 Na5 14. Nd6"
+        },
+        {
+          "requested": 32000,
+          "used": 32030,
+          "depth": 16,
+          "choice": "cxd4",
+          "score": 13,
+          "pv": "10...cxd4 11. Nxd6"
+        }
+      ],
+      "gap": 28
+    },
+    {
+      "pair": {
+        "source": "threats/protected-external.pgn",
+        "round": 52,
+        "ply": 17,
+        "fen": "r2qkb1r/1p2pppp/p1n1bn2/3p4/2pP3N/P1N1P3/1PP1BPPP/R1BQ1RK1 w kq - 2 9",
+        "Crownforge": "b2b3",
+        "Stockfish": "f2f4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32016,
+          "depth": 13,
+          "choice": "b3",
+          "score": 14,
+          "pv": "9. b3 b5"
+        },
+        {
+          "requested": 32000,
+          "used": 32002,
+          "depth": 14,
+          "choice": "f4",
+          "score": 11,
+          "pv": "9. f4 Bd7 10. Bd2 Rc8 11. Be1 e6 12. Nf3 Ne7"
+        }
+      ],
+      "gap": -3
+    },
+    {
+      "pair": {
+        "source": "passers/passers-external.pgn",
+        "round": 69,
+        "ply": 18,
+        "fen": "rnb1kb1r/ppq1pp1p/3p1np1/2p5/2P1P3/P1NP1NP1/1P3PBP/R1BQK2R b KQkq - 1 9",
+        "Crownforge": "f8g7",
+        "Stockfish": "c8g4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32035,
+          "depth": 14,
+          "choice": "Bg7",
+          "score": -38,
+          "pv": "9...Bg7 10. h3"
+        },
+        {
+          "requested": 32000,
+          "used": 32024,
+          "depth": 13,
+          "choice": "Bg4",
+          "score": -23,
+          "pv": "9...Bg4 10. b4"
+        }
+      ],
+      "gap": 15
+    },
+    {
+      "pair": {
+        "source": "passers/passers-external.pgn",
+        "round": 70,
+        "ply": 18,
+        "fen": "rn2kb1r/1p2pppp/pq2bn2/2ppN3/3P4/P1P1B3/1PQ1PPPP/RN2KB1R b KQkq - 1 9",
+        "Crownforge": "c5d4",
+        "Stockfish": "b8d7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32038,
+          "depth": 13,
+          "choice": "cxd4",
+          "score": -4,
+          "pv": "9...cxd4 10. cxd4"
+        },
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 15,
+          "choice": "Nbd7",
+          "score": 4,
+          "pv": "9...Nbd7 10. Nxd7 Bxd7 11. dxc5 Qc7 12. b4 Ng4 13. Bg5"
+        }
+      ],
+      "gap": 8
+    },
+    {
+      "pair": {
+        "source": "passers/passers-external.pgn",
+        "round": 71,
+        "ply": 19,
+        "fen": "r1bqk2r/pp1nbpp1/4p2p/2ppP3/P2n1P2/2NP1B2/1PPB2PP/R2QK1NR w KQkq - 1 10",
+        "Crownforge": "c3b5",
+        "Stockfish": "c3e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 13,
+          "choice": "Nb5",
+          "score": -22,
+          "pv": "10. Nb5 Nf5"
+        },
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 14,
+          "choice": "Nce2",
+          "score": -28,
+          "pv": "10. Nce2 Nf5"
+        }
+      ],
+      "gap": -6
+    },
+    {
+      "pair": {
+        "source": "passers/passers-external.pgn",
+        "round": 72,
+        "ply": 17,
+        "fen": "rnbq1rk1/ppp2ppp/5b2/3Pp3/8/2P2N2/PPQP1PPP/RNB2RK1 w - - 1 9",
+        "Crownforge": "d2d4",
+        "Stockfish": "c3c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32011,
+          "depth": 15,
+          "choice": "d4",
+          "score": 4,
+          "pv": "9. d4 exd4 10. cxd4 Qxd5 11. Nc3 Qf5 12. Qxf5 Bxf5"
+        },
+        {
+          "requested": 32000,
+          "used": 32036,
+          "depth": 13,
+          "choice": "c4",
+          "score": 33,
+          "pv": "9. c4 c6 10. Nc3 Na6 11. dxc6 bxc6 12. Ne4 Nb4"
+        }
+      ],
+      "gap": 29
+    },
+    {
+      "pair": {
+        "source": "passers/passers-external.pgn",
+        "round": 73,
+        "ply": 17,
+        "fen": "rnbq1rk1/p1b2ppp/1p2pn2/2Pp2B1/8/P1PP2P1/4PPBP/RN1QK1NR w KQ - 0 9",
+        "Crownforge": "g1f3",
+        "Stockfish": "c5b6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32018,
+          "depth": 15,
+          "choice": "Nf3",
+          "score": -35,
+          "pv": "9. Nf3 bxc5"
+        },
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 15,
+          "choice": "cxb6",
+          "score": 32,
+          "pv": "9. cxb6 axb6"
+        }
+      ],
+      "gap": 67
+    },
+    {
+      "pair": {
+        "source": "passers/passers-external.pgn",
+        "round": 74,
+        "ply": 17,
+        "fen": "rnbq1rk1/pp2ppbp/2p2np1/3p4/1P1P4/P3PN2/2PBBPPP/RN1QK2R w KQ - 0 9",
+        "Crownforge": "b1c3",
+        "Stockfish": "c2c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 14,
+          "choice": "Nc3",
+          "score": -67,
+          "pv": "9. Nc3 Nbd7 10. O-O Re8 11. Bd3 e5 12. Nxe5 Nxe5"
+        },
+        {
+          "requested": 32000,
+          "used": 32009,
+          "depth": 14,
+          "choice": "c4",
+          "score": -10,
+          "pv": "9. c4 dxc4"
+        }
+      ],
+      "gap": 57
+    },
+    {
+      "pair": {
+        "source": "passers/passers-external.pgn",
+        "round": 75,
+        "ply": 18,
+        "fen": "rn2kb1r/1pq1pppp/p1p2n2/3pN3/2PP4/4P2P/PP2QPP1/RNB1K2R b KQkq - 0 9",
+        "Crownforge": "d5c4",
+        "Stockfish": "b8d7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32025,
+          "depth": 14,
+          "choice": "dxc4",
+          "score": -7,
+          "pv": "9...dxc4 10. Nxc4 e6 11. Bd2 Nbd7 12. O-O Be7 13. Rc1"
+        },
+        {
+          "requested": 32000,
+          "used": 32015,
+          "depth": 15,
+          "choice": "Nbd7",
+          "score": 1,
+          "pv": "9...Nbd7 10. Nxd7 Qxd7 11. O-O e6 12. Nd2 Bd6 13. Rd1"
+        }
+      ],
+      "gap": 8
+    },
+    {
+      "pair": {
+        "source": "passers/passers-external.pgn",
+        "round": 76,
+        "ply": 18,
+        "fen": "r2qkb1r/pp1n1pp1/4pn1p/2pp1b2/3P1B2/P1P1PN1P/1P1N1PP1/R1Q1KB1R b KQkq - 1 9",
+        "Crownforge": "c5d4",
+        "Stockfish": "a8c8"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32044,
+          "depth": 16,
+          "choice": "cxd4",
+          "score": -6,
+          "pv": "9...cxd4 10. exd4 Rc8 11. Be2 Be7 12. O-O O-O 13. Re1"
+        },
+        {
+          "requested": 32000,
+          "used": 32004,
+          "depth": 12,
+          "choice": "Rc8",
+          "score": 6,
+          "pv": "9...Rc8 10. Be2"
+        }
+      ],
+      "gap": 12
+    },
+    {
+      "pair": {
+        "source": "quiescence/horizon-external.pgn",
+        "round": 97,
+        "ply": 17,
+        "fen": "rnb1kb1r/pp2pppp/1qp5/3p4/3P4/2P4P/PP1KPPPB/R2Q1BNR w kq - 1 9",
+        "Crownforge": "d2c1",
+        "Stockfish": "d1c2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32005,
+          "depth": 14,
+          "choice": "Kc1",
+          "score": -5,
+          "pv": "9. Kc1 c5"
+        },
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 14,
+          "choice": "Qc2",
+          "score": -5,
+          "pv": "9. Qc2 Bf5 10. Qb3 Nd7 11. g4 Be4 12. f3 Bg6"
+        }
+      ],
+      "gap": 0
+    },
+    {
+      "pair": {
+        "source": "quiescence/horizon-external.pgn",
+        "round": 98,
+        "ply": 17,
+        "fen": "rn1qk2r/1pp1bpp1/4bn1p/p2p4/3P4/P3PN2/1PQ2PPP/RNB1KB1R w KQkq - 2 9",
+        "Crownforge": "b1c3",
+        "Stockfish": "f1d3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 15,
+          "choice": "Nc3",
+          "score": -1,
+          "pv": "9. Nc3 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32030,
+          "depth": 17,
+          "choice": "Bd3",
+          "score": -2,
+          "pv": "9. Bd3 c6 10. O-O Nbd7 11. Bd2 O-O 12. Nc3 Bd6"
+        }
+      ],
+      "gap": -1
+    },
+    {
+      "pair": {
+        "source": "quiescence/horizon-external.pgn",
+        "round": 99,
+        "ply": 20,
+        "fen": "r1b2rk1/ppqn1ppp/2pb1n2/4p3/P1B1P3/5N1P/1PPNQPP1/R1B2RK1 b - - 6 10",
+        "Crownforge": "d7c5",
+        "Stockfish": "a7a5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 15,
+          "choice": "Nc5",
+          "score": -24,
+          "pv": "10...Nc5 11. a5 h6 12. Rd1 Rb8 13. b4 Ne6 14. Bb2"
+        },
+        {
+          "requested": 32000,
+          "used": 32004,
+          "depth": 14,
+          "choice": "a5",
+          "score": -11,
+          "pv": "10...a5 11. Bd3"
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "pair": {
+        "source": "quiescence/horizon-external.pgn",
+        "round": 100,
+        "ply": 18,
+        "fen": "r2qkb1r/ppp3pp/2nppn2/8/4PN2/5N1P/PPPP2P1/R1BQK2R b KQkq - 0 9",
+        "Crownforge": "f6e4",
+        "Stockfish": "e6e5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 13,
+          "choice": "Nxe4",
+          "score": 27,
+          "pv": "9...Nxe4 10. O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32025,
+          "depth": 12,
+          "choice": "e5",
+          "score": 37,
+          "pv": "9...e5 10. Nd5"
+        }
+      ],
+      "gap": 10
+    },
+    {
+      "pair": {
+        "source": "quiescence/horizon-external.pgn",
+        "round": 101,
+        "ply": 17,
+        "fen": "rnbqkb1r/4pppp/p4n2/3p4/P2P4/2p5/1P2BPPP/RNBQK1NR w KQkq - 0 9",
+        "Crownforge": "b1c3",
+        "Stockfish": "b2c3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32011,
+          "depth": 12,
+          "choice": "Nxc3",
+          "score": -51,
+          "pv": "9. Nxc3 e6"
+        },
+        {
+          "requested": 32000,
+          "used": 32048,
+          "depth": 15,
+          "choice": "bxc3",
+          "score": -4,
+          "pv": "9. bxc3 e6"
+        }
+      ],
+      "gap": 47
+    },
+    {
+      "pair": {
+        "source": "quiescence/horizon-external.pgn",
+        "round": 102,
+        "ply": 17,
+        "fen": "rn2kb1r/ppp1pppp/4b2n/q7/8/2NP3P/PPPBNP2/R2QKB1R w KQkq - 1 9",
+        "Crownforge": "e2f4",
+        "Stockfish": "f1g2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32017,
+          "depth": 13,
+          "choice": "Nf4",
+          "score": 46,
+          "pv": "9. Nf4 Qe5+"
+        },
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 11,
+          "choice": "Bg2",
+          "score": 28,
+          "pv": "9. Bg2 c6"
+        }
+      ],
+      "gap": -18
+    },
+    {
+      "pair": {
+        "source": "quiescence/horizon-external.pgn",
+        "round": 103,
+        "ply": 17,
+        "fen": "r2qkb1r/1p2pppp/p1p2n2/n2p3b/Q2P4/2P1PN2/PP2BPPP/RNB1K2R w KQkq - 0 9",
+        "Crownforge": "b1d2",
+        "Stockfish": "a4c2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 15,
+          "choice": "Nbd2",
+          "score": 12,
+          "pv": "9. Nbd2 b5 10. Qc2 e6 11. O-O Bg6 12. Bd3 Bxd3"
+        },
+        {
+          "requested": 32000,
+          "used": 32024,
+          "depth": 14,
+          "choice": "Qc2",
+          "score": 10,
+          "pv": "9. Qc2 Bg6 10. Qd1 e6 11. O-O Bd6 12. Nbd2 b5"
+        }
+      ],
+      "gap": -2
+    },
+    {
+      "pair": {
+        "source": "quiescence/horizon-external.pgn",
+        "round": 104,
+        "ply": 17,
+        "fen": "r1b2b1r/pp2kppp/n2Npn2/2P5/4p3/8/PPP2PPP/R1BBK1NR w KQ - 5 9",
+        "Crownforge": "c1e3",
+        "Stockfish": "b2b4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32000,
+          "depth": 13,
+          "choice": "Be3",
+          "score": -40,
+          "pv": "9. Be3 Nd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 13,
+          "choice": "b4",
+          "score": -26,
+          "pv": "9. b4 Nxb4"
+        }
+      ],
+      "gap": 14
+    },
+    {
+      "pair": {
+        "source": "continuation/context-external.pgn",
+        "round": 1,
+        "ply": 19,
+        "fen": "r1bqk2r/pp3ppp/2p2n2/3pn3/8/P1P1P3/1PQN1PPP/R1B1KB1R w KQkq - 0 10",
+        "Crownforge": "h2h3",
+        "Stockfish": "f1e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32009,
+          "depth": 13,
+          "choice": "h3",
+          "score": -46,
+          "pv": "10. h3 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 13,
+          "choice": "Be2",
+          "score": -5,
+          "pv": "10. Be2 O-O"
+        }
+      ],
+      "gap": 41
+    },
+    {
+      "pair": {
+        "source": "continuation/context-external.pgn",
+        "round": 2,
+        "ply": 18,
+        "fen": "rnb1k2r/ppp2ppp/2qb1n2/4p3/1P6/P1NQ1B2/2PP1PPP/R1B1K1NR b KQkq - 6 9",
+        "Crownforge": "c6b6",
+        "Stockfish": "c6d7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 13,
+          "choice": "Qb6",
+          "score": -8,
+          "pv": "9...Qb6 10. Nge2"
+        },
+        {
+          "requested": 32000,
+          "used": 32036,
+          "depth": 14,
+          "choice": "Qd7",
+          "score": -2,
+          "pv": "9...Qd7 10. Nge2"
+        }
+      ],
+      "gap": 6
+    },
+    {
+      "pair": {
+        "source": "continuation/context-external.pgn",
+        "round": 3,
+        "ply": 17,
+        "fen": "r1bqk2r/1pp2pp1/3b1n1p/p2Pp3/3n4/P2PN3/1PP1BPPP/R1BQK1NR w KQkq - 0 9",
+        "Crownforge": "g1f3",
+        "Stockfish": "c2c3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 13,
+          "choice": "Nf3",
+          "score": -9,
+          "pv": "9. Nf3 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 15,
+          "choice": "c3",
+          "score": -3,
+          "pv": "9. c3 Nf5"
+        }
+      ],
+      "gap": 6
+    },
+    {
+      "pair": {
+        "source": "continuation/context-external.pgn",
+        "round": 4,
+        "ply": 18,
+        "fen": "r1bq1rk1/3pbppp/ppn1pn2/2p5/2PP4/PPN1PN2/4BPPP/R1BQ1RK1 b - - 0 9",
+        "Crownforge": "d7d5",
+        "Stockfish": "c5d4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32030,
+          "depth": 15,
+          "choice": "d5",
+          "score": -20,
+          "pv": "9...d5 10. cxd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32034,
+          "depth": 14,
+          "choice": "cxd4",
+          "score": -16,
+          "pv": "9...cxd4 10. Nxd4"
+        }
+      ],
+      "gap": 4
+    },
+    {
+      "pair": {
+        "source": "continuation/context-external.pgn",
+        "round": 5,
+        "ply": 20,
+        "fen": "r1b1kb1r/ppp2ppp/5n2/8/8/2P2BP1/PP2P2P/RNB1K2R b KQ - 0 10",
+        "Crownforge": "c7c6",
+        "Stockfish": "a7a5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 15,
+          "choice": "c6",
+          "score": 8,
+          "pv": "10...c6 11. a4 Be6 12. a5 a6 13. Bg5 Be7 14. Nd2"
+        },
+        {
+          "requested": 32000,
+          "used": 32039,
+          "depth": 14,
+          "choice": "a5",
+          "score": 13,
+          "pv": "10...a5 11. Bf4"
+        }
+      ],
+      "gap": 5
+    },
+    {
+      "pair": {
+        "source": "continuation/context-external.pgn",
+        "round": 6,
+        "ply": 17,
+        "fen": "r3kbnr/1p1npppp/p7/1B1p1b2/3P4/1P2P3/1P1B1PPP/RN2K1NR w KQkq - 0 9",
+        "Crownforge": "b1c3",
+        "Stockfish": "g1f3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 11,
+          "choice": "Nc3",
+          "score": -15,
+          "pv": "9. Nc3 e6"
+        },
+        {
+          "requested": 32000,
+          "used": 32036,
+          "depth": 16,
+          "choice": "Nf3",
+          "score": 6,
+          "pv": "9. Nf3 Bxb1"
+        }
+      ],
+      "gap": 21
+    },
+    {
+      "pair": {
+        "source": "continuation/context-external.pgn",
+        "round": 7,
+        "ply": 17,
+        "fen": "r3k1nr/ppqnbppp/2pp4/4p3/2P1P3/1QN2BP1/PP1P1P1P/R1B1K2R w KQkq - 1 9",
+        "Crownforge": "e1g1",
+        "Stockfish": "d2d3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 14,
+          "choice": "O-O",
+          "score": 12,
+          "pv": "9. O-O h5"
+        },
+        {
+          "requested": 32000,
+          "used": 32005,
+          "depth": 13,
+          "choice": "d3",
+          "score": 42,
+          "pv": "9. d3 Ngf6"
+        }
+      ],
+      "gap": 30
+    },
+    {
+      "pair": {
+        "source": "continuation/context-external.pgn",
+        "round": 8,
+        "ply": 19,
+        "fen": "rnbq1rk1/p3bpp1/2p1pn1p/1p6/2B5/P1N1PN2/1PQP1PPP/R1B2RK1 w - - 0 10",
+        "Crownforge": "c4e2",
+        "Stockfish": "c4a2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 15,
+          "choice": "Be2",
+          "score": 23,
+          "pv": "10. Be2 Bb7"
+        },
+        {
+          "requested": 32000,
+          "used": 32025,
+          "depth": 13,
+          "choice": "Ba2",
+          "score": 34,
+          "pv": "10. Ba2 b4"
+        }
+      ],
+      "gap": 11
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 33,
+        "ply": 19,
+        "fen": "r2qk2r/p1pb1pp1/3bpn2/2pp3p/2PP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 10",
+        "Crownforge": "c4d5",
+        "Stockfish": "b1c3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32018,
+          "depth": 13,
+          "choice": "cxd5",
+          "score": 0,
+          "pv": "10. cxd5 exd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32040,
+          "depth": 15,
+          "choice": "Nc3",
+          "score": 32,
+          "pv": "10. Nc3 cxd4 11. exd4 dxc4 12. Bg5 Qb8 13. Qe2 Qb7"
+        }
+      ],
+      "gap": 32
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 34,
+        "ply": 18,
+        "fen": "1r1qk2r/p1pn1ppp/Q2bpn2/3p4/3Pb3/2P2N2/PP1NPPPP/R1B1KB1R b KQk - 6 9",
+        "Crownforge": "e4g6",
+        "Stockfish": "e8g8"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 13,
+          "choice": "Bg6",
+          "score": 0,
+          "pv": "9...Bg6 10. g3"
+        },
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 13,
+          "choice": "O-O",
+          "score": 27,
+          "pv": "9...O-O 10. e3"
+        }
+      ],
+      "gap": 27
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 35,
+        "ply": 17,
+        "fen": "rnb1kb1r/2q1pppp/2p2n2/p1Pp4/1P6/P1N2N2/4PPPP/R1BQKB1R w KQkq - 0 9",
+        "Crownforge": "b4b5",
+        "Stockfish": "c1b2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32024,
+          "depth": 13,
+          "choice": "b5",
+          "score": -7,
+          "pv": "9. b5 e5"
+        },
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 14,
+          "choice": "Bb2",
+          "score": -2,
+          "pv": "9. Bb2 e5"
+        }
+      ],
+      "gap": 5
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 36,
+        "ply": 18,
+        "fen": "rnbq1rk1/pp2bppp/5n2/2ppP3/3P4/P2B1N2/1P3PPP/RNBQK2R b KQ - 0 9",
+        "Crownforge": "f6e4",
+        "Stockfish": "f6d7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 15,
+          "choice": "Ne4",
+          "score": -8,
+          "pv": "9...Ne4 10. Nc3 Bf5 11. Be3 Nc6 12. dxc5 Nxc3 13. bxc3"
+        },
+        {
+          "requested": 32000,
+          "used": 32016,
+          "depth": 14,
+          "choice": "Nfd7",
+          "score": 3,
+          "pv": "9...Nfd7 10. O-O cxd4 11. Re1 Nc6 12. b4 Re8 13. b5"
+        }
+      ],
+      "gap": 11
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 37,
+        "ply": 19,
+        "fen": "rn2k2r/pp3ppp/1q2pn2/3p4/1b1P4/4P2P/PP3PP1/RNBQKB1R w KQkq - 1 10",
+        "Crownforge": "b1c3",
+        "Stockfish": "c1d2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32039,
+          "depth": 15,
+          "choice": "Nc3",
+          "score": -6,
+          "pv": "10. Nc3 Ne4 11. Qc2 Qa5 12. Bd2 Nxd2 13. Qxd2 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32048,
+          "depth": 14,
+          "choice": "Bd2",
+          "score": -7,
+          "pv": "10. Bd2 Bxd2+ 11. Qxd2 Ne4 12. Qc1 Nc6 13. Nc3 O-O"
+        }
+      ],
+      "gap": -1
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 38,
+        "ply": 17,
+        "fen": "r2qk2r/pppbppb1/2n2np1/3p3p/3P4/2PBPN2/PPQ2PPP/RNB1K2R w KQkq - 2 9",
+        "Crownforge": "e1g1",
+        "Stockfish": "b1d2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 12,
+          "choice": "O-O",
+          "score": 32,
+          "pv": "9. O-O O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 14,
+          "choice": "Nbd2",
+          "score": -10,
+          "pv": "9. Nbd2 e5"
+        }
+      ],
+      "gap": -42
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 39,
+        "ply": 18,
+        "fen": "rn1qkb1r/ppp3pp/5p2/4pb2/3P4/2P4P/P1P1NPP1/R1BQKB1R b KQkq - 0 9",
+        "Crownforge": "c7c5",
+        "Stockfish": "d8d5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32003,
+          "depth": 12,
+          "choice": "c5",
+          "score": -62,
+          "pv": "9...c5 10. d5"
+        },
+        {
+          "requested": 32000,
+          "used": 32026,
+          "depth": 13,
+          "choice": "Qd5",
+          "score": 19,
+          "pv": "9...Qd5 10. dxe5"
+        }
+      ],
+      "gap": 81
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 40,
+        "ply": 18,
+        "fen": "rnbqk2r/p1p2pp1/1p1p1n1p/8/2PPp2B/2P1P3/P4PPP/R2QKBNR b KQkq - 0 9",
+        "Crownforge": "b8c6",
+        "Stockfish": "g7g5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32030,
+          "depth": 13,
+          "choice": "Nc6",
+          "score": 29,
+          "pv": "9...Nc6 10. c5"
+        },
+        {
+          "requested": 32000,
+          "used": 32020,
+          "depth": 15,
+          "choice": "g5",
+          "score": 21,
+          "pv": "9...g5 10. Bg3 Qe7 11. h4 Rg8 12. c5 dxc5 13. hxg5"
+        }
+      ],
+      "gap": -8
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 41,
+        "ply": 17,
+        "fen": "r2qkb1r/p1pn1ppp/1p2p3/3pB2n/P2P4/2P1PN2/1P3PPP/RN1Q1K1R w kq - 0 9",
+        "Crownforge": "f1g1",
+        "Stockfish": "d1e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32003,
+          "depth": 14,
+          "choice": "Kg1",
+          "score": 0,
+          "pv": "9. Kg1 Be7"
+        },
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 13,
+          "choice": "Qe2",
+          "score": 22,
+          "pv": "9. Qe2 Nhf6"
+        }
+      ],
+      "gap": 22
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 42,
+        "ply": 18,
+        "fen": "r1bq1rk1/pppnB1pp/2np4/4pP2/7N/2PP4/PP2BPPP/RN1QK2R b KQ - 0 9",
+        "Crownforge": "d8e7",
+        "Stockfish": "c6e7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32024,
+          "depth": 14,
+          "choice": "Qxe7",
+          "score": -41,
+          "pv": "9...Qxe7 10. g3"
+        },
+        {
+          "requested": 32000,
+          "used": 32000,
+          "depth": 14,
+          "choice": "Nxe7",
+          "score": -18,
+          "pv": "9...Nxe7 10. d4"
+        }
+      ],
+      "gap": 23
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 43,
+        "ply": 17,
+        "fen": "r2qk2r/pp1bbpp1/2n1pn1p/2pp4/2P2P2/N3PN2/PP1PB1PP/R1BQ1RK1 w kq - 1 9",
+        "Crownforge": "f3e5",
+        "Stockfish": "b2b3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 14,
+          "choice": "Ne5",
+          "score": -36,
+          "pv": "9. Ne5 O-O 10. b3 Nxe5 11. fxe5 Ne4 12. Bb2 Qa5"
+        },
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 13,
+          "choice": "b3",
+          "score": -24,
+          "pv": "9. b3 O-O"
+        }
+      ],
+      "gap": 12
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 44,
+        "ply": 19,
+        "fen": "r1bq1rk1/1p2ppbp/2n2np1/p2p4/3P4/P1NBPN2/1P3PPP/R1BQ1RK1 w - - 3 10",
+        "Crownforge": "c1d2",
+        "Stockfish": "h2h3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32084,
+          "depth": 14,
+          "choice": "Bd2",
+          "score": 22,
+          "pv": "10. Bd2 Re8"
+        },
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 15,
+          "choice": "h3",
+          "score": 24,
+          "pv": "10. h3 Re8 11. b3 Bf5 12. Bxf5 gxf5 13. a4 Ne4"
+        }
+      ],
+      "gap": 2
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 45,
+        "ply": 17,
+        "fen": "rnb2rk1/ppq2pbp/2pp1np1/4p3/3PP3/2P2NP1/PP3PBP/RNBQR1K1 w - - 1 9",
+        "Crownforge": "b1d2",
+        "Stockfish": "a2a4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 14,
+          "choice": "Nbd2",
+          "score": 44,
+          "pv": "9. Nbd2 Be6 10. b3 Re8 11. Qc2 Nbd7 12. Ba3 Rad8"
+        },
+        {
+          "requested": 32000,
+          "used": 32041,
+          "depth": 13,
+          "choice": "a4",
+          "score": 38,
+          "pv": "9. a4 Re8"
+        }
+      ],
+      "gap": -6
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 46,
+        "ply": 17,
+        "fen": "r2qkb1r/1p1n1ppp/2p1pn2/p4b2/4N3/3P4/PPPNBPPP/R1BQ1RK1 w kq - 0 9",
+        "Crownforge": "f1e1",
+        "Stockfish": "a2a4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32020,
+          "depth": 15,
+          "choice": "Re1",
+          "score": 3,
+          "pv": "9. Re1 Qc7 10. Nxf6+ Nxf6 11. Nc4 Be7 12. a4 h6"
+        },
+        {
+          "requested": 32000,
+          "used": 32025,
+          "depth": 14,
+          "choice": "a4",
+          "score": 9,
+          "pv": "9. a4 Be7"
+        }
+      ],
+      "gap": 6
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 47,
+        "ply": 19,
+        "fen": "r2qkb1r/1p1n1p1p/p1p2np1/4pb2/P2PN3/2PB1P2/1PQ3PP/R1B1K1NR w KQkq - 0 10",
+        "Crownforge": "e4f6",
+        "Stockfish": "g1e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32046,
+          "depth": 14,
+          "choice": "Nxf6+",
+          "score": -11,
+          "pv": "10. Nxf6+ Qxf6"
+        },
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 14,
+          "choice": "Ne2",
+          "score": 20,
+          "pv": "10. Ne2 Nxe4"
+        }
+      ],
+      "gap": 31
+    },
+    {
+      "pair": {
+        "source": "continuation/second/return-external.pgn",
+        "round": 48,
+        "ply": 17,
+        "fen": "r2qkb1r/pp1bpppp/3p1n2/3P4/8/4PB2/PP3PPP/RNBQK2R w KQkq - 1 9",
+        "Crownforge": "b1c3",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 15,
+          "choice": "Nc3",
+          "score": 37,
+          "pv": "9. Nc3 g6 10. e4 Bg7 11. h3 Qa5 12. O-O O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 13,
+          "choice": "O-O",
+          "score": 43,
+          "pv": "9. O-O g6"
+        }
+      ],
+      "gap": 6
+    },
+    {
+      "pair": {
+        "source": "continuation/combined/both-external.pgn",
+        "round": 97,
+        "ply": 18,
+        "fen": "r1bqk2r/1p1n1ppp/3bpn2/2pp4/B2P1P2/P1P1P3/1P1N2PP/R1BQK1NR b KQkq - 0 9",
+        "Crownforge": "e8g8",
+        "Stockfish": "c5d4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32016,
+          "depth": 12,
+          "choice": "O-O",
+          "score": -29,
+          "pv": "9...O-O 10. Nh3"
+        },
+        {
+          "requested": 32000,
+          "used": 32036,
+          "depth": 13,
+          "choice": "cxd4",
+          "score": -16,
+          "pv": "9...cxd4 10. cxd4"
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "pair": {
+        "source": "continuation/combined/both-external.pgn",
+        "round": 98,
+        "ply": 18,
+        "fen": "r1b2rk1/ppq1bppp/2n1pn2/2pp4/2PP4/1PN1PNP1/P4PBP/R1BQ1RK1 b - - 4 9",
+        "Crownforge": "c5d4",
+        "Stockfish": "f8d8"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 13,
+          "choice": "cxd4",
+          "score": -48,
+          "pv": "9...cxd4 10. exd4"
+        },
+        {
+          "requested": 32000,
+          "used": 32055,
+          "depth": 15,
+          "choice": "Rd8",
+          "score": -31,
+          "pv": "9...Rd8 10. cxd5 Nxd5 11. Nxd5 exd5 12. Ba3 cxd4 13. Bxe7"
+        }
+      ],
+      "gap": 17
+    },
+    {
+      "pair": {
+        "source": "continuation/combined/both-external.pgn",
+        "round": 99,
+        "ply": 25,
+        "fen": "r1bq1rk1/pp3ppp/5b2/2pPB3/2B1n3/7P/PP3PP1/RN1Q1RK1 w - - 1 13",
+        "Crownforge": "e5f6",
+        "Stockfish": "f2f4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 15,
+          "choice": "Bxf6",
+          "score": -22,
+          "pv": "13. Bxf6 Qxf6"
+        },
+        {
+          "requested": 32000,
+          "used": 32017,
+          "depth": 16,
+          "choice": "f4",
+          "score": 0,
+          "pv": "13. f4 Bxe5 14. fxe5 Qg5 15. e6 Qe3+ 16. Kh2 Qg3+"
+        }
+      ],
+      "gap": 22
+    },
+    {
+      "pair": {
+        "source": "continuation/combined/both-external.pgn",
+        "round": 100,
+        "ply": 17,
+        "fen": "r1bq1rk1/pp3ppp/2nbpn2/3p4/3P4/2NBPN1P/PP3PP1/R1BQK2R w KQ - 3 9",
+        "Crownforge": "a2a3",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32006,
+          "depth": 14,
+          "choice": "a3",
+          "score": -22,
+          "pv": "9. a3 e5"
+        },
+        {
+          "requested": 32000,
+          "used": 32020,
+          "depth": 14,
+          "choice": "O-O",
+          "score": 3,
+          "pv": "9. O-O h6"
+        }
+      ],
+      "gap": 25
+    },
+    {
+      "pair": {
+        "source": "continuation/combined/both-external.pgn",
+        "round": 101,
+        "ply": 17,
+        "fen": "rnb1k2r/ppp2ppp/8/4N2n/4PB2/2P5/PP3bPP/RN1K1B1R w kq - 2 9",
+        "Crownforge": "f1b5",
+        "Stockfish": "f4c1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32015,
+          "depth": 13,
+          "choice": "Bb5+",
+          "score": -187,
+          "pv": "9. Bb5+ c6"
+        },
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 14,
+          "choice": "Bc1",
+          "score": -17,
+          "pv": "9. Bc1 Be6"
+        }
+      ],
+      "gap": 170,
+      "review": {
+        "choices": [
+          {
+            "requested": 320000,
+            "used": 320054,
+            "depth": 17,
+            "choice": "Bb5+",
+            "score": -254,
+            "pv": "9. Bb5+ c6 10. Rf1 Bc5 11. Nd3 Nxf4 12. Nxc5 Nxg2"
+          },
+          {
+            "requested": 320000,
+            "used": 320068,
+            "depth": 18,
+            "choice": "Bc1",
+            "score": -21,
+            "pv": "9. Bc1 Be6"
+          }
+        ],
+        "gap": 233,
+        "probes": [
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 9,
+              "choice": "Bb5+",
+              "score": -29,
+              "pv": "9. Bb5+ c6 10. Rf1 f6 11. Nd3 Nxf4 12. Rxf2 Nh3"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 11,
+              "choice": "Bb5+",
+              "score": -30,
+              "pv": "9. Bb5+ c6 10. Rf1 f6 11. Nd3 Nxf4 12. Rxf2 Nh3"
+            }
+          ],
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 9,
+              "choice": "Bb5+",
+              "score": -29,
+              "pv": "9. Bb5+ c6 10. Rf1 f6 11. Nd3 Nxf4 12. Rxf2 Nh3"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 11,
+              "choice": "Bb5+",
+              "score": -30,
+              "pv": "9. Bb5+ c6 10. Rf1 f6 11. Nd3 Nxf4 12. Rxf2 Nh3"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "pair": {
+        "source": "continuation/combined/both-external.pgn",
+        "round": 102,
+        "ply": 19,
+        "fen": "r2qkb1r/pb1p1ppp/1p2pn2/8/P2N4/1P1nP3/1BP2PPP/RN1Q1RK1 w kq - 0 10",
+        "Crownforge": "d1d3",
+        "Stockfish": "c2d3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32004,
+          "depth": 13,
+          "choice": "Qxd3",
+          "score": -30,
+          "pv": "10. Qxd3 Bc5"
+        },
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 14,
+          "choice": "cxd3",
+          "score": -27,
+          "pv": "10. cxd3 Bc5"
+        }
+      ],
+      "gap": 3
+    },
+    {
+      "pair": {
+        "source": "continuation/combined/both-external.pgn",
+        "round": 103,
+        "ply": 18,
+        "fen": "r1bqk2r/pp1n1ppp/3bpn2/2p5/3PB3/1P3N2/PBPN1PPP/R2QK2R b KQkq - 1 9",
+        "Crownforge": "c5d4",
+        "Stockfish": "e8g8"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 14,
+          "choice": "cxd4",
+          "score": -30,
+          "pv": "9...cxd4 10. Nxd4"
+        },
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 14,
+          "choice": "O-O",
+          "score": -6,
+          "pv": "9...O-O 10. O-O Qc7 11. h3 cxd4 12. Nxd4 a6 13. c4"
+        }
+      ],
+      "gap": 24
+    },
+    {
+      "pair": {
+        "source": "continuation/combined/both-external.pgn",
+        "round": 104,
+        "ply": 17,
+        "fen": "r3kb1r/1pp1pp2/p1nq1np1/3p1b1p/3P4/2P1PN1P/PP1N1PP1/R1BQKB1R w KQkq - 0 9",
+        "Crownforge": "f3h4",
+        "Stockfish": "d1b3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 11,
+          "choice": "Nh4",
+          "score": -107,
+          "pv": "9. Nh4 Bd7"
+        },
+        {
+          "requested": 32000,
+          "used": 32012,
+          "depth": 13,
+          "choice": "Qb3",
+          "score": -28,
+          "pv": "9. Qb3 Bg7"
+        }
+      ],
+      "gap": 79
+    },
+    {
+      "pair": {
+        "source": "races/race-external.pgn",
+        "round": 1,
+        "ply": 19,
+        "fen": "r1bq1rk1/1p2ppbp/p1np1np1/8/3P4/2P2NP1/PP1N1PBP/R1BQ1RK1 w - - 6 10",
+        "Crownforge": "f1e1",
+        "Stockfish": "d2c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32015,
+          "depth": 12,
+          "choice": "Re1",
+          "score": 19,
+          "pv": "10. Re1 Qc7"
+        },
+        {
+          "requested": 32000,
+          "used": 32007,
+          "depth": 13,
+          "choice": "Nc4",
+          "score": 29,
+          "pv": "10. Nc4 b5"
+        }
+      ],
+      "gap": 10
+    },
+    {
+      "pair": {
+        "source": "races/race-external.pgn",
+        "round": 2,
+        "ply": 18,
+        "fen": "r3kb1r/pp1qpppp/2n2n2/2pp4/Q7/2PP2P1/PP2PPBP/RNB1K2R b KQkq - 1 9",
+        "Crownforge": "e7e5",
+        "Stockfish": "e7e6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 14,
+          "choice": "e5",
+          "score": -44,
+          "pv": "9...e5 10. Bg5 Nh5 11. e4 d4 12. Qd1 g6 13. Na3"
+        },
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 13,
+          "choice": "e6",
+          "score": -11,
+          "pv": "9...e6 10. Nd2"
+        }
+      ],
+      "gap": 33
+    },
+    {
+      "pair": {
+        "source": "races/race-external.pgn",
+        "round": 3,
+        "ply": 18,
+        "fen": "r1bqk2r/p2nbpp1/1pp1pn1p/3p4/3PP3/2P2N2/PPQNBPPP/R1B2RK1 b kq - 0 9",
+        "Crownforge": "c8b7",
+        "Stockfish": "d5e4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 15,
+          "choice": "Bb7",
+          "score": -131,
+          "pv": "9...Bb7 10. e5 Nh7 11. Ne1 c5 12. Bd3 Nhf8 13. f4"
+        },
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 13,
+          "choice": "dxe4",
+          "score": -31,
+          "pv": "9...dxe4 10. Nxe4"
+        }
+      ],
+      "gap": 100,
+      "review": {
+        "choices": [
+          {
+            "requested": 320000,
+            "used": 320335,
+            "depth": 19,
+            "choice": "Bb7",
+            "score": -118,
+            "pv": "9...Bb7 10. e5"
+          },
+          {
+            "requested": 320000,
+            "used": 320183,
+            "depth": 20,
+            "choice": "dxe4",
+            "score": -24,
+            "pv": "9...dxe4 10. Ne5"
+          }
+        ],
+        "gap": 94,
+        "probes": [
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 9,
+              "choice": "dxe4",
+              "score": -70,
+              "pv": "9...dxe4 10. Nxe4 Bb7 11. Nxf6+ Nxf6 12. Bf4 O-O 13. Be5"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 12,
+              "choice": "Bb7",
+              "score": -61,
+              "pv": "9...Bb7 10. e5 Nh7 11. a4 a5 12. Nb3 O-O 13. Bd2"
+            }
+          ],
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 11,
+              "choice": "O-O",
+              "score": -58,
+              "pv": "9...O-O 10. e5 Nh7 11. a4 a5 12. b3 Bb7 13. Bb2"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 13,
+              "choice": "O-O",
+              "score": -64,
+              "pv": "9...O-O 10. e5 Nh7 11. Rd1 Bb7 12. Nf1 Rc8 13. Ng3"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "pair": {
+        "source": "races/race-external.pgn",
+        "round": 4,
+        "ply": 18,
+        "fen": "r1bqk2r/ppp2pp1/2nbpn1p/3p4/P1PP4/4PN2/1P1B1PPP/RN1QKB1R b KQkq - 0 9",
+        "Crownforge": "e8g8",
+        "Stockfish": "d5c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32000,
+          "depth": 14,
+          "choice": "O-O",
+          "score": -26,
+          "pv": "9...O-O 10. c5"
+        },
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 16,
+          "choice": "dxc4",
+          "score": 2,
+          "pv": "9...dxc4 10. Bc3 Ne4 11. Bxc4 O-O 12. O-O b6 13. Qe2"
+        }
+      ],
+      "gap": 28
+    },
+    {
+      "pair": {
+        "source": "races/race-external.pgn",
+        "round": 5,
+        "ply": 17,
+        "fen": "r1bqkb1r/1p3ppp/p1n1p3/3p4/3pn3/1PP1PN2/PB1NBPPP/R2QK2R w KQkq - 0 9",
+        "Crownforge": "c3d4",
+        "Stockfish": "d2e4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 15,
+          "choice": "cxd4",
+          "score": 8,
+          "pv": "9. cxd4 Bb4 10. a3 Nc3 11. Bxc3 Bxc3 12. Rb1 Ba5"
+        },
+        {
+          "requested": 32000,
+          "used": 32002,
+          "depth": 15,
+          "choice": "Nxe4",
+          "score": 25,
+          "pv": "9. Nxe4 dxe4"
+        }
+      ],
+      "gap": 17
+    },
+    {
+      "pair": {
+        "source": "races/race-external.pgn",
+        "round": 6,
+        "ply": 18,
+        "fen": "rn1qk2r/pb2bppp/1p2pn2/2pP4/8/BPN1PN2/P2PBPPP/R2Q1RK1 b kq - 0 9",
+        "Crownforge": "e6d5",
+        "Stockfish": "f6d5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 15,
+          "choice": "exd5",
+          "score": -20,
+          "pv": "9...exd5 10. Rc1"
+        },
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 15,
+          "choice": "Nxd5",
+          "score": -19,
+          "pv": "9...Nxd5 10. Nxd5 Bxd5 11. Rc1 O-O 12. d4 Nd7 13. Bb2"
+        }
+      ],
+      "gap": 1
+    },
+    {
+      "pair": {
+        "source": "races/race-external.pgn",
+        "round": 7,
+        "ply": 17,
+        "fen": "r3kbnr/1p1n1ppp/1pp1p3/3p1b2/3P4/P1P1PN2/1P1N1PPP/R1B1KB1R w KQkq - 3 9",
+        "Crownforge": "f1e2",
+        "Stockfish": "b2b3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 14,
+          "choice": "Be2",
+          "score": -31,
+          "pv": "9. Be2 b5 10. b3 Be7 11. Bb2 h5 12. a4 bxa4"
+        },
+        {
+          "requested": 32000,
+          "used": 32005,
+          "depth": 13,
+          "choice": "b3",
+          "score": -42,
+          "pv": "9. b3 b5"
+        }
+      ],
+      "gap": -11
+    },
+    {
+      "pair": {
+        "source": "races/race-external.pgn",
+        "round": 8,
+        "ply": 19,
+        "fen": "r2qkb1r/pppb1ppp/4n3/3Np3/4P3/2P5/PP3PPP/R1BQKB1R w KQkq - 1 10",
+        "Crownforge": "f1e2",
+        "Stockfish": "a2a4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 14,
+          "choice": "Be2",
+          "score": -27,
+          "pv": "10. Be2 c6 11. Ne3 Nf4 12. O-O Qg5 13. Bg4 Bxg4"
+        },
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 13,
+          "choice": "a4",
+          "score": 3,
+          "pv": "10. a4 Bd6"
+        }
+      ],
+      "gap": 30
+    },
+    {
+      "pair": {
+        "source": "scouts/scout-external.pgn",
+        "round": 1,
+        "ply": 18,
+        "fen": "1rbqk2r/ppp1npb1/2np2pp/4p3/2P5/2NP1NP1/PP1BPPBP/2RQK2R b Kk - 1 9",
+        "Crownforge": "c8g4",
+        "Stockfish": "e8g8"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32038,
+          "depth": 14,
+          "choice": "Bg4",
+          "score": -7,
+          "pv": "9...Bg4 10. h3"
+        },
+        {
+          "requested": 32000,
+          "used": 32017,
+          "depth": 13,
+          "choice": "O-O",
+          "score": -5,
+          "pv": "9...O-O 10. O-O"
+        }
+      ],
+      "gap": 2
+    },
+    {
+      "pair": {
+        "source": "scouts/scout-external.pgn",
+        "round": 2,
+        "ply": 17,
+        "fen": "r3kb1r/ppqb1ppp/2n2n2/3pp3/P7/1N2PN1P/1PPP1PP1/R1BQKB1R w KQkq - 1 9",
+        "Crownforge": "a4a5",
+        "Stockfish": "f1e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32045,
+          "depth": 13,
+          "choice": "a5",
+          "score": -16,
+          "pv": "9. a5 Bd6"
+        },
+        {
+          "requested": 32000,
+          "used": 32037,
+          "depth": 13,
+          "choice": "Be2",
+          "score": 12,
+          "pv": "9. Be2 Rd8"
+        }
+      ],
+      "gap": 28
+    },
+    {
+      "pair": {
+        "source": "scouts/scout-external.pgn",
+        "round": 3,
+        "ply": 17,
+        "fen": "r2qkbnr/1p1b1ppp/p3p3/n1p1P3/P1Bp3P/3P4/1PP1QPP1/RNB1K1NR w KQkq - 0 9",
+        "Crownforge": "c4a2",
+        "Stockfish": "b1d2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32026,
+          "depth": 12,
+          "choice": "Ba2",
+          "score": -21,
+          "pv": "9. Ba2 Bc6"
+        },
+        {
+          "requested": 32000,
+          "used": 32036,
+          "depth": 14,
+          "choice": "Nd2",
+          "score": 10,
+          "pv": "9. Nd2 Bc6"
+        }
+      ],
+      "gap": 31
+    },
+    {
+      "pair": {
+        "source": "scouts/scout-external.pgn",
+        "round": 4,
+        "ply": 18,
+        "fen": "1r1qk2r/p1pnbppp/2Q2nb1/3pp3/7N/2PP2P1/PP1NPP1P/R1B1KB1R b KQk - 4 9",
+        "Crownforge": "e8g8",
+        "Stockfish": "g6h5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32039,
+          "depth": 13,
+          "choice": "O-O",
+          "score": -100,
+          "pv": "9...O-O 10. Nxg6"
+        },
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 15,
+          "choice": "Bh5",
+          "score": -37,
+          "pv": "9...Bh5 10. Bg2 Rb6 11. Qa4 O-O 12. h3 Nc5 13. Qc2"
+        }
+      ],
+      "gap": 63
+    },
+    {
+      "pair": {
+        "source": "scouts/scout-external.pgn",
+        "round": 5,
+        "ply": 18,
+        "fen": "r3kb1r/2p1pppp/ppnq4/3p1b1n/3P4/N1P1BNP1/PP2PP1P/R2QKB1R b KQkq - 0 9",
+        "Crownforge": "a8d8",
+        "Stockfish": "e7e6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32009,
+          "depth": 13,
+          "choice": "Rd8",
+          "score": -75,
+          "pv": "9...Rd8 10. Bg2"
+        },
+        {
+          "requested": 32000,
+          "used": 32000,
+          "depth": 16,
+          "choice": "e6",
+          "score": -24,
+          "pv": "9...e6 10. Bg2"
+        }
+      ],
+      "gap": 51
+    },
+    {
+      "pair": {
+        "source": "scouts/scout-external.pgn",
+        "round": 6,
+        "ply": 24,
+        "fen": "r1b1k2r/pp2bppp/2N5/q3n3/5B2/2N5/PP3PPP/R2QKB1R b KQkq - 0 12",
+        "Crownforge": "e5c6",
+        "Stockfish": "b7c6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32002,
+          "depth": 13,
+          "choice": "Nxc6",
+          "score": 6,
+          "pv": "12...Nxc6 13. Bc4 Qb4 14. Qb3 Be6 15. Bxe6 fxe6 16. Qxb4"
+        },
+        {
+          "requested": 32000,
+          "used": 32025,
+          "depth": 14,
+          "choice": "bxc6",
+          "score": 6,
+          "pv": "12...bxc6 13. Be2"
+        }
+      ],
+      "gap": 0
+    },
+    {
+      "pair": {
+        "source": "scouts/scout-external.pgn",
+        "round": 7,
+        "ply": 17,
+        "fen": "r3kb1r/1pp1nppp/p1np1q2/8/3pP1b1/2P2N2/PP2BPPP/RNBQ1R1K w kq - 4 9",
+        "Crownforge": "f3d4",
+        "Stockfish": "c1g5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 14,
+          "choice": "Nxd4",
+          "score": 17,
+          "pv": "9. Nxd4 Bxe2"
+        },
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 14,
+          "choice": "Bg5",
+          "score": 40,
+          "pv": "9. Bg5 Qg6"
+        }
+      ],
+      "gap": 23
+    },
+    {
+      "pair": {
+        "source": "scouts/scout-external.pgn",
+        "round": 8,
+        "ply": 21,
+        "fen": "r3k1nr/1p1n1ppp/p2bp1b1/2pp4/4PP2/N1PP2P1/PP4BP/R1B1K1NR w KQkq - 1 11",
+        "Crownforge": "e4d5",
+        "Stockfish": "g1h3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32007,
+          "depth": 14,
+          "choice": "exd5",
+          "score": -15,
+          "pv": "11. exd5 exd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32005,
+          "depth": 14,
+          "choice": "Nh3",
+          "score": 17,
+          "pv": "11. Nh3 c4"
+        }
+      ],
+      "gap": 32
+    },
+    {
+      "pair": {
+        "source": "incursion/incursion-external.pgn",
+        "round": 41,
+        "ply": 18,
+        "fen": "r1bqkb1r/pp2pppp/2p2n2/3p4/3PnB1P/1QP2NP1/PP2PPB1/RN2K2R b KQkq - 2 9",
+        "Crownforge": "e7e6",
+        "Stockfish": "f6h5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32017,
+          "depth": 14,
+          "choice": "e6",
+          "score": -53,
+          "pv": "9...e6 10. Ne5"
+        },
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 14,
+          "choice": "Nh5",
+          "score": -20,
+          "pv": "9...Nh5 10. Bc1"
+        }
+      ],
+      "gap": 33
+    },
+    {
+      "pair": {
+        "source": "incursion/incursion-external.pgn",
+        "round": 42,
+        "ply": 23,
+        "fen": "r2qkb1r/1p2n1pp/p1pp4/5b2/3PQ3/2P5/PP1B1PPP/RN2K1NR w KQkq - 0 12",
+        "Crownforge": "e4e2",
+        "Stockfish": "e4e3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32031,
+          "depth": 15,
+          "choice": "Qe2",
+          "score": 51,
+          "pv": "12. Qe2 Qd7"
+        },
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 13,
+          "choice": "Qe3",
+          "score": 18,
+          "pv": "12. Qe3 Qd7"
+        }
+      ],
+      "gap": -33
+    },
+    {
+      "pair": {
+        "source": "incursion/incursion-external.pgn",
+        "round": 43,
+        "ply": 17,
+        "fen": "r1b1k2r/ppppqpp1/2n2n1p/8/1b1NP3/2NQ4/PPP2PPP/R1B1KB1R w KQkq - 4 9",
+        "Crownforge": "d4c6",
+        "Stockfish": "c1d2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 14,
+          "choice": "Nxc6",
+          "score": -48,
+          "pv": "9. Nxc6 dxc6"
+        },
+        {
+          "requested": 32000,
+          "used": 32016,
+          "depth": 12,
+          "choice": "Bd2",
+          "score": -46,
+          "pv": "9. Bd2 Nxd4"
+        }
+      ],
+      "gap": 2
+    },
+    {
+      "pair": {
+        "source": "incursion/incursion-external.pgn",
+        "round": 44,
+        "ply": 18,
+        "fen": "rnbqk2r/1p2bpp1/p2p1n1p/4p3/1P2P3/3P1N1P/P3BPP1/RNBQ1RK1 b kq - 0 9",
+        "Crownforge": "e8g8",
+        "Stockfish": "b8c6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 13,
+          "choice": "O-O",
+          "score": -4,
+          "pv": "9...O-O 10. Bb2"
+        },
+        {
+          "requested": 32000,
+          "used": 32036,
+          "depth": 14,
+          "choice": "Nc6",
+          "score": -4,
+          "pv": "9...Nc6 10. a3"
+        }
+      ],
+      "gap": 0
+    },
+    {
+      "pair": {
+        "source": "incursion/incursion-external.pgn",
+        "round": 45,
+        "ply": 18,
+        "fen": "r1bqkb1r/p2npp1p/5np1/N1p5/Qp1P4/5N1P/PP1BPPP1/R3KB1R b KQkq - 1 9",
+        "Crownforge": "f6e4",
+        "Stockfish": "f8g7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 14,
+          "choice": "Ne4",
+          "score": -133,
+          "pv": "9...Ne4 10. Bf4 Qb6 11. e3 cxd4 12. exd4 Bg7 13. Bd3"
+        },
+        {
+          "requested": 32000,
+          "used": 32026,
+          "depth": 13,
+          "choice": "Bg7",
+          "score": -31,
+          "pv": "9...Bg7 10. Rc1"
+        }
+      ],
+      "gap": 102,
+      "review": {
+        "choices": [
+          {
+            "requested": 320000,
+            "used": 320001,
+            "depth": 20,
+            "choice": "Ne4",
+            "score": -100,
+            "pv": "9...Ne4 10. Bf4 Qb6 11. e3 cxd4 12. Nc4 Qb7 13. exd4"
+          },
+          {
+            "requested": 320000,
+            "used": 320129,
+            "depth": 16,
+            "choice": "Bg7",
+            "score": -24,
+            "pv": "9...Bg7 10. Rc1"
+          }
+        ],
+        "gap": 76,
+        "probes": [
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 10,
+              "choice": "e6",
+              "score": -85,
+              "pv": "9...e6 10. dxc5 Ne4 11. Qc6 Nxd2 12. Qxa8 Nxf3+ 13. exf3"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 11,
+              "choice": "e6",
+              "score": -98,
+              "pv": "9...e6 10. dxc5 Bxc5 11. Nb3 Bf8 12. Bxb4 Bxb4+ 13. Qxb4"
+            }
+          ],
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 9,
+              "choice": "Ne4",
+              "score": -82,
+              "pv": "9...Ne4 10. Qc6 Nxd2 11. Qxa8 Nxf3+ 12. exf3 Bg7 13. Nc6"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 10,
+              "choice": "cxd4",
+              "score": -93,
+              "pv": "9...cxd4 10. Rc1 Ne4 11. Nc6 Qb6 12. Qxb4 e5 13. Qxb6"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "pair": {
+        "source": "incursion/incursion-external.pgn",
+        "round": 46,
+        "ply": 17,
+        "fen": "r1bqk2r/1p2bppp/2np1n2/p1p1p3/2P1P3/P1NPBN2/1P2BPPP/R2QK2R w KQkq - 0 9",
+        "Crownforge": "c3d5",
+        "Stockfish": "h2h3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32002,
+          "depth": 15,
+          "choice": "Nd5",
+          "score": -17,
+          "pv": "9. Nd5 Nxd5"
+        },
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 14,
+          "choice": "h3",
+          "score": 10,
+          "pv": "9. h3 Bd7 10. O-O O-O 11. Rb1 Nd4 12. b3 h6"
+        }
+      ],
+      "gap": 27
+    },
+    {
+      "pair": {
+        "source": "incursion/incursion-external.pgn",
+        "round": 47,
+        "ply": 17,
+        "fen": "rnbqk2r/p3ppbp/2p2np1/1p6/2pPPB2/5N1P/PPQN1PP1/R3KB1R w KQkq - 0 9",
+        "Crownforge": "a1d1",
+        "Stockfish": "b2b3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 13,
+          "choice": "Rd1",
+          "score": -11,
+          "pv": "9. Rd1 Na6 10. Be2 O-O 11. a3"
+        },
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 12,
+          "choice": "b3",
+          "score": 15,
+          "pv": "9. b3 cxb3"
+        }
+      ],
+      "gap": 26
+    },
+    {
+      "pair": {
+        "source": "incursion/incursion-external.pgn",
+        "round": 48,
+        "ply": 17,
+        "fen": "r2qk2r/p1pn1ppp/2bbpn2/3p4/5P2/2PP1N2/PPQ1P1PP/RNB1KB1R w KQkq - 4 9",
+        "Crownforge": "c3c4",
+        "Stockfish": "g2g3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32031,
+          "depth": 11,
+          "choice": "c4",
+          "score": -39,
+          "pv": "9. c4 Bb7"
+        },
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 13,
+          "choice": "g3",
+          "score": 21,
+          "pv": "9. g3 O-O"
+        }
+      ],
+      "gap": 60
+    },
+    {
+      "pair": {
+        "source": "repetitions/visit-external.pgn",
+        "round": 73,
+        "ply": 19,
+        "fen": "r1bk1b1r/pppn1ppp/8/1N2n3/8/4PN2/PP3PPP/R1BK1B1R w - - 2 10",
+        "Crownforge": "b5d4",
+        "Stockfish": "f1e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 14,
+          "choice": "Nbd4",
+          "score": -7,
+          "pv": "10. Nbd4 Be7 11. Bd2 Nxf3 12. gxf3 Nb6 13. e4 Bf6"
+        },
+        {
+          "requested": 32000,
+          "used": 32009,
+          "depth": 13,
+          "choice": "Be2",
+          "score": 6,
+          "pv": "10. Be2 c6"
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "pair": {
+        "source": "repetitions/visit-external.pgn",
+        "round": 74,
+        "ply": 18,
+        "fen": "r1bqkb1r/ppp2p1p/5np1/4p3/4P3/3B3P/PPPN1PP1/R1BQK2R b KQkq - 1 9",
+        "Crownforge": "c8e6",
+        "Stockfish": "f8g7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 15,
+          "choice": "Be6",
+          "score": -43,
+          "pv": "9...Be6 10. Nf3"
+        },
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 15,
+          "choice": "Bg7",
+          "score": -29,
+          "pv": "9...Bg7 10. Nf3"
+        }
+      ],
+      "gap": 14
+    },
+    {
+      "pair": {
+        "source": "repetitions/visit-external.pgn",
+        "round": 75,
+        "ply": 19,
+        "fen": "2rqk2r/pp1nppbp/5np1/2pp4/8/1P1PPN1P/PBPN1PP1/R2QK2R w KQk - 4 10",
+        "Crownforge": "e3e4",
+        "Stockfish": "c2c4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32043,
+          "depth": 14,
+          "choice": "e4",
+          "score": 1,
+          "pv": "10. e4 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32035,
+          "depth": 15,
+          "choice": "c4",
+          "score": 7,
+          "pv": "10. c4 Nb8 11. O-O O-O 12. Rc1 Nc6 13. Ne5 Nxe5"
+        }
+      ],
+      "gap": 6
+    },
+    {
+      "pair": {
+        "source": "repetitions/visit-external.pgn",
+        "round": 76,
+        "ply": 17,
+        "fen": "r1b1k2r/ppqn1ppp/2nbp3/2pp4/3P4/2P1PN2/PPBN1PPP/R1BQK2R w KQkq - 5 9",
+        "Crownforge": "d4c5",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32029,
+          "depth": 14,
+          "choice": "dxc5",
+          "score": 8,
+          "pv": "9. dxc5 Nxc5"
+        },
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 14,
+          "choice": "O-O",
+          "score": 18,
+          "pv": "9. O-O f5"
+        }
+      ],
+      "gap": 10
+    },
+    {
+      "pair": {
+        "source": "repetitions/visit-external.pgn",
+        "round": 77,
+        "ply": 17,
+        "fen": "r1b1k1nr/pp2bppp/q3p3/2ppP1N1/3P4/2P5/PP3PPP/RNBQK2R w KQkq d6 0 9",
+        "Crownforge": "e5d6",
+        "Stockfish": "d4c5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 13,
+          "choice": "exd6",
+          "score": -54,
+          "pv": "9. exd6 Qxd6"
+        },
+        {
+          "requested": 32000,
+          "used": 32025,
+          "depth": 13,
+          "choice": "dxc5",
+          "score": -50,
+          "pv": "9. dxc5 Bxc5 10. a4 Bd7 11. Nd2 Qd3 12. Ngf3 f6"
+        }
+      ],
+      "gap": 4
+    },
+    {
+      "pair": {
+        "source": "repetitions/visit-external.pgn",
+        "round": 78,
+        "ply": 17,
+        "fen": "rn2kb1r/pp2ppp1/1qp2n1p/3p3b/3P1B1N/2P5/PPQNPPPP/R3KB1R w KQkq - 2 9",
+        "Crownforge": "f4g3",
+        "Stockfish": "f4e5"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 16,
+          "choice": "Bg3",
+          "score": 13,
+          "pv": "9. Bg3 g5"
+        },
+        {
+          "requested": 32000,
+          "used": 32041,
+          "depth": 14,
+          "choice": "Be5",
+          "score": 0,
+          "pv": "9. Be5 Nbd7"
+        }
+      ],
+      "gap": -13
+    },
+    {
+      "pair": {
+        "source": "repetitions/visit-external.pgn",
+        "round": 79,
+        "ply": 18,
+        "fen": "rnbq1rk1/p3ppbp/2p3p1/1p1n4/3P4/1B3N2/PPP1NPPP/R1BQ1RK1 b - - 1 9",
+        "Crownforge": "a7a5",
+        "Stockfish": "b8d7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32017,
+          "depth": 15,
+          "choice": "a5",
+          "score": -22,
+          "pv": "9...a5 10. a4 bxa4 11. Bxa4 Nb6 12. Nc3 Bg4 13. Bb3"
+        },
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 13,
+          "choice": "Nd7",
+          "score": -12,
+          "pv": "9...Nd7 10. Nf4"
+        }
+      ],
+      "gap": 10
+    },
+    {
+      "pair": {
+        "source": "repetitions/visit-external.pgn",
+        "round": 80,
+        "ply": 17,
+        "fen": "r1bqkb1r/1p1n1pp1/p3pn1p/3p4/3p4/1PP1P1P1/P2NNPBP/R1BQK2R w KQkq - 0 9",
+        "Crownforge": "c3d4",
+        "Stockfish": "e3d4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32012,
+          "depth": 13,
+          "choice": "cxd4",
+          "score": -20,
+          "pv": "9. cxd4 b5"
+        },
+        {
+          "requested": 32000,
+          "used": 32058,
+          "depth": 15,
+          "choice": "exd4",
+          "score": 9,
+          "pv": "9. exd4 Bd6 10. O-O O-O 11. a4 Re8 12. Re1 Rb8"
+        }
+      ],
+      "gap": 29
+    },
+    {
+      "pair": {
+        "source": "approach/approach-external.pgn",
+        "round": 105,
+        "ply": 17,
+        "fen": "r1b1kb1r/1pqn1ppp/2p2n2/p1Ppp3/3P4/2NBP2P/PP2NPP1/R1BQK2R w KQkq - 0 9",
+        "Crownforge": "e2g3",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32020,
+          "depth": 11,
+          "choice": "Ng3",
+          "score": -89,
+          "pv": "9. Ng3 e4"
+        },
+        {
+          "requested": 32000,
+          "used": 32030,
+          "depth": 14,
+          "choice": "O-O",
+          "score": 2,
+          "pv": "9. O-O Be7"
+        }
+      ],
+      "gap": 91
+    },
+    {
+      "pair": {
+        "source": "approach/approach-external.pgn",
+        "round": 106,
+        "ply": 19,
+        "fen": "r1bqk2r/pppp1pp1/5b2/3Np3/3nP2p/P2P2P1/1PP2PBP/R2QK1NR w KQkq - 0 10",
+        "Crownforge": "c2c3",
+        "Stockfish": "f2f4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32009,
+          "depth": 12,
+          "choice": "c3",
+          "score": -17,
+          "pv": "10. c3 Ne6"
+        },
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 16,
+          "choice": "f4",
+          "score": -16,
+          "pv": "10. f4 hxg3 11. hxg3 Rxh1 12. Bxh1 c6 13. Nxf6+ Qxf6"
+        }
+      ],
+      "gap": 1
+    },
+    {
+      "pair": {
+        "source": "approach/approach-external.pgn",
+        "round": 107,
+        "ply": 17,
+        "fen": "r1bqkb1r/ppn2pp1/2p2n1p/3p4/3P1N2/4PN2/PP3PPP/R1BQKB1R w KQkq - 2 9",
+        "Crownforge": "h2h3",
+        "Stockfish": "f1d3"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32023,
+          "depth": 13,
+          "choice": "h3",
+          "score": -43,
+          "pv": "9. h3 Bd6 10. Bd3 Qe7 11. Ne5 O-O 12. O-O Bxe5"
+        },
+        {
+          "requested": 32000,
+          "used": 32026,
+          "depth": 13,
+          "choice": "Bd3",
+          "score": -1,
+          "pv": "9. Bd3 Bd6 10. Qc2 Qe7 11. O-O Bd7 12. Ne5 Bxe5"
+        }
+      ],
+      "gap": 42
+    },
+    {
+      "pair": {
+        "source": "approach/approach-external.pgn",
+        "round": 108,
+        "ply": 17,
+        "fen": "r1bqk2r/1pp2pp1/p1nbpn1p/P7/2B5/2N1PN1P/1P1P1PP1/R1BQK2R w KQkq - 2 9",
+        "Crownforge": "e1g1",
+        "Stockfish": "d2d4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32003,
+          "depth": 14,
+          "choice": "O-O",
+          "score": 9,
+          "pv": "9. O-O Bb4"
+        },
+        {
+          "requested": 32000,
+          "used": 32030,
+          "depth": 15,
+          "choice": "d4",
+          "score": 19,
+          "pv": "9. d4 Bb4 10. O-O Nxa5 11. Bd3 c5 12. dxc5 Bxc5"
+        }
+      ],
+      "gap": 10
+    },
+    {
+      "pair": {
+        "source": "approach/approach-external.pgn",
+        "round": 109,
+        "ply": 17,
+        "fen": "r1bqk2r/1pp1ppb1/2np1np1/p7/P3PP1p/2PP3P/1PN3P1/R1BQKBNR w KQkq - 0 9",
+        "Crownforge": "c1e3",
+        "Stockfish": "f1e2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 13,
+          "choice": "Be3",
+          "score": -97,
+          "pv": "9. Be3 Nh5 10. Nf3 Ng3 11. Rg1 e6 12. Be2 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32040,
+          "depth": 13,
+          "choice": "Be2",
+          "score": 18,
+          "pv": "9. Be2 O-O"
+        }
+      ],
+      "gap": 115,
+      "review": {
+        "choices": [
+          {
+            "requested": 320000,
+            "used": 320321,
+            "depth": 20,
+            "choice": "Be3",
+            "score": -120,
+            "pv": "9. Be3 Nh5 10. Nf3 Ng3 11. Rg1 e5 12. Qd2 Be6"
+          },
+          {
+            "requested": 320000,
+            "used": 320153,
+            "depth": 18,
+            "choice": "Be2",
+            "score": 16,
+            "pv": "9. Be2 O-O"
+          }
+        ],
+        "gap": 136,
+        "probes": [
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 10,
+              "choice": "Be3",
+              "score": -59,
+              "pv": "9. Be3 e5 10. Nf3 Be6 11. Be2 Qe7 12. fxe5 dxe5"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 11,
+              "choice": "Be3",
+              "score": -44,
+              "pv": "9. Be3 Nh5 10. Ne2 Be6 11. f5 gxf5 12. exf5 Bxf5"
+            }
+          ],
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 9,
+              "choice": "Be3",
+              "score": -73,
+              "pv": "9. Be3 O-O 10. Nd4 Nxd4 11. cxd4 Nh5 12. Ne2 Ng3"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 12,
+              "choice": "Be2",
+              "score": -60,
+              "pv": "9. Be2 Nh5 10. Bxh5 Rxh5 11. Nf3 e5 12. O-O Be6"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "pair": {
+        "source": "approach/approach-external.pgn",
+        "round": 110,
+        "ply": 17,
+        "fen": "rnq1kb1r/ppp1pppb/3p1n1p/8/2P5/PQNPPN2/1P3PPP/R1B1KB1R w KQkq - 3 9",
+        "Crownforge": "e3e4",
+        "Stockfish": "b3d1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32021,
+          "depth": 14,
+          "choice": "e4",
+          "score": 13,
+          "pv": "9. e4 c5"
+        },
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 14,
+          "choice": "Qd1",
+          "score": 13,
+          "pv": "9. Qd1 e6"
+        }
+      ],
+      "gap": 0
+    },
+    {
+      "pair": {
+        "source": "approach/approach-external.pgn",
+        "round": 111,
+        "ply": 20,
+        "fen": "rnbqk2r/pp1p1ppp/4p3/1P6/3P4/8/PP1Q1PPP/R3KBNR b KQkq - 0 10",
+        "Crownforge": "d7d5",
+        "Stockfish": "e8g8"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32020,
+          "depth": 14,
+          "choice": "d5",
+          "score": -43,
+          "pv": "10...d5 11. Nf3"
+        },
+        {
+          "requested": 32000,
+          "used": 32014,
+          "depth": 14,
+          "choice": "O-O",
+          "score": -2,
+          "pv": "10...O-O 11. a4"
+        }
+      ],
+      "gap": 41
+    },
+    {
+      "pair": {
+        "source": "approach/approach-external.pgn",
+        "round": 112,
+        "ply": 19,
+        "fen": "rnb1k2r/pp2bppp/4p3/3n4/8/1N4P1/PP2PP1P/RNB1KB1R w KQkq - 0 10",
+        "Crownforge": "a2a3",
+        "Stockfish": "f1g2"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32028,
+          "depth": 14,
+          "choice": "a3",
+          "score": -15,
+          "pv": "10. a3 Bd7"
+        },
+        {
+          "requested": 32000,
+          "used": 32031,
+          "depth": 14,
+          "choice": "Bg2",
+          "score": 19,
+          "pv": "10. Bg2 Nc6"
+        }
+      ],
+      "gap": 34
+    },
+    {
+      "pair": {
+        "source": "shelter/shelter-external.pgn",
+        "round": 137,
+        "ply": 21,
+        "fen": "r1bqk2r/pp2bp1p/2p2np1/2np4/5B2/2P2N1P/PPQNPPP1/R3KB1R w KQkq - 0 11",
+        "Crownforge": "g2g4",
+        "Stockfish": "f3d4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32018,
+          "depth": 14,
+          "choice": "g4",
+          "score": -148,
+          "pv": "11. g4 h5 12. g5 Bf5 13. Qc1 Nfe4 14. Nd4 Nxg5"
+        },
+        {
+          "requested": 32000,
+          "used": 32005,
+          "depth": 13,
+          "choice": "Nd4",
+          "score": -11,
+          "pv": "11. Nd4 a5 12. e3 O-O 13. Be2 Ne6 14. Nxe6 Bxe6"
+        }
+      ],
+      "gap": 137,
+      "review": {
+        "choices": [
+          {
+            "requested": 320000,
+            "used": 320316,
+            "depth": 20,
+            "choice": "g4",
+            "score": -157,
+            "pv": "11. g4 h5"
+          },
+          {
+            "requested": 320000,
+            "used": 320167,
+            "depth": 21,
+            "choice": "Nd4",
+            "score": -8,
+            "pv": "11. Nd4 a5 12. a4 Nfe4 13. Nxe4 Nxe4 14. e3 Bg5"
+          }
+        ],
+        "gap": 149,
+        "probes": [
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 10,
+              "choice": "Rd1",
+              "score": -23,
+              "pv": "11. Rd1 Bf5 12. Qc1 O-O 13. g4 Be6 14. Bg2 Nce4"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 12,
+              "choice": "Rd1",
+              "score": -17,
+              "pv": "11. Rd1 Bf5 12. Qc1 O-O 13. g4 Be6 14. Bg2 a5"
+            }
+          ],
+          [
+            {
+              "requested": 150000,
+              "used": 150000,
+              "depth": 10,
+              "choice": "g4",
+              "score": -46,
+              "pv": "11. g4 h5 12. g5 Bf5 13. Qd1 Nfe4 14. Nxe4 Nxe4"
+            },
+            {
+              "requested": 600000,
+              "used": 600000,
+              "depth": 11,
+              "choice": "Rd1",
+              "score": -24,
+              "pv": "11. Rd1 O-O 12. g4 h5 13. b4 Ne6 14. Be5 Nd7"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "pair": {
+        "source": "shelter/shelter-external.pgn",
+        "round": 138,
+        "ply": 17,
+        "fen": "r1bqkbnr/1ppp2pp/p7/5p2/7Q/2P2N2/PP2PPPP/RN2KB1R w KQkq - 0 9",
+        "Crownforge": "h4g3",
+        "Stockfish": "h4a4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32026,
+          "depth": 14,
+          "choice": "Qg3",
+          "score": -61,
+          "pv": "9. Qg3 d6"
+        },
+        {
+          "requested": 32000,
+          "used": 32000,
+          "depth": 15,
+          "choice": "Qa4",
+          "score": -3,
+          "pv": "9. Qa4 g6 10. g3 b5 11. Qb3"
+        }
+      ],
+      "gap": 58
+    },
+    {
+      "pair": {
+        "source": "shelter/shelter-external.pgn",
+        "round": 139,
+        "ply": 18,
+        "fen": "r1b1k2r/ppqn1ppp/3bp3/2pp4/3P1BQ1/2P1P3/PP1N1PPP/R3KB1R b KQkq - 1 9",
+        "Crownforge": "g7g6",
+        "Stockfish": "d6f4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32032,
+          "depth": 13,
+          "choice": "g6",
+          "score": -40,
+          "pv": "9...g6 10. Bh6"
+        },
+        {
+          "requested": 32000,
+          "used": 32005,
+          "depth": 14,
+          "choice": "Bxf4",
+          "score": -31,
+          "pv": "9...Bxf4 10. Qxg7"
+        }
+      ],
+      "gap": 9
+    },
+    {
+      "pair": {
+        "source": "shelter/shelter-external.pgn",
+        "round": 140,
+        "ply": 18,
+        "fen": "r1bqk2r/pp1n1pp1/2pbp2p/3p3n/2PP4/5NP1/PPQBPP1P/RN2KB1R b KQkq - 0 9",
+        "Crownforge": "d5c4",
+        "Stockfish": "e8g8"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32009,
+          "depth": 13,
+          "choice": "dxc4",
+          "score": 1,
+          "pv": "9...dxc4 10. a4"
+        },
+        {
+          "requested": 32000,
+          "used": 32075,
+          "depth": 13,
+          "choice": "O-O",
+          "score": 9,
+          "pv": "9...O-O 10. Bg2"
+        }
+      ],
+      "gap": 8
+    },
+    {
+      "pair": {
+        "source": "shelter/shelter-external.pgn",
+        "round": 141,
+        "ply": 18,
+        "fen": "r1b2rk1/ppp1bppp/2n2n2/3qp3/8/2PP1N1P/PP1NBPP1/R1BQ1RK1 b - - 6 9",
+        "Crownforge": "c8e6",
+        "Stockfish": "f8d8"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32033,
+          "depth": 13,
+          "choice": "Be6",
+          "score": -4,
+          "pv": "9...Be6 10. Nc4 h6 11. Re1 Rfd8 12. Qc2"
+        },
+        {
+          "requested": 32000,
+          "used": 32054,
+          "depth": 15,
+          "choice": "Rd8",
+          "score": -5,
+          "pv": "9...Rd8 10. Re1 h6 11. Bf1 Bf5 12. Nc4 Bxd3 13. Qxd3"
+        }
+      ],
+      "gap": -1
+    },
+    {
+      "pair": {
+        "source": "shelter/shelter-external.pgn",
+        "round": 142,
+        "ply": 17,
+        "fen": "r1bqk1nr/1p3ppp/p1n1pb2/2p5/3p4/1PP1PN1P/P2PBPP1/RNBQR1K1 w kq - 0 9",
+        "Crownforge": "e2d3",
+        "Stockfish": "e3d4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32020,
+          "depth": 13,
+          "choice": "Bd3",
+          "score": 12,
+          "pv": "9. Bd3 Nge7"
+        },
+        {
+          "requested": 32000,
+          "used": 32020,
+          "depth": 13,
+          "choice": "exd4",
+          "score": 9,
+          "pv": "9. exd4 cxd4"
+        }
+      ],
+      "gap": -3
+    },
+    {
+      "pair": {
+        "source": "shelter/shelter-external.pgn",
+        "round": 143,
+        "ply": 17,
+        "fen": "r1b1k2r/p1q1bppp/1pn1pn2/2pp4/4P3/P1PP1N2/1P1NBPPP/R1BQ1RK1 w kq - 0 9",
+        "Crownforge": "b2b4",
+        "Stockfish": "f1e1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 14,
+          "choice": "b4",
+          "score": -41,
+          "pv": "9. b4 dxe4 10. dxe4 Bb7 11. Re1 O-O"
+        },
+        {
+          "requested": 32000,
+          "used": 32011,
+          "depth": 13,
+          "choice": "Re1",
+          "score": -8,
+          "pv": "9. Re1 O-O"
+        }
+      ],
+      "gap": 33
+    },
+    {
+      "pair": {
+        "source": "shelter/shelter-external.pgn",
+        "round": 144,
+        "ply": 18,
+        "fen": "r1bqkb1r/pp3p1p/2n5/2pNpp2/2PpP3/3P1N2/PP2BPPP/R2QK2R b KQkq - 2 9",
+        "Crownforge": "f8g7",
+        "Stockfish": "f5e4"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32004,
+          "depth": 13,
+          "choice": "Bg7",
+          "score": 8,
+          "pv": "9...Bg7 10. g3"
+        },
+        {
+          "requested": 32000,
+          "used": 32000,
+          "depth": 14,
+          "choice": "fxe4",
+          "score": 6,
+          "pv": "9...fxe4 10. dxe4"
+        }
+      ],
+      "gap": -2
+    },
+    {
+      "pair": {
+        "source": "lifts/lift-external.pgn",
+        "round": 169,
+        "ply": 18,
+        "fen": "r1bqk2r/2pnbppp/1p2pn2/p2p4/P2P4/2P1PNP1/1PQ1BP1P/RNB1K2R b KQkq - 0 9",
+        "Crownforge": "e8g8",
+        "Stockfish": "c8b7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32007,
+          "depth": 15,
+          "choice": "O-O",
+          "score": 40,
+          "pv": "9...O-O 10. O-O Bb7 11. b3 Rc8 12. Na3 c6"
+        },
+        {
+          "requested": 32000,
+          "used": 32015,
+          "depth": 15,
+          "choice": "Bb7",
+          "score": 44,
+          "pv": "9...Bb7 10. b3 O-O 11. Bb2 Ne4 12. O-O Rc8 13. Ne1"
+        }
+      ],
+      "gap": 4
+    },
+    {
+      "pair": {
+        "source": "lifts/lift-external.pgn",
+        "round": 170,
+        "ply": 17,
+        "fen": "r1bqk2r/pp3ppp/n2b1n2/2pP4/3P1B2/5P2/PP2N1PP/RN1QKB1R w KQkq - 3 9",
+        "Crownforge": "d1a4",
+        "Stockfish": "f4d6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32005,
+          "depth": 14,
+          "choice": "Qa4+",
+          "score": -37,
+          "pv": "9. Qa4+ Bd7"
+        },
+        {
+          "requested": 32000,
+          "used": 32013,
+          "depth": 14,
+          "choice": "Bxd6",
+          "score": 32,
+          "pv": "9. Bxd6 Qxd6 10. Nbc3 O-O 11. dxc5 Nxc5 12. Qd4 b5"
+        }
+      ],
+      "gap": 69
+    },
+    {
+      "pair": {
+        "source": "lifts/lift-external.pgn",
+        "round": 171,
+        "ply": 20,
+        "fen": "r3kbnr/pp1q1p1p/3pp1p1/8/3pPN2/8/PPPP1PPP/1RBQK2R b Kkq - 1 10",
+        "Crownforge": "g8f6",
+        "Stockfish": "f8g7"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32024,
+          "depth": 16,
+          "choice": "Nf6",
+          "score": 25,
+          "pv": "10...Nf6 11. d3 e5 12. Ne2 d5 13. f4 exf4 14. e5"
+        },
+        {
+          "requested": 32000,
+          "used": 32003,
+          "depth": 14,
+          "choice": "Bg7",
+          "score": 45,
+          "pv": "10...Bg7 11. c4"
+        }
+      ],
+      "gap": 20
+    },
+    {
+      "pair": {
+        "source": "lifts/lift-external.pgn",
+        "round": 172,
+        "ply": 18,
+        "fen": "r1bqk2r/p2pbppp/2n1p3/1p2P3/5Bn1/3Q1N2/PPP1BPPP/RN2K2R b KQkq - 3 9",
+        "Crownforge": "c6b4",
+        "Stockfish": "f7f6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32010,
+          "depth": 13,
+          "choice": "Nb4",
+          "score": -45,
+          "pv": "9...Nb4 10. Qd2"
+        },
+        {
+          "requested": 32000,
+          "used": 32035,
+          "depth": 14,
+          "choice": "f6",
+          "score": 9,
+          "pv": "9...f6 10. exf6"
+        }
+      ],
+      "gap": 54
+    },
+    {
+      "pair": {
+        "source": "lifts/lift-external.pgn",
+        "round": 173,
+        "ply": 22,
+        "fen": "q3kb1r/1bp2ppp/2n2n2/1B1p4/3Pp3/2P1P3/1PQN1PPP/2B1K1NR b Kk - 0 11",
+        "Crownforge": "a8a5",
+        "Stockfish": "f8d6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32001,
+          "depth": 13,
+          "choice": "Qa5",
+          "score": -80,
+          "pv": "11...Qa5 12. Be2"
+        },
+        {
+          "requested": 32000,
+          "used": 32022,
+          "depth": 13,
+          "choice": "Bd6",
+          "score": -18,
+          "pv": "11...Bd6 12. f3"
+        }
+      ],
+      "gap": 62
+    },
+    {
+      "pair": {
+        "source": "lifts/lift-external.pgn",
+        "round": 174,
+        "ply": 18,
+        "fen": "r2qkb1r/1p1npppp/p4n2/3p4/7N/4P3/PP1PBPPP/1RBQ1RK1 b kq - 0 9",
+        "Crownforge": "a8c8",
+        "Stockfish": "e7e6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32024,
+          "depth": 12,
+          "choice": "Rc8",
+          "score": -34,
+          "pv": "9...Rc8 10. b4"
+        },
+        {
+          "requested": 32000,
+          "used": 32027,
+          "depth": 15,
+          "choice": "e6",
+          "score": -14,
+          "pv": "9...e6 10. d3 Bd6 11. Bd2 O-O 12. Bc3 Re8 13. Qd2"
+        }
+      ],
+      "gap": 20
+    },
+    {
+      "pair": {
+        "source": "lifts/lift-external.pgn",
+        "round": 175,
+        "ply": 17,
+        "fen": "r1bqkbnr/p4p1p/2p1p3/1pn1P1p1/3p4/2PB1N2/PP1PQPPP/RNB1K2R w KQkq - 4 9",
+        "Crownforge": "f3d4",
+        "Stockfish": "e1g1"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32018,
+          "depth": 13,
+          "choice": "Nxd4",
+          "score": 21,
+          "pv": "9. Nxd4 Nxd3+"
+        },
+        {
+          "requested": 32000,
+          "used": 32019,
+          "depth": 14,
+          "choice": "O-O",
+          "score": 32,
+          "pv": "9. O-O dxc3"
+        }
+      ],
+      "gap": 11
+    },
+    {
+      "pair": {
+        "source": "lifts/lift-external.pgn",
+        "round": 176,
+        "ply": 18,
+        "fen": "r1b1kb1r/1ppq1pp1/p1n1pn2/3p4/QP5p/2P1PN1P/P2PBPP1/RNB1K2R b KQkq - 1 9",
+        "Crownforge": "c6e5",
+        "Stockfish": "f8d6"
+      },
+      "choices": [
+        {
+          "requested": 32000,
+          "used": 32008,
+          "depth": 15,
+          "choice": "Ne5",
+          "score": 22,
+          "pv": "9...Ne5 10. Qxd7+"
+        },
+        {
+          "requested": 32000,
+          "used": 32011,
+          "depth": 14,
+          "choice": "Bd6",
+          "score": 26,
+          "pv": "9...Bd6 10. d4 O-O 11. b5 Na7 12. Qc2 axb5 13. a4"
+        }
+      ],
+      "gap": 4
+    }
+  ]
+}

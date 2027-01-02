@@ -1,0 +1,24 @@
+{
+  "rookhold-external": {
+    "pgn": "f6d2844e8e4faaf5788c4847fd6bc6c112e8797fcf9f2ce3f9e814bdd298ff16",
+    "games": 24,
+    "plies": 2458,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "rookhold-parent": {
+    "pgn": "1c12937864c83fcf55fa8ef3bf8b043b6083649371ccd24229f43afa2d34e29a",
+    "games": 40,
+    "plies": 6046,
+    "totals": [
+      16,
+      8,
+      16
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

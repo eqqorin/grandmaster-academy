@@ -1,0 +1,121 @@
+{
+  "files": [
+    {
+      "kind": 1,
+      "diagrams": "845890ba0c2894f8005346145cef6fc78dcec504f21ace5b525c88b604d2d436",
+      "outcomes": "9f5ae4625b82d474cf4043e1a26fac1b8ccbf67a11fdbf3d89e0fe0cec99c388"
+    },
+    {
+      "kind": 2,
+      "diagrams": "484a4b7d3c77c2ffeabaf3c5c64b946602df98b6f5a753391017eae812c7c995",
+      "outcomes": "2e07ffa42fe99741fd8de3d89d601b5b9bfd1cc87eea2a3b1338c0de53e992b4"
+    },
+    {
+      "kind": 3,
+      "diagrams": "6f3e8e8409c44bc8482a67c9488ee027e5d2b72382b9a102068ca3cd12c9f311",
+      "outcomes": "e39733d165b2a6dda3efceb997bc7e9fc6e4c72ed0d1ec116703537c791c526d"
+    }
+  ],
+  "groups": {
+    "n0": {
+      "positions": 514308,
+      "moves": 3771861,
+      "other_wins": 449912,
+      "only_win": 56153,
+      "key_draws": 5777,
+      "drawn": 2466
+    },
+    "n1": {
+      "positions": 514308,
+      "moves": 3771861,
+      "other_wins": 449912,
+      "only_win": 56153,
+      "key_draws": 5777,
+      "drawn": 2466
+    },
+    "n2": {
+      "positions": 342328,
+      "moves": 2459312,
+      "only_win": 113722,
+      "other_wins": 228510,
+      "drawn": 56,
+      "key_draws": 40
+    },
+    "b0": {
+      "positions": 227815,
+      "moves": 1605342,
+      "other_wins": 184605,
+      "only_win": 42997,
+      "drawn": 127,
+      "key_draws": 86
+    },
+    "b1": {
+      "positions": 227815,
+      "moves": 1605342,
+      "other_wins": 184605,
+      "only_win": 42997,
+      "key_draws": 86,
+      "drawn": 127
+    },
+    "b2": {
+      "positions": 465682,
+      "moves": 3258690,
+      "only_win": 74938,
+      "other_wins": 390692,
+      "drawn": 50,
+      "key_draws": 2
+    },
+    "r0": {
+      "positions": 1552,
+      "moves": 9504,
+      "other_wins": 264,
+      "only_win": 1162,
+      "drawn": 119,
+      "key_draws": 7
+    },
+    "r1": {
+      "positions": 1552,
+      "moves": 9504,
+      "other_wins": 264,
+      "only_win": 1162,
+      "key_draws": 7,
+      "drawn": 119
+    },
+    "r2": {
+      "positions": 2924,
+      "moves": 16440,
+      "only_win": 1980,
+      "other_wins": 910,
+      "drawn": 4,
+      "key_draws": 30
+    }
+  },
+  "totals": {
+    "positions": 2298284,
+    "moves": 16507856,
+    "other_wins": 1889674,
+    "only_win": 391264,
+    "key_draws": 11812,
+    "drawn": 5534
+  },
+  "labels_checked": 3328,
+  "moves_checked": 22532,
+  "key_agreement_flips": [
+    {
+      "nodes": 500,
+      "changes": {
+        "2 to 4": 1,
+        "4 to 4": 9
+      }
+    },
+    {
+      "nodes": 4000,
+      "changes": {
+        "4 to 4": 10,
+        "2 to 4": 1,
+        "2 to 2": 1
+      }
+    }
+  ],
+  "additional_sample": "194f0e730ab9831c760a55b91baaa37546718d9f13159f2b441523561014310e"
+}

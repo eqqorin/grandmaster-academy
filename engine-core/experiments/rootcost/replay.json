@@ -1,0 +1,24 @@
+{
+  "rootcost-external": {
+    "pgn": "233a3590c796b12d2b097ec26ed62f45b9c4cf489b9df25873c9fd6d46600d19",
+    "games": 24,
+    "plies": 2542,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "rootcost-parent": {
+    "pgn": "bf371ce1b0d34f704c526cf9c13c8f4d4766786af1d3680cce1256d7c1ba51e6",
+    "games": 40,
+    "plies": 5392,
+    "totals": [
+      14,
+      14,
+      12
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

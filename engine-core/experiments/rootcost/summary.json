@@ -1,0 +1,28 @@
+{
+  "pin": "84cdd581f50df286b9805530b0a1e75aae7906e3e85df2d16df619556d061cf9",
+  "moves": "644744578f65880120ca0b1ea77f4fb9826745ad5b236aea863015bf4488fb98",
+  "scores": "ce0db54f282068ab5743a083ff6173f356cf8a77f206dc5fefefeeb60eae9006",
+  "openings": 96,
+  "changed": 26,
+  "depth_trial_control": [
+    9.697916666666666,
+    9.739583333333334
+  ],
+  "results": [
+    {
+      "nodes": 200000,
+      "mean_cp": 1.1354166666666667,
+      "positive": 17,
+      "negative": 9,
+      "tied": 0
+    },
+    {
+      "nodes": 600000,
+      "mean_cp": 1.4270833333333333,
+      "positive": 14,
+      "negative": 11,
+      "tied": 1
+    }
+  ],
+  "advance": true
+}

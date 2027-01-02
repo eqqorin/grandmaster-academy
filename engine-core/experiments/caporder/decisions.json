@@ -1,0 +1,408 @@
+{
+  "cases": [
+    {
+      "round": 23,
+      "color": "white",
+      "ply": 35,
+      "fen": "1nb2rk1/4ppb1/1p5p/rNp1N3/2B2PpP/8/PP3PP1/R3K2R w KQ - 1 18",
+      "played": "Ng6",
+      "scan": "O-O",
+      "before": -73,
+      "later": -179,
+      "nodes": 117888,
+      "depth": 9,
+      "best": "O-O",
+      "score": -114,
+      "choices": [
+        [
+          "Ng6",
+          "Ng6",
+          "Ng6"
+        ],
+        [
+          "O-O",
+          "O-O",
+          "Nc7"
+        ]
+      ],
+      "depths": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          12,
+          10,
+          11
+        ]
+      ],
+      "estimates": [
+        {
+          "nodes": 1200000,
+          "scores": {
+            "Nc7": -138,
+            "Ng6": -256,
+            "O-O": -109
+          },
+          "swing": 147,
+          "delta": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              -29
+            ]
+          ]
+        },
+        {
+          "nodes": 2400000,
+          "scores": {
+            "Nc7": -158,
+            "Ng6": -251,
+            "O-O": -102
+          },
+          "swing": 149,
+          "delta": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              -56
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "round": 23,
+      "color": "black",
+      "ply": 70,
+      "fen": "6k1/2r2p2/4p2p/p7/B1P1b1pP/1PK3P1/P1p2P2/2R5 b - - 1 35",
+      "played": "Kg7",
+      "scan": "Kf8",
+      "before": 0,
+      "later": -105,
+      "nodes": 217024,
+      "depth": 10,
+      "best": "Kf8",
+      "score": -100,
+      "choices": [
+        [
+          "Kg7",
+          "Kg7",
+          "Kg7"
+        ],
+        [
+          "Kg7",
+          "Kg7",
+          "Rc8"
+        ]
+      ],
+      "depths": [
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          11,
+          11,
+          11
+        ]
+      ],
+      "estimates": [
+        {
+          "nodes": 1200000,
+          "scores": {
+            "Kf8": -116,
+            "Kg7": -305,
+            "Rc8": -191
+          },
+          "swing": 189,
+          "delta": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              114
+            ]
+          ]
+        },
+        {
+          "nodes": 2400000,
+          "scores": {
+            "Kf8": -81,
+            "Kg7": -340,
+            "Rc8": -182
+          },
+          "swing": 259,
+          "delta": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              158
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "round": 25,
+      "color": "black",
+      "ply": 34,
+      "fen": "5rk1/rpp1bpp1/p6p/3q1p2/P1NPn1n1/1Q1NP3/1P1B1PPP/R2R2K1 b - - 6 17",
+      "played": "Bh4",
+      "scan": "b5",
+      "before": -20,
+      "later": -161,
+      "nodes": 105280,
+      "depth": 7,
+      "best": "b5",
+      "score": -7,
+      "choices": [
+        [
+          "Bh4",
+          "Nxd2",
+          "Bh4"
+        ],
+        [
+          "Nxd2",
+          "Nxd2",
+          "Nxd2"
+        ]
+      ],
+      "depths": [
+        [
+          7,
+          9,
+          8
+        ],
+        [
+          10,
+          11,
+          11
+        ]
+      ],
+      "estimates": [
+        {
+          "nodes": 1200000,
+          "scores": {
+            "Bh4": -117,
+            "Nxd2": -23,
+            "b5": -7
+          },
+          "swing": 110,
+          "delta": [
+            [
+              94,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "nodes": 2400000,
+          "scores": {
+            "Bh4": -136,
+            "Nxd2": -22,
+            "b5": -7
+          },
+          "swing": 129,
+          "delta": [
+            [
+              114,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "round": 27,
+      "color": "black",
+      "ply": 24,
+      "fen": "r1bqk2r/1pb1nppp/p1n1p3/8/4N3/3B1N2/PP2QPPP/R1BR2K1 b kq - 5 12",
+      "played": "e5",
+      "scan": "Nd5",
+      "before": 2,
+      "later": -367,
+      "nodes": 18688,
+      "depth": 5,
+      "best": "Nd5",
+      "score": 2,
+      "choices": [
+        [
+          "e5",
+          "e5",
+          "e5"
+        ],
+        [
+          "Nd5",
+          "Nd5",
+          "Nd5"
+        ]
+      ],
+      "depths": [
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          11,
+          11,
+          10
+        ]
+      ],
+      "estimates": [
+        {
+          "nodes": 1200000,
+          "scores": {
+            "Nd5": -1,
+            "e5": -647
+          },
+          "swing": 646,
+          "delta": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "round": 28,
+      "color": "white",
+      "ply": 25,
+      "fen": "r4rk1/pp3pbp/1qb2np1/3pp3/8/1PN1P3/PBPQBPPP/3R1RK1 w - - 6 13",
+      "played": "Ba3",
+      "scan": "Qc1",
+      "before": -65,
+      "later": -193,
+      "nodes": 100032,
+      "depth": 9,
+      "best": "Nb1",
+      "score": -55,
+      "choices": [
+        [
+          "Ba3",
+          "a4",
+          "Ba3"
+        ],
+        [
+          "Ba3",
+          "a4",
+          "a4"
+        ]
+      ],
+      "depths": [
+        [
+          9,
+          8,
+          9
+        ],
+        [
+          11,
+          11,
+          11
+        ]
+      ],
+      "estimates": [
+        {
+          "nodes": 1200000,
+          "scores": {
+            "Ba3": -144,
+            "Nb1": -68,
+            "Qc1": -66,
+            "a4": -83
+          },
+          "swing": 76,
+          "delta": [
+            [
+              61,
+              0
+            ],
+            [
+              61,
+              61
+            ]
+          ]
+        },
+        {
+          "nodes": 2400000,
+          "scores": {
+            "Ba3": -158,
+            "Nb1": -72,
+            "Qc1": -75,
+            "a4": -85
+          },
+          "swing": 86,
+          "delta": [
+            [
+              73,
+              0
+            ],
+            [
+              73,
+              73
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "bank": [
+    {
+      "n": 10000,
+      "solved": [
+        1149,
+        1149
+      ],
+      "gained": [],
+      "lost": [],
+      "depths": [
+        6,
+        6
+      ]
+    },
+    {
+      "n": 60000,
+      "solved": [
+        1198,
+        1198
+      ],
+      "gained": [
+        "03rKZ"
+      ],
+      "lost": [
+        "00iXO"
+      ],
+      "depths": [
+        9,
+        9
+      ]
+    }
+  ]
+}

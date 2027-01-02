@@ -1,0 +1,72 @@
+{
+  "engine": "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+  "id": "06O8q",
+  "answer": "Qxg6+",
+  "attempts": [
+    {
+      "requested": 10000,
+      "used": 10000,
+      "depth": 5,
+      "choice": "Qxg6+",
+      "score": 144,
+      "pv": "24. Qxg6+ Kf8 25. Qh6+ Qg7 26. Qxe6 Rxe5 27. Qxc8+ Re8"
+    },
+    {
+      "requested": 20000,
+      "used": 20000,
+      "depth": 5,
+      "choice": "Qxg6+",
+      "score": 144,
+      "pv": "24. Qxg6+ Kf8 25. Qh6+ Qg7 26. Qxe6 Rxe5 27. Qxc8+ Re8"
+    },
+    {
+      "requested": 40000,
+      "used": 40000,
+      "depth": 7,
+      "choice": "Nxg6",
+      "score": 86,
+      "pv": "24. Nxg6 Qe8 25. Ne7+ Kf7 26. Nxc8 Qxc8 27. Rfe1 Ke7"
+    },
+    {
+      "requested": 80000,
+      "used": 80000,
+      "depth": 8,
+      "choice": "Nxg6",
+      "score": 135,
+      "pv": "24. Nxg6 Qe8 25. Ne7+ Kh7 26. Nxc8 Qxc8 27. Rfe1 Rf5"
+    },
+    {
+      "requested": 160000,
+      "used": 160000,
+      "depth": 8,
+      "choice": "Nxg6",
+      "score": 135,
+      "pv": "24. Nxg6 Qe8 25. Ne7+ Kh7 26. Nxc8 Qxc8 27. Rfe1 Rf5"
+    },
+    {
+      "requested": 320000,
+      "used": 320000,
+      "depth": 9,
+      "choice": "Nxg6",
+      "score": 123,
+      "pv": "24. Nxg6 Qe8 25. Nf4+ Kh8 26. Ra3 Rc7 27. Qh4+ Kg8"
+    },
+    {
+      "requested": 640000,
+      "used": 640000,
+      "depth": 9,
+      "choice": "Nxg6",
+      "score": 123,
+      "pv": "24. Nxg6 Qe8 25. Nf4+ Kh8 26. Ra3 Rc7 27. Qh4+ Kg8"
+    },
+    {
+      "requested": 1280000,
+      "used": 1280000,
+      "depth": 10,
+      "choice": "Qxg6+",
+      "score": 78,
+      "pv": "24. Qxg6+ Kf8 25. Ra3 Rxe5 26. dxe5 Qg7 27. Qxg7+ Kxg7"
+    }
+  ],
+  "passed": true
+}

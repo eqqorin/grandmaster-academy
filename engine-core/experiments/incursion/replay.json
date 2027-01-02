@@ -1,0 +1,24 @@
+{
+  "incursion-external": {
+    "pgn": "36de84740af7c724e9c98e3b7bcf846e4b8eb0d461306480b99c1f539c7e554b",
+    "games": 16,
+    "plies": 1578,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "incursion-default": {
+    "pgn": "621549fec6d880b8b351431a1b5d19a1a2fff0e70cdf8e4cc8f286e3af254f07",
+    "games": 48,
+    "plies": 7183,
+    "totals": [
+      16,
+      18,
+      14
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

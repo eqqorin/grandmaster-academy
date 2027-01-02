@@ -1,0 +1,68 @@
+{
+  "leaves-external": {
+    "won": 0,
+    "drawn": 0,
+    "lost": 12,
+    "sign_two_sided": 0.00048828125,
+    "total_points": 0.0,
+    "played_both_colors": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0
+      ]
+    ],
+    "all_pairs": [
+      12,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fully_searched_pairs": [
+      12,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "leaves-parent": {
+    "won": 8,
+    "drawn": 3,
+    "lost": 9,
+    "sign_two_sided": 1,
+    "total_points": 18.5,
+    "played_both_colors": [
+      [
+        9,
+        4,
+        7
+      ],
+      [
+        6,
+        9,
+        5
+      ]
+    ],
+    "all_pairs": [
+      3,
+      6,
+      3,
+      7,
+      1
+    ],
+    "fully_searched_pairs": [
+      3,
+      6,
+      3,
+      7,
+      1
+    ]
+  }
+}

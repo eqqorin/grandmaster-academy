@@ -1,0 +1,60 @@
+{
+  "nodes": 10000,
+  "checks": 1279,
+  "scores": [
+    1149,
+    1152
+  ],
+  "changes": [
+    {
+      "id": "01A5W",
+      "fen": "4r1k1/pp3p2/3p1Ppq/5P2/8/6RP/PP2rQ2/6RK w - - 3 40",
+      "answer": "Rxg6+",
+      "chosen": [
+        "Qxa7",
+        "Rxg6+"
+      ]
+    },
+    {
+      "id": "01zRs",
+      "fen": "r4rk1/ppp3p1/7p/n2p1p2/3q2P1/P5P1/1PQN2P1/1B2RK1R b - - 0 19",
+      "answer": "fxg4+",
+      "chosen": [
+        "Nc4",
+        "fxg4+"
+      ]
+    },
+    {
+      "id": "04TQD",
+      "fen": "3r1rk1/pp2qp2/2p1p1pQ/8/8/1P4R1/6PP/5R1K w - - 0 30",
+      "answer": "Rh3",
+      "chosen": [
+        "Rg4",
+        "Rh3"
+      ]
+    },
+    {
+      "id": "0AXg1",
+      "fen": "2k4r/ppqnbb2/2p2n2/6B1/2P5/1QN4P/PP2B1P1/R4RK1 b - - 0 21",
+      "answer": "Rxh3",
+      "chosen": [
+        "Bc5+",
+        "Rxh3"
+      ]
+    },
+    {
+      "id": "0VkoT",
+      "fen": "r3r1k1/p5pp/1q1b1p2/3ppQ2/7B/1N1p3R/Pn3PPP/R5K1 w - - 0 23",
+      "answer": "Bxf6",
+      "chosen": [
+        "Bxf6",
+        "Rg3"
+      ]
+    }
+  ],
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "55731a20b5de0827b4853289d867a37c43bf22b9bc116c7492296fa154ca661f"
+  ],
+  "puzzles": "698da4ff1ae935671727920d42b2b020417ea0b26262be944ad396b5bfbca44b"
+}

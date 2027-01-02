@@ -1,0 +1,115 @@
+{
+  "budgets": [
+    24000,
+    150000,
+    600000,
+    2400000
+  ],
+  "results": [
+    {
+      "offset": 136,
+      "trial": [
+        "dxe5",
+        "dxe5",
+        "dxe5",
+        "O-O"
+      ],
+      "parent": [
+        "O-O",
+        "O-O",
+        "O-O",
+        "O-O"
+      ]
+    },
+    {
+      "offset": 137,
+      "trial": [
+        "g4",
+        "g4",
+        "g4",
+        "g4"
+      ],
+      "parent": [
+        "Nf3",
+        "g4",
+        "g4",
+        "g4"
+      ]
+    },
+    {
+      "offset": 138,
+      "trial": [
+        "Ne5",
+        "g3",
+        "g3",
+        "g3"
+      ],
+      "parent": [
+        "g3",
+        "g3",
+        "g3",
+        "g3"
+      ]
+    },
+    {
+      "offset": 139,
+      "trial": [
+        "Qa4",
+        "Qb3",
+        "Qb3",
+        "Qb3"
+      ],
+      "parent": [
+        "O-O",
+        "Qb3",
+        "Qb3",
+        "Qb3"
+      ]
+    },
+    {
+      "offset": 142,
+      "trial": [
+        "Bd6",
+        "c5",
+        "dxe4",
+        "c5"
+      ],
+      "parent": [
+        "dxe4",
+        "dxe4",
+        "dxe4",
+        "dxe4"
+      ]
+    },
+    {
+      "offset": 143,
+      "trial": [
+        "Qd6",
+        "Be6",
+        "O-O",
+        "Qd6"
+      ],
+      "parent": [
+        "O-O",
+        "O-O",
+        "Qd6",
+        "Be6"
+      ]
+    },
+    {
+      "offset": 151,
+      "trial": [
+        "Bf5",
+        "Bf5",
+        "Bf5",
+        "Bf5"
+      ],
+      "parent": [
+        "g4",
+        "g4",
+        "g4",
+        "g4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "match": "passers-external.pgn",
+  "pgn": "04cf1c1e9a86679af6815ed271fdc443b24a6273eb7a76d71bf5c4c3f67088dc",
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "builds": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "70df72fd618982b53cd9236e17e5dcbd943080e3cefcabbea6ad03d3f1fe014c"
+  ],
+  "peak_review_cp": 64,
+  "early_flags": 5,
+  "cases": [
+    {
+      "fen": "rn2kb1r/ppq1pp1p/3p1np1/2p5/2P1P1b1/P1NP1NP1/1P3PBP/R1BQK2R w KQkq - 2 10",
+      "played": "h3",
+      "suggested": "Nb5",
+      "source": "peak",
+      "round": "69",
+      "ply": 19,
+      "full": {
+        "requested": 440000,
+        "used": 440459,
+        "depth": 20,
+        "choice": "Nb5",
+        "score": 55,
+        "pv": "10. Nb5 Qc8 11. h3 Be6 12. b4 Bg7 13. Rb1 O-O"
+      },
+      "engines": [
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 9,
+          "choice": "h3",
+          "score": 109,
+          "pv": "10. h3 Bd7 11. Rf1 Bg7 12. Nb5 Qb6 13. e5 dxe5"
+        },
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 9,
+          "choice": "h3",
+          "score": 109,
+          "pv": "10. h3 Bd7 11. Rf1 Bg7 12. Nb5 Qb6 13. e5 dxe5"
+        }
+      ],
+      "forced": {
+        "h3": {
+          "requested": 440000,
+          "used": 440434,
+          "depth": 21,
+          "choice": "h3",
+          "score": 29,
+          "pv": "10. h3 Bxf3 11. Qxf3 Nc6 12. Rb1 Bg7 13. Qd1 O-O"
+        },
+        "Nb5": {
+          "requested": 440000,
+          "used": 440299,
+          "depth": 20,
+          "choice": "Nb5",
+          "score": 0,
+          "pv": "10. Nb5 Qd8 11. e5 dxe5 12. Qa4 Nc6 13. Nxe5 Bg7"
+        }
+      },
+      "suggested_gain": -29
+    },
+    {
+      "fen": "r1b2rk1/1pq1ppbp/p1n2np1/2p5/2P1P3/P1NP1NPP/5PB1/1RBQ1RK1 b - - 1 14",
+      "played": "Rd8",
+      "suggested": "Nd7",
+      "source": "early",
+      "round": "69",
+      "ply": 28,
+      "full": {
+        "requested": 440000,
+        "used": 440076,
+        "depth": 17,
+        "choice": "Nd7",
+        "score": -36,
+        "pv": "14...Nd7 15. Bf4"
+      },
+      "engines": [
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 9,
+          "choice": "Rd8",
+          "score": -28,
+          "pv": "14...Rd8 15. Nd5 Nxd5 16. cxd5 Nd4 17. Nxd4 cxd4 18. Bf4"
+        },
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 9,
+          "choice": "Rd8",
+          "score": -28,
+          "pv": "14...Rd8 15. Nd5 Nxd5 16. cxd5 Nd4 17. Nxd4 cxd4 18. Bf4"
+        }
+      ],
+      "forced": {
+        "Rd8": {
+          "requested": 440000,
+          "used": 440483,
+          "depth": 20,
+          "choice": "Rd8",
+          "score": -161,
+          "pv": "14...Rd8 15. Nd5"
+        },
+        "Nd7": {
+          "requested": 440000,
+          "used": 440379,
+          "depth": 18,
+          "choice": "Nd7",
+          "score": -34,
+          "pv": "14...Nd7 15. Bf4"
+        }
+      },
+      "suggested_gain": 127
+    },
+    {
+      "fen": "3rkb1r/1pq1pppp/p1n1bn2/3pN3/N2P4/P3B3/1PQ1PPPP/2R1KB1R b Kk - 6 13",
+      "played": "Ng4",
+      "suggested": "Rc8",
+      "source": "early",
+      "round": "70",
+      "ply": 26,
+      "full": {
+        "requested": 440000,
+        "used": 440378,
+        "depth": 19,
+        "choice": "Rc8",
+        "score": -52,
+        "pv": "13...Rc8 14. b4 Ng4 15. Qd2 Nxe3 16. Qxe3 g6 17. g3"
+      },
+      "engines": [
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 9,
+          "choice": "Ng4",
+          "score": -46,
+          "pv": "13...Ng4 14. Nxc6 Nxe3 15. fxe3 Qxc6 16. Qxc6+ bxc6 17. Rxc6"
+        },
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 9,
+          "choice": "Ng4",
+          "score": -46,
+          "pv": "13...Ng4 14. Nxc6 Nxe3 15. fxe3 Qxc6 16. Qxc6+ bxc6 17. Rxc6"
+        }
+      ],
+      "forced": {
+        "Ng4": {
+          "requested": 440000,
+          "used": 440059,
+          "depth": 19,
+          "choice": "Ng4",
+          "score": -164,
+          "pv": "13...Ng4 14. Bf4 Rc8 15. Nd3 Qd8 16. Ndc5 Nxd4 17. Qd2"
+        },
+        "Rc8": {
+          "requested": 440000,
+          "used": 440207,
+          "depth": 17,
+          "choice": "Rc8",
+          "score": -36,
+          "pv": "13...Rc8 14. b4 Ng4 15. Nxg4 Bxg4 16. Qd2 e6 17. Bf4"
+        }
+      },
+      "suggested_gain": 128
+    },
+    {
+      "fen": "3r1rk1/pp1bbpp1/q3p1np/P1p1P2N/3p1P2/1P1P1NQ1/2PB2PP/R4RK1 b - - 0 19",
+      "played": "Rfe8",
+      "suggested": "Qc6",
+      "source": "early",
+      "round": "71",
+      "ply": 38,
+      "full": {
+        "requested": 440000,
+        "used": 440492,
+        "depth": 17,
+        "choice": "Qc6",
+        "score": -121,
+        "pv": "19...Qc6 20. Rae1"
+      },
+      "engines": [
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 9,
+          "choice": "Rfe8",
+          "score": 98,
+          "pv": "19...Rfe8 20. Rfe1 Bc6 21. Qg4 Bd5 22. Ng3 b5 23. axb6"
+        },
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 9,
+          "choice": "Rfe8",
+          "score": 98,
+          "pv": "19...Rfe8 20. Rfe1 Bc6 21. Qg4 Bd5 22. Ng3 b5 23. axb6"
+        }
+      ],
+      "forced": {
+        "Rfe8": {
+          "requested": 440000,
+          "used": 440505,
+          "depth": 19,
+          "choice": "Rfe8",
+          "score": -297,
+          "pv": "19...Rfe8 20. Qh3 Bf8 21. Rae1 Bc6 22. g4 Bxf3 23. Rxf3"
+        },
+        "Qc6": {
+          "requested": 440000,
+          "used": 440112,
+          "depth": 17,
+          "choice": "Qc6",
+          "score": -111,
+          "pv": "19...Qc6 20. Rae1 b5 21. Qh3 Rde8 22. Re4 f5 23. exf6"
+        }
+      },
+      "suggested_gain": 186
+    },
+    {
+      "fen": "1b1rr1k1/1b3pp1/1pn2q1p/1N1pp3/P7/2PP2P1/2QNPPBP/1R3RK1 b - - 3 18",
+      "played": "d4",
+      "suggested": "Na5",
+      "source": "early",
+      "round": "73",
+      "ply": 36,
+      "full": {
+        "requested": 440000,
+        "used": 440227,
+        "depth": 18,
+        "choice": "Na5",
+        "score": -138,
+        "pv": "18...Na5 19. Rfc1"
+      },
+      "engines": [
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 8,
+          "choice": "Rc8",
+          "score": -5,
+          "pv": "18...Rc8 19. e3 Rcd8 20. e4 d4 21. Nc4 dxc3 22. Nxb6"
+        },
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 8,
+          "choice": "Rc8",
+          "score": -5,
+          "pv": "18...Rc8 19. e3 Rcd8 20. e4 d4 21. Nc4 dxc3 22. Nxb6"
+        }
+      ],
+      "forced": {
+        "d4": {
+          "requested": 440000,
+          "used": 440130,
+          "depth": 18,
+          "choice": "d4",
+          "score": -295,
+          "pv": "18...d4 19. Qb2"
+        },
+        "Na5": {
+          "requested": 440000,
+          "used": 440211,
+          "depth": 19,
+          "choice": "Na5",
+          "score": -151,
+          "pv": "18...Na5 19. Rfc1 Qg6 20. d4 Qh5 21. dxe5 Bxe5 22. Nf1"
+        },
+        "Rc8": {
+          "requested": 440000,
+          "used": 440489,
+          "depth": 19,
+          "choice": "Rc8",
+          "score": -196,
+          "pv": "18...Rc8 19. Bxd5 Nd4 20. Nxd4 Bxd5 21. N4f3 Qd8 22. Rb2"
+        }
+      },
+      "suggested_gain": 144
+    },
+    {
+      "fen": "2rqkbr1/1p1n1p2/p3pn1p/2pp1bp1/3P4/P1P1PN1P/1P1NBPPB/R1Q2RK1 w - - 2 13",
+      "played": "Re1",
+      "suggested": "dxc5",
+      "source": "early",
+      "round": "76",
+      "ply": 25,
+      "full": {
+        "requested": 440000,
+        "used": 440122,
+        "depth": 19,
+        "choice": "dxc5",
+        "score": -44,
+        "pv": "13. dxc5 Bxc5"
+      },
+      "engines": [
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 9,
+          "choice": "Re1",
+          "score": 5,
+          "pv": "13. Re1 c4 14. Bg3 Be7 15. Ne5 Rf8 16. Bf3 Nxe5"
+        },
+        {
+          "requested": 120000,
+          "used": 120000,
+          "depth": 9,
+          "choice": "Re1",
+          "score": 5,
+          "pv": "13. Re1 c4 14. Bg3 Be7 15. Ne5 Rf8 16. Bf3 Nxe5"
+        }
+      ],
+      "forced": {
+        "Re1": {
+          "requested": 440000,
+          "used": 440069,
+          "depth": 18,
+          "choice": "Re1",
+          "score": -160,
+          "pv": "13. Re1 h5"
+        },
+        "dxc5": {
+          "requested": 440000,
+          "used": 440485,
+          "depth": 19,
+          "choice": "dxc5",
+          "score": -34,
+          "pv": "13. dxc5 Bxc5"
+        }
+      },
+      "suggested_gain": 126
+    }
+  ]
+}

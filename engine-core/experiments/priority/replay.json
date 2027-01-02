@@ -1,0 +1,24 @@
+{
+  "priority-external": {
+    "pgn": "640aaad42f23357c6968383f7515942affd766a2a4723b9881756c3f7bd181ef",
+    "games": 24,
+    "plies": 2570,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "priority-parent": {
+    "pgn": "127bdd4d0fddef219422c850d5adec5a113e7909776f88ffa304df74d3437710",
+    "games": 40,
+    "plies": 5895,
+    "totals": [
+      11,
+      16,
+      13
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

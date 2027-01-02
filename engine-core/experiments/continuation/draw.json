@@ -1,0 +1,42 @@
+{
+  "pgn": "1c271f3a0c1b06d3aab539391b2c110faca4a7f46e47db07ded6ea08188df70f",
+  "white": "gma-engine-v1.1-smp-tb (c761bcd45d26)",
+  "black": "Stockfish 19 (154ad263a885)",
+  "round": "8",
+  "opening": [
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "c7c6",
+    "f1e2",
+    "e7e6",
+    "c2c4",
+    "h7h6",
+    "e1g1",
+    "f8e7",
+    "b1c3",
+    "d7d5",
+    "d1c2",
+    "e8g8",
+    "a2a3",
+    "d5c4"
+  ],
+  "result": "1/2-1/2",
+  "reason": "threefold repetition",
+  "repeated": "2Q5/4kp2/6p1/3q3p/7P/5KP1/5P2/8 w - -",
+  "hits": [
+    {
+      "ply": 138,
+      "move": "Qd5+"
+    },
+    {
+      "ply": 142,
+      "move": "Qd5+"
+    },
+    {
+      "ply": 146,
+      "move": "Qd5+"
+    }
+  ],
+  "final": "2Q5/4kp2/6p1/3q3p/7P/5KP1/5P2/8 w - - 42 74"
+}

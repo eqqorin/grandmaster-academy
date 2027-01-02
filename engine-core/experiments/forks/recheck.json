@@ -1,0 +1,151 @@
+{
+  "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "nodes": 1000000,
+  "eligible": 93,
+  "records": [
+    {
+      "pgn": "mono-external.pgn",
+      "round": "85",
+      "color": "black",
+      "ply": 36,
+      "fen": "r1b1k2r/1pp1qppp/1b3n2/p3N2P/P3pB2/2N2P2/1P1Q2P1/2KR3R b kq - 1 18",
+      "screen_cp": 134,
+      "review_cp": 182,
+      "played": "exf3",
+      "best": "h6",
+      "line": "18... h6 19. g4",
+      "deeper_cp": 212,
+      "deeper_best": "h6",
+      "forced": {
+        "h6": {
+          "cp": 226,
+          "line": "18... h6 19. g4"
+        },
+        "exf3": {
+          "cp": 86,
+          "line": "18... exf3 19. h6 O-O 20. hxg7 Re8 21. gxf3 Bf5 22. Rhe1"
+        }
+      }
+    },
+    {
+      "pgn": "correct-external.pgn",
+      "round": "77",
+      "color": "black",
+      "ply": 52,
+      "fen": "4rb1k/ppq4p/2p3p1/2n1Pr2/2Q5/2P1RN2/PP4BP/R6K b - - 17 26",
+      "screen_cp": 44,
+      "review_cp": 45,
+      "played": "b5",
+      "best": "Ne6",
+      "line": "26... Ne6 27. Rae1 Bh6 28. Bh3 Rf4 29. Qe2",
+      "deeper_cp": 35,
+      "deeper_best": "b5",
+      "forced": {
+        "b5": {
+          "cp": 24,
+          "line": "26... b5 27. Qh4"
+        },
+        "Ne6": {
+          "cp": 31,
+          "line": "26... Ne6 27. Bh3"
+        }
+      }
+    },
+    {
+      "pgn": "pawnroot-external.pgn",
+      "round": "91",
+      "color": "white",
+      "ply": 21,
+      "fen": "r3kb1r/ppq1pppp/2n2n2/8/2B5/2P2N2/PP3PPP/R1BQK2R w KQkq - 1 11",
+      "screen_cp": 43,
+      "review_cp": 40,
+      "played": "O-O",
+      "best": "g3",
+      "line": "11. g3 Rd8",
+      "deeper_cp": 39,
+      "deeper_best": "g3",
+      "forced": {
+        "g3": {
+          "cp": 40,
+          "line": "11. g3 Rd8"
+        },
+        "O-O": {
+          "cp": 30,
+          "line": "11. O-O e6"
+        }
+      }
+    },
+    {
+      "pgn": "ordering-external.pgn",
+      "round": "35",
+      "color": "white",
+      "ply": 23,
+      "fen": "r1b1kb1r/2q2ppp/pnn5/2p1p3/2NpP3/3P1N2/1PP1BPPP/R1BQK2R w KQkq - 0 12",
+      "screen_cp": 46,
+      "review_cp": 39,
+      "played": "b3",
+      "best": "Nxb6",
+      "line": "12. Nxb6 Qxb6",
+      "deeper_cp": 31,
+      "deeper_best": "Nxb6",
+      "forced": {
+        "Nxb6": {
+          "cp": 16,
+          "line": "12. Nxb6 Qxb6"
+        },
+        "b3": {
+          "cp": -39,
+          "line": "12. b3 Nxc4"
+        }
+      }
+    },
+    {
+      "pgn": "ordering-external.pgn",
+      "round": "36",
+      "color": "black",
+      "ply": 22,
+      "fen": "r1bqk2r/pp3ppp/3bpn2/2p1N3/Q7/2PP4/PP2BPPP/R3K1NR b KQkq - 2 11",
+      "screen_cp": 37,
+      "review_cp": 35,
+      "played": "Bd7",
+      "best": "Nd7",
+      "line": "11... Nd7 12. Ngf3",
+      "deeper_cp": 38,
+      "deeper_best": "Nd7",
+      "forced": {
+        "Nd7": {
+          "cp": 39,
+          "line": "11... Nd7 12. Ngf3"
+        },
+        "Bd7": {
+          "cp": 13,
+          "line": "11... Bd7 12. Nxd7"
+        }
+      }
+    },
+    {
+      "pgn": "ordering-external.pgn",
+      "round": "34",
+      "color": "white",
+      "ply": 19,
+      "fen": "rn1qkb1r/1b1n1pp1/p2Pp2p/1pp5/8/P1N2N1P/1PPPBPP1/R1BQ1RK1 w kq - 1 10",
+      "screen_cp": 17,
+      "review_cp": 28,
+      "played": "d3",
+      "best": "d4",
+      "line": "10. d4 Bxd6",
+      "deeper_cp": 14,
+      "deeper_best": "d4",
+      "forced": {
+        "d4": {
+          "cp": 11,
+          "line": "10. d4 Bxd6"
+        },
+        "d3": {
+          "cp": -15,
+          "line": "10. d3 Bxd6 11. Ne4 Be7 12. Bf4 O-O 13. c3 Bd5"
+        }
+      }
+    }
+  ]
+}

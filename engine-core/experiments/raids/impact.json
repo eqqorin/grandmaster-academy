@@ -1,0 +1,88 @@
+{
+  "external": {
+    "turns": 1022,
+    "opportunities": 76,
+    "games": 16,
+    "played": 4
+  },
+  "internal": {
+    "turns": 2795,
+    "opportunities": 124,
+    "games": 26,
+    "played": 8
+  },
+  "zero": [],
+  "mismatches": [],
+  "differences": [
+    {
+      "game": 6,
+      "ply": 34,
+      "prior": "Be7",
+      "trial": "Qc7"
+    },
+    {
+      "game": 15,
+      "ply": 20,
+      "prior": "Bd7",
+      "trial": "Qxb2"
+    },
+    {
+      "game": 24,
+      "ply": 27,
+      "prior": "Na3",
+      "trial": "Rd1"
+    }
+  ],
+  "comparisons": [
+    {
+      "game": 6,
+      "ply": 34,
+      "prior": "Be7",
+      "trial": "Qc7",
+      "scores": [
+        -324,
+        -253
+      ],
+      "change": 71
+    },
+    {
+      "game": 15,
+      "ply": 20,
+      "prior": "Bd7",
+      "trial": "Qxb2",
+      "scores": [
+        -24,
+        -47
+      ],
+      "change": -23
+    },
+    {
+      "game": 24,
+      "ply": 27,
+      "prior": "Na3",
+      "trial": "Rd1",
+      "scores": [
+        -26,
+        -102
+      ],
+      "change": -76
+    }
+  ],
+  "paired": {
+    "same": 19,
+    "diverged": 1,
+    "details": [
+      {
+        "rd": 110,
+        "ply": 40,
+        "fen": "2r2rk1/p4ppp/2b1pn2/1p6/3P4/3B1N1P/PqN2PP1/2RQ1RK1 b - - 1 20",
+        "targets": [
+          "Qxa2"
+        ],
+        "trial": "Bxf3",
+        "parent": "Be4",
+        "points": 0
+      }
+    ]
+  }
+}

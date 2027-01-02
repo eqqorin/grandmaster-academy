@@ -2,7 +2,7 @@
 #[cfg(not(target_arch = "wasm32"))]
 mod native {
     use gma_engine::{
-        search::{search_until, ENGINE_ID},
+        search::{UciSession, ENGINE_ID},
         Board,
     };
     use std::{
@@ -100,12 +100,12 @@ mod native {
 
     struct Job {
         cancel: Arc<AtomicBool>,
-        worker: JoinHandle<()>,
+        worker: JoinHandle<UciSession>,
         infinite: bool,
     }
 
     impl Job {
-        fn start(pos: Position, bounds: Limits) -> Self {
+        fn start(pos: Position, bounds: Limits, mut game: UciSession) -> Self {
             let cancel = Arc::new(AtomicBool::new(false));
             let stop = Arc::clone(&cancel);
             let infinite = bounds.infinite;
@@ -115,8 +115,7 @@ mod native {
                 let ms = bounds
                     .milliseconds
                     .saturating_sub(start.elapsed().as_millis() as u32);
-                let result =
-                    search_until(&pos.fen, &history, bounds.depth, ms, bounds.nodes, &stop);
+                let result = game.search(&pos.fen, &history, bounds.depth, ms, bounds.nodes, &stop);
                 let elapsed = start.elapsed().as_millis();
                 // An infinite search must wait for stop even after a forced mate.
                 while infinite && !stop.load(Ordering::Acquire) {
@@ -142,6 +141,7 @@ mod native {
                     Err(err) => println!("info string {err}\nbestmove 0000"),
                 }
                 let _ = io::stdout().flush();
+                game
             });
             Self {
                 cancel,
@@ -150,18 +150,19 @@ mod native {
             }
         }
 
-        fn finish(self, interrupt: bool) {
+        fn finish(self, interrupt: bool) -> UciSession {
             if interrupt || self.infinite {
                 self.cancel.store(true, Ordering::Release);
                 self.worker.thread().unpark();
             }
-            let _ = self.worker.join();
+            self.worker.join().unwrap_or_default()
         }
     }
 
     pub fn run() -> io::Result<()> {
         let mut current = position(&["startpos"]).unwrap();
         let mut job: Option<Job> = None;
+        let mut game = UciSession::default();
         for line in io::stdin().lock().lines() {
             let line = line?;
             let words: Vec<_> = line.split_ascii_whitespace().collect();
@@ -170,20 +171,27 @@ mod native {
             };
             if matches!(command, "ucinewgame" | "go" | "stop" | "quit" | "position") {
                 if let Some(active) = job.take() {
-                    active.finish(true);
+                    game = active.finish(true);
                 }
             }
             match command {
                 "uci" => println!("id name {ENGINE_ID}\nid author GM Academy\nuciok"),
                 "isready" => println!("readyok"),
-                "ucinewgame" => current = position(&["startpos"]).unwrap(),
+                "ucinewgame" => {
+                    current = position(&["startpos"]).unwrap();
+                    game = UciSession::default();
+                }
                 "position" => match position(args) {
                     Ok(new) => current = new,
                     Err(msg) => println!("info string {msg}"),
                 },
                 "go" => {
                     let white = current.fen.split_ascii_whitespace().nth(1) == Some("w");
-                    job = Some(Job::start(current.clone(), limits(args, white)));
+                    job = Some(Job::start(
+                        current.clone(),
+                        limits(args, white),
+                        std::mem::take(&mut game),
+                    ));
                 }
                 "quit" => return Ok(()),
                 _ => {}
@@ -234,7 +242,11 @@ fn main() {
             eprintln!("UCI did not load the requested network");
             std::process::exit(1);
         }
-        println!("{}: verified {} embedded bytes", gma_engine::search::ENGINE_ID, bytes.len());
+        println!(
+            "{}: verified {} embedded bytes",
+            gma_engine::search::ENGINE_ID,
+            bytes.len()
+        );
         return;
     }
     #[cfg(not(target_arch = "wasm32"))]

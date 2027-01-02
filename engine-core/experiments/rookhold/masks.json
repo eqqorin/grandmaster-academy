@@ -1,0 +1,23 @@
+{
+  "masks": [
+    {
+      "piece": 1,
+      "rows": 2372790,
+      "moves": 26729933
+    },
+    {
+      "piece": 2,
+      "rows": 3599317,
+      "moves": 48088270
+    },
+    {
+      "piece": 3,
+      "rows": 2716174,
+      "moves": 48041016
+    }
+  ],
+  "code": {
+    "reprobe.rs": "1c8148389aefdda540cd39a1f1445208e04147db0ae6e47e57b443a94f80b651",
+    "reprobe.c": "1371183ef280b1c65fdb907f577cce009b17ba02d92fc6252bb763f71485e7d3"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "builds": {
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd": {
+      "games": 408,
+      "wins": 0,
+      "draws": 1,
+      "losses": 407
+    },
+    "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88": {
+      "games": 32,
+      "wins": 0,
+      "draws": 1,
+      "losses": 31
+    }
+  },
+  "archive": {
+    "games": 440,
+    "wins": 0,
+    "draws": 2,
+    "losses": 438
+  },
+  "prior": "f56031254ec75c26be85f92d16fc2e36e638f48f3894e78f7088438e809f58a1",
+  "plan": "bfc8c84ce5b809478dd68ba3a9752155ce0514b34a23508a1e96d7cfb29c2b2d",
+  "current": "4367f3f43b7377d995a51c352b58f8c5878a8ab8abf6e41ccd5a999d606c6b37",
+  "next_offset": 36,
+  "internal": [
+    1,
+    5,
+    7,
+    8,
+    3
+  ],
+  "search_reliability_passed": false,
+  "failures": [
+    {
+      "tag": "dispatch-external",
+      "zero_nodes": [
+        1,
+        0
+      ],
+      "zero_depth": [
+        1,
+        0
+      ],
+      "details": [
+        {
+          "round": 1,
+          "ply": 91,
+          "nodes": 0,
+          "depth": 0,
+          "elapsed_ms": 377.7
+        }
+      ]
+    }
+  ],
+  "release": false
+}

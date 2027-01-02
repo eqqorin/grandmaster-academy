@@ -1,0 +1,2358 @@
+{
+  "engines": [
+    "22be726c03b2812f66fd335c676f096ad7a3cad8bd0ba632cb0f14ebd0f583d0",
+    "adbbfc84e3a0e1a2359d91c35c884fa59152fb1164bcfafd580213a4e4c7dbea",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "source": "8fdf5b0310cca87455ff68dcca0f731ec319bf9c2ad7517f33849da565cff1a5",
+  "rows": [
+    {
+      "key": "2545b6736d2c7a2310f70515856feb389271faefd79bc0c9c809ad88a93d65b3",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bb7",
+          "score": -8,
+          "pv": "9...Bb7 10. Bxc4 Bc5 11. Be3 Bxe3 12. fxe3"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qc8",
+          "score": 0,
+          "pv": "9...Qc8 10. Nf3 c6 11. Bxc4 Bxc4 12. Qxc4 cxd5 13. Qxc8+"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120228,
+          "depth": 15,
+          "choice": "Bb7",
+          "score": -19,
+          "pv": "9...Bb7 10. h4"
+        },
+        {
+          "requested": 120000,
+          "used": 120009,
+          "depth": 16,
+          "choice": "Qc8",
+          "score": -41,
+          "pv": "9...Qc8 10. Bxc4"
+        }
+      ]
+    },
+    {
+      "key": "02681e352120e4ae8c52f4a685d22eae4c2b45601529243c6c9017f0413a21a9",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Nh5",
+          "score": 2,
+          "pv": "12...Nh5 13. Rd1 O-O 14. Ng4 Nxg3 15. hxg3 Bb6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Nh5",
+          "score": -16,
+          "pv": "12...Nh5 13. Rd1 b5 14. Ng4 b4 15. Ne2 Nxg3 16. hxg3"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "0370cc6cc67d533e841aa77e58ea0461820ea6bfc83c362a5ee52bb5345523d2",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "O-O",
+          "score": -34,
+          "pv": "15...O-O 16. Rd1 Nb5 17. Be5 d5 18. cxd6 Nbxd6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "O-O",
+          "score": -17,
+          "pv": "15...O-O 16. Nc3 Nb5 17. Nxb5 cxb5 18. c6 dxc6 19. Rxc6"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "08cbacfc3b12e0bd3bf3712ca7b0fe9ccd8e2545a5d8f181722ab8949df3f9f4",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qc2",
+          "score": -58,
+          "pv": "29. Qc2 Bh6+ 30. Be3 Bxe3+ 31. fxe3 Qa1+ 32. Qb1 Qa3+"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qc2",
+          "score": -61,
+          "pv": "29. Qc2 Bh6+ 30. Be3 Bxe3+ 31. fxe3 Qa1+ 32. Qb1 Qa3+"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "08be969969956b2136d3ed3590b89e2a7496c115bdf9781d9802764558033df7",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nh2",
+          "score": -96,
+          "pv": "18. Nh2 Ne5 19. Rf4 Nd3 20. Rxe4 Nxb2"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Nh2",
+          "score": -94,
+          "pv": "18. Nh2 Ne5 19. Rf4 f5 20. c4"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "01351df2271993abdf4bace2f5a1955dfd09f0ba060f07e51c66c609cae9bc1f",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Qb5",
+          "score": 93,
+          "pv": "36. Qb5 Ng4 37. Qf5 Ne5 38. f4 gxf4 39. Rf2"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rc1",
+          "score": 91,
+          "pv": "36. Rc1 Qxb2 37. Qc2 c3 38. Qxc3 Qe2"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120125,
+          "depth": 16,
+          "choice": "Qb5",
+          "score": 111,
+          "pv": "36. Qb5 Ng4"
+        },
+        {
+          "requested": 120000,
+          "used": 120135,
+          "depth": 17,
+          "choice": "Rc1",
+          "score": 4,
+          "pv": "36. Rc1 Qxb2"
+        }
+      ]
+    },
+    {
+      "key": "0442ac136e0ff625d27ec034b7282a5b5594c7aeef79fb0344a65aceec84ac3d",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "h6",
+          "score": -72,
+          "pv": "14...h6 15. Rac1 Bd6 16. a4 Ne5 17. Rfd1"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Ne5",
+          "score": -87,
+          "pv": "14...Ne5 15. Rac1 h6 16. Rfd1 Bd6 17. a3"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120179,
+          "depth": 16,
+          "choice": "Ne5",
+          "score": -132,
+          "pv": "14...Ne5 15. f4"
+        },
+        {
+          "requested": 120000,
+          "used": 120158,
+          "depth": 15,
+          "choice": "h6",
+          "score": -121,
+          "pv": "14...h6 15. Rfd1"
+        }
+      ]
+    },
+    {
+      "key": "011d4d01d3850e27422dd87b545688b11bc9e5a2a1f3c2a311db1b00f2b177e7",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bb7",
+          "score": -31,
+          "pv": "10...Bb7 11. Ne5 Bd6 12. a5 b5 13. Nd2 Nxa5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Bd6",
+          "score": 10,
+          "pv": "10...Bd6 11. Ne5 Bb7 12. a5 b5 13. Nd2 O-O"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120114,
+          "depth": 17,
+          "choice": "Bb7",
+          "score": -80,
+          "pv": "10...Bb7 11. Nbd2"
+        },
+        {
+          "requested": 120000,
+          "used": 120122,
+          "depth": 17,
+          "choice": "Bd6",
+          "score": -66,
+          "pv": "10...Bd6 11. Nbd2"
+        }
+      ]
+    },
+    {
+      "key": "15fc155072be27e0ea9ef67d42fd65feb4f3e471968abbd8ba83273921575fd6",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "c5",
+          "score": -15,
+          "pv": "10. c5 Bc7 11. O-O O-O 12. Nh4 Bg6 13. Nxg6 hxg6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "c5",
+          "score": -31,
+          "pv": "10. c5 Bc7 11. O-O O-O 12. Nh4 Re8 13. Nxf5 exf5"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "11f79d55a567fcef92a8b97565aec9dfe6a5f047077354448e669720c374e121",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "dxc3",
+          "score": -12,
+          "pv": "20...dxc3 21. bxc3 b5 22. axb5 Bxb5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "dxc3",
+          "score": 0,
+          "pv": "20...dxc3 21. bxc3 b5 22. Qa2 bxa4 23. Bxd5 Nxd5 24. Qxd5"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "0148501e67d74407dddb3a3392b9897f8fa815554176f2308b5f93328656b74a",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Kg6",
+          "score": -9,
+          "pv": "30...Kg6 31. Rc2 Nb4 32. Rb2 Rd8 33. b6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Kg6",
+          "score": -3,
+          "pv": "30...Kg6 31. Kg2 Rc7 32. Rxc7 Nxc7"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "01c516dd9575d9adc663ce95caf35a11ec94356d0027ba354a44cc1ec03dab1f",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rc1",
+          "score": -19,
+          "pv": "13. Rc1 Nb4 14. Be2 Qe7 15. a3 Nc6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Na4",
+          "score": -25,
+          "pv": "13. Na4 Nb4 14. Nc5 Nxd3 15. cxd3 Qc8"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120027,
+          "depth": 18,
+          "choice": "Na4",
+          "score": -18,
+          "pv": "13. Na4 e5"
+        },
+        {
+          "requested": 120000,
+          "used": 120018,
+          "depth": 15,
+          "choice": "Rc1",
+          "score": 9,
+          "pv": "13. Rc1 Bc8"
+        }
+      ]
+    },
+    {
+      "key": "0cfe803a9c13d5706d443e43e5c568a7eb9d6916c9a58032f1bc921acce87e1d",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Kf6",
+          "score": -135,
+          "pv": "32...Kf6 33. a6 Rg8+ 34. Kf3 Rc3+ 35. Kf4 Rc4+ 36. Ke3"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Kf6",
+          "score": -152,
+          "pv": "32...Kf6 33. a6 Rg8+ 34. Kf3 Rc3+ 35. Ke4 Rg4+ 36. Kd5"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "021037fb8eaae8257f8ef1544335218a91a3250815e45e7a1d4a82ac39acf487",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rf7",
+          "score": 74,
+          "pv": "28. Rf7 Rxf7 29. Qxf7 Qg5 30. Qf8+ Kh7 31. Qxd6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rf7",
+          "score": 67,
+          "pv": "28. Rf7 Rxf7 29. Qxf7 Qb6 30. Qf6+ Kh7 31. Qe7+ Kh8"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "179988b6801a03d969ce1d585806c542a19a2ab2cd98060de60ba8577e26e316",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Ne5",
+          "score": -14,
+          "pv": "10...Ne5 11. O-O Nxd3 12. Qxd3 Bxh4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "a5",
+          "score": -3,
+          "pv": "10...a5 11. b5 Ne5 12. O-O Bxc5"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120005,
+          "depth": 15,
+          "choice": "Ne5",
+          "score": -20,
+          "pv": "10...Ne5 11. Na3"
+        },
+        {
+          "requested": 120000,
+          "used": 120115,
+          "depth": 16,
+          "choice": "a5",
+          "score": 16,
+          "pv": "10...a5 11. Qa4"
+        }
+      ]
+    },
+    {
+      "key": "03ee8c377f622cc15605c11b5adc62d56c5de0e554dec8ff7fbd5bf9c15d9ade",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "h4",
+          "score": -2,
+          "pv": "27. h4 Qf5 28. a4 Bd6 29. Bxd6 Rxd6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Bf4",
+          "score": 3,
+          "pv": "27. Bf4 Bd6 28. Bxd6 Rxd6 29. f4"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120061,
+          "depth": 17,
+          "choice": "Bf4",
+          "score": 122,
+          "pv": "27. Bf4 Qf5"
+        },
+        {
+          "requested": 120000,
+          "used": 120110,
+          "depth": 16,
+          "choice": "h4",
+          "score": 113,
+          "pv": "27. h4 Qf6"
+        }
+      ]
+    },
+    {
+      "key": "01ea37dd1346f1f2ede8e5014ed3b0d5c35c34a82e1922868b3acc5481214236",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Ne5",
+          "score": -47,
+          "pv": "17...Ne5 18. Nb3 d3 19. Bg5 Rb8 20. Be3 O-O 21. Qxa7"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Ne5",
+          "score": -71,
+          "pv": "17...Ne5 18. Nb3 d3 19. Bg5 Rb8 20. Be3 O-O 21. Qxa7"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "01b0dc7f778f2fdca84cb97be1feb9a20af4013e3aeaa363be0bf71cd99d4c06",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "e5",
+          "score": 40,
+          "pv": "14...e5 15. Re1 Qc7 16. Rc1 e4 17. Qc2 Ng4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "e5",
+          "score": 47,
+          "pv": "14...e5 15. Re1 Rfe8 16. Rc1 Qc7 17. h3 e4"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "1a202a97184398b93c8b2cab1518ba39c4cd9c631346e6c3b1a42864aec4d4a3",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rxh6",
+          "score": -120,
+          "pv": "45. Rxh6 Ra2 46. Rh3 Kc4 47. Rh7 d2"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rd7",
+          "score": -93,
+          "pv": "45. Rd7 Kc4 46. Rc7+ Kd4 47. Rd7+ Ke5 48. Nh5 Bd6"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120038,
+          "depth": 19,
+          "choice": "Rd7",
+          "score": 0,
+          "pv": "45. Rd7 Rd1 46. Ne4 d2 47. Kf3 Ba5 48. Rd6 Kc2"
+        },
+        {
+          "requested": 120000,
+          "used": 120163,
+          "depth": 15,
+          "choice": "Rxh6",
+          "score": -507,
+          "pv": "45. Rxh6 Rxf2+"
+        }
+      ]
+    },
+    {
+      "key": "068be658ba02363eaeeff8912b4bc2fa7282331c57f2354d3d4b61bdb7dcc2bf",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nf6",
+          "score": -22,
+          "pv": "15...Nf6 16. Nc4 Qe7 17. Be3 O-O 18. Nfxe5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qc7",
+          "score": -20,
+          "pv": "15...Qc7 16. Nc4 Nf6 17. Bb2 Bxc4 18. Qxc4"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120027,
+          "depth": 15,
+          "choice": "Nf6",
+          "score": -47,
+          "pv": "15...Nf6 16. Nxe5"
+        },
+        {
+          "requested": 120000,
+          "used": 120113,
+          "depth": 16,
+          "choice": "Qc7",
+          "score": -76,
+          "pv": "15...Qc7 16. Ng5"
+        }
+      ]
+    },
+    {
+      "key": "012577bc1951072114585d327d8d1abb7e66b037d39d5239a53a79a6905c8d78",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rc8",
+          "score": 29,
+          "pv": "21...Rc8 22. Qe2 a5 23. Ne5 Nxe5 24. Qxe5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "a5",
+          "score": 48,
+          "pv": "21...a5 22. Qf4 a4 23. Ne5 Nxe5 24. Qxe5"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120026,
+          "depth": 18,
+          "choice": "Rc8",
+          "score": -5,
+          "pv": "21...Rc8 22. h4"
+        },
+        {
+          "requested": 120000,
+          "used": 120084,
+          "depth": 18,
+          "choice": "a5",
+          "score": -4,
+          "pv": "21...a5 22. h4"
+        }
+      ]
+    },
+    {
+      "key": "049fb80b4470143b26bab7a117fb2b6dc526cfb415a273eea6e6a7f63609bed9",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "b4",
+          "score": -37,
+          "pv": "11. b4 Rc8 12. Na3 Ke8 13. Nab5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "b3",
+          "score": -41,
+          "pv": "11. b3 Nc5 12. Na3 Ke8 13. Nab5"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120038,
+          "depth": 17,
+          "choice": "b3",
+          "score": 6,
+          "pv": "11. b3 Ke8 12. Bb2 a6 13. Qf3 Nc5 14. c4 Nce4"
+        },
+        {
+          "requested": 120000,
+          "used": 120040,
+          "depth": 14,
+          "choice": "b4",
+          "score": -35,
+          "pv": "11. b4 h5"
+        }
+      ]
+    },
+    {
+      "key": "00497e3d47ebbf3b01ea3662d578deb3a77295be9e95f9505de5ed3b8cf5602a",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Ra6",
+          "score": -45,
+          "pv": "17...Ra6 18. O-O h6 19. Nf3 Bd6 20. Rae1"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Ra6",
+          "score": -73,
+          "pv": "17...Ra6 18. O-O h6 19. Ne4 Bd6 20. Rac1"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "04f410a2ef626b2891084d4a0fbccfa504c43ab447cb4530903e7e9344a7ff51",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bc5",
+          "score": 59,
+          "pv": "14...Bc5 15. e3 d5 16. cxd5 cxd5 17. Rb5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Bc5",
+          "score": 56,
+          "pv": "14...Bc5 15. Na4 Bd4 16. Bc3 Bxc3 17. Nxc3 d5 18. cxd5"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "279c85688b9a3167749517c599db31dccbacb328dfa925b50491972fc8288b19",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Nc2",
+          "score": 16,
+          "pv": "11. Nc2 Nxe3 12. Nxe3 cxd4 13. cxd4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Nc2",
+          "score": 22,
+          "pv": "11. Nc2 Nxe3 12. Nxe3 Bc7 13. Qc2"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "085301750673f522363ee95267486b7b2027cfe259dacf3722b39486f044b2c2",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Rad1",
+          "score": 136,
+          "pv": "23. Rad1 f5 24. Nc5 Rxe1+ 25. Rxe1 d2"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Re3",
+          "score": 151,
+          "pv": "23. Re3 f5 24. Ng3 f4 25. Rxe8+ Rxe8 26. Nf5"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120015,
+          "depth": 17,
+          "choice": "Rad1",
+          "score": 238,
+          "pv": "23. Rad1 Re6 24. g4 h5 25. h3 Nh4 26. Kf1 hxg4"
+        },
+        {
+          "requested": 120000,
+          "used": 120049,
+          "depth": 17,
+          "choice": "Re3",
+          "score": 230,
+          "pv": "23. Re3 Rad8"
+        }
+      ]
+    },
+    {
+      "key": "02493eaf23991f0d2d8c0ac09d9b8edbc7c1b3f4f1411435ebf96cd45cdaf565",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "h3",
+          "score": 23,
+          "pv": "18. h3 Rfe8 19. Rxe8+ Nxe8 20. Re1 Rc8 21. Bh6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Re3",
+          "score": 20,
+          "pv": "18. Re3 Rfe8 19. Rxe8+ Nxe8 20. Re1 Rc8 21. Bh6"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120120,
+          "depth": 16,
+          "choice": "Re3",
+          "score": -238,
+          "pv": "18. Re3 g5 19. Ree1 Rf7 20. Ne2 Nf8 21. h3 a6"
+        },
+        {
+          "requested": 120000,
+          "used": 120039,
+          "depth": 16,
+          "choice": "h3",
+          "score": -171,
+          "pv": "18. h3 g5"
+        }
+      ]
+    },
+    {
+      "key": "0191db408d4e70436eefdd62926a33e056a961ca81738a1003c644f7bd82545a",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bg3",
+          "score": 33,
+          "pv": "22. Bg3 Re7 23. Rg2 Red7 24. Ke2 a6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bg3",
+          "score": 32,
+          "pv": "22. Bg3 a5 23. Kd2 a4 24. Rge1 b6"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "004a572dddeca8c0125e8a8bd6db5c90ab8e34605d872903132a23dba9e8905c",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qe3",
+          "score": 35,
+          "pv": "38. Qe3 Qxe3 39. fxe3 Be4 40. Rb8 h5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qe3",
+          "score": 46,
+          "pv": "38. Qe3 Qxe3 39. fxe3 Bd3 40. Rd8 Ke7"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "00e4584be13c08d0245a87d147ad629734e605f4621d4d68d6d1441e77093031",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Nc3",
+          "score": 20,
+          "pv": "13. Nc3 Nd7 14. Ndxe4 fxe4 15. Bg4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Nc3",
+          "score": 23,
+          "pv": "13. Nc3 Nd7 14. Ndxe4 fxe4 15. Bg4"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "032b52083be63e174da2cf7542664c7fb545fba248779eb48c11dfd773b49c64",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bd6",
+          "score": 19,
+          "pv": "11...Bd6 12. Bg2 a6 13. Bh3 axb5 14. Bxe6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nbd7",
+          "score": 14,
+          "pv": "11...Nbd7 12. f4 Ne4 13. Bg2 Nxd2 14. Nxd2"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120062,
+          "depth": 16,
+          "choice": "Bd6",
+          "score": 49,
+          "pv": "11...Bd6 12. Nc3"
+        },
+        {
+          "requested": 120000,
+          "used": 120042,
+          "depth": 15,
+          "choice": "Nbd7",
+          "score": 53,
+          "pv": "11...Nbd7 12. Nc3"
+        }
+      ]
+    },
+    {
+      "key": "058fdf83d7aaa0fee6704688857a6b7b6e80451e412cbb9a7ebb44680dbc2823",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "O-O",
+          "score": 20,
+          "pv": "13...O-O 14. Nc3 Bg5 15. Bxg5 Nxf3+ 16. Qxf3 Qxg5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "O-O",
+          "score": 22,
+          "pv": "13...O-O 14. Bxe5 dxe5 15. Re1 Bf6 16. Nc3"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "02fd75e52567d19ede2294032912f3eb7aed19a00ef89d74c4e1c7efd167e202",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Bg3",
+          "score": 69,
+          "pv": "14. Bg3 Nc7 15. Bf5 Ne6 16. Be5 Bxf5 17. Qxf5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Bg3",
+          "score": 66,
+          "pv": "14. Bg3 Nc7 15. Bf5 Ne6 16. Be5 Bxf5 17. Qxf5"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "07f721c1009ce061a12dec12133cd05f44960ee9e0ae9da34dced2ce63c085db",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qc5",
+          "score": 44,
+          "pv": "19...Qc5 20. Rd1 Na5 21. Rf1 Nb3 22. h3"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qc5",
+          "score": 75,
+          "pv": "19...Qc5 20. Rd1 Qe3+ 21. Qe2 Rxd3 22. Rxd3 Rb1+ 23. Rd1"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "016488d1b9f44f73d4ab313a9da1ac1a2e3d172feb22d77bea9811215f560b59",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Bf3",
+          "score": 17,
+          "pv": "24. Bf3 e5 25. d5 Qb6 26. Re3 Rcd8 27. Rde1"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Bf3",
+          "score": 28,
+          "pv": "24. Bf3 e5 25. Ra1 Rfe8 26. dxe5 Bxe5 27. Ra7"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "03fb676f83c1a1022db7593c34ed234380b742f341f8ebfa22b1fffd6e3876ad",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "O-O",
+          "score": -50,
+          "pv": "9...O-O 10. Bf4 d5 11. Rc1 Qb6 12. Na4 Qd8"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "O-O",
+          "score": -57,
+          "pv": "9...O-O 10. d5 Nxd5 11. Nxd5 exd5 12. Qxd5"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "01b2f1c391e1a5af0fcc23e82233aa3f996dfe05de81af3882c4192f0560d7bb",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Bg6",
+          "score": -31,
+          "pv": "10...Bg6 11. Nxe5 dxe4 12. dxe4 Bxe4 13. Nd2 Bd5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Bg6",
+          "score": -52,
+          "pv": "10...Bg6 11. Nxe5 dxe4 12. Bb2 f6 13. Nxg6 hxg6 14. dxe4"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "0afc4e9816f02782abb57de5f7a9de8e8cf123771958e8025726c3450fc2241a",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Rad1",
+          "score": -9,
+          "pv": "17. Rad1 Ne5 18. b4 Nxd3 19. Qxd3"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "b4",
+          "score": -40,
+          "pv": "17. b4 Ne5 18. Bb5 a6 19. Be2"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120041,
+          "depth": 14,
+          "choice": "Rad1",
+          "score": -70,
+          "pv": "17. Rad1 Bxa3"
+        },
+        {
+          "requested": 120000,
+          "used": 120038,
+          "depth": 19,
+          "choice": "b4",
+          "score": -14,
+          "pv": "17. b4 Bh4 18. Re2 Bf6 19. Qb3 Ne5 20. Rd1 Qe7"
+        }
+      ]
+    },
+    {
+      "key": "09e219a55f9585a5e2864dcd0e715d315319712374bf52725dce7f86cb759274",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "c5",
+          "score": -30,
+          "pv": "38...c5 39. Nc2 Be5 40. Rb1 Rb8 41. Ne3"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Be5",
+          "score": -39,
+          "pv": "38...Be5 39. Nb3 Bd6 40. Re1 Bb4 41. Re5"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120150,
+          "depth": 16,
+          "choice": "Be5",
+          "score": -20,
+          "pv": "38...Be5 39. Nb3 Bd6 40. Nd2 Bb4 41. Ne4 Bxa5 42. Kf3"
+        },
+        {
+          "requested": 120000,
+          "used": 120085,
+          "depth": 15,
+          "choice": "c5",
+          "score": -55,
+          "pv": "38...c5 39. Ne2"
+        }
+      ]
+    },
+    {
+      "key": "03370b3908d5a8599498752dfa5fc6bf1f5ab43f5ce6ee02e92baaa681db1e5a",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Kg7",
+          "score": 67,
+          "pv": "27...Kg7 28. Kf1 Rc2 29. Be3 Ne6 30. c4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "a5",
+          "score": 49,
+          "pv": "27...a5 28. Kf1 Rc2 29. Be5 Rh2 30. Bd4"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120053,
+          "depth": 20,
+          "choice": "Kg7",
+          "score": 0,
+          "pv": "27...Kg7 28. h4 Ra2 29. Bd6 b6 30. g4 Rxa3 31. g5"
+        },
+        {
+          "requested": 120000,
+          "used": 120069,
+          "depth": 20,
+          "choice": "a5",
+          "score": 0,
+          "pv": "27...a5 28. h4 Kg7 29. Rd6 Ne6 30. Bd2 Kf8 31. c4"
+        }
+      ]
+    },
+    {
+      "key": "015ef690d6f588d01415c192233481a469513c94937b1a6a6f8d70c2d967b2b7",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Na5",
+          "score": 83,
+          "pv": "34. Na5 Be2 35. Nxc6 Bxd1 36. Rxd1 Rc8 37. Ne4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Na5",
+          "score": 108,
+          "pv": "34. Na5 Be2 35. Nxc6 Bxd1 36. Rxd1 Rc8 37. Ne4"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "0124eab2f009cfe17d85a1d2079829a056ceb5f680a607e0f5b585578d12ffc5",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Ne5",
+          "score": -47,
+          "pv": "17. Ne5 Nxe5 18. dxe5 Nd7 19. Qb5 Bxe5 20. Bxb6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Ne5",
+          "score": -76,
+          "pv": "17. Ne5 O-O-O 18. Qc2 Nxe5 19. dxe5 Nd7 20. Bb5 Bxe5"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "0249015c46ecf213b1048e171983e08284291eac185bf19bb41aafac2ee55c19",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Qh2",
+          "score": -10,
+          "pv": "28...Qh2 29. Qb7 Rf8 30. Nxc6 Rc8"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 4,
+          "choice": "Ra8",
+          "score": -19,
+          "pv": "28...Ra8 29. Qb6 Rab8 30. Qxa5"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120151,
+          "depth": 14,
+          "choice": "Qh2",
+          "score": 244,
+          "pv": "28...Qh2 29. Nf3"
+        },
+        {
+          "requested": 120000,
+          "used": 120024,
+          "depth": 15,
+          "choice": "Ra8",
+          "score": 128,
+          "pv": "28...Ra8 29. Qb6"
+        }
+      ]
+    },
+    {
+      "key": "05bd62362981a01658e91469937c61e5bf08739d51c468805dc69afa414edfe0",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Nxd3",
+          "score": 165,
+          "pv": "24...Nxd3 25. Bxd3 Qxd3 26. Qe7 Rf8"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Nxd3",
+          "score": 178,
+          "pv": "24...Nxd3 25. Bxd3 Qxd3 26. Qe7 Rf8"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "08f362b8fec9278ea91a358f1324c5734e9f217b6fef589e3b7d631d6cc6c254",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qxb2",
+          "score": -33,
+          "pv": "18...Qxb2 19. Bxd8 Rxd8 20. e5 Bc7 21. Rxd8+ Bxd8"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qxb2",
+          "score": -15,
+          "pv": "18...Qxb2 19. Bxd8 Rxd8 20. e5 Bc7 21. Rxd8+ Bxd8"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "003c5e3e36b1d18c09ddc21e96ccb15111fe749fbdaa56af62a4e8942ef9a2ee",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rf7",
+          "score": -34,
+          "pv": "26...Rf7 27. Bb4 e4 28. Rf1 Ne5 29. Bc3"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rf7",
+          "score": -24,
+          "pv": "26...Rf7 27. O-O Nxc5 28. Bxe5 Nfe4 29. Nxe4 Nxe4"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "0032bf9c53fa66a37cb6d75d5640f402f10bf4aa66fc2c332d745f75b6f2e246",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Nf6",
+          "score": -11,
+          "pv": "19...Nf6 20. Bd5 Nxd5 21. Qxd5 exd4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Nf6",
+          "score": -42,
+          "pv": "19...Nf6 20. Bb3 Qg5 21. g3 exd4 22. cxd4 Nxb4"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "1502416ac6a5ca542aaa3b968cd94d0acf5d60e7b44497b0e1f274fc58b11a23",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Be2",
+          "score": 27,
+          "pv": "22...Be2 23. Rd7 Bc5 24. Rxc5 Raxd8 25. Rcd5 Rxd7 26. Rxd7"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Be2",
+          "score": 20,
+          "pv": "22...Be2 23. Rdd5 Bc5 24. Rxc5 Raxd8 25. Ra5+ Kb6 26. Kf2"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "003209fb8b342c5c7e6ff6ae70d0057a29248af13ca77685e73871f3998fe882",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qe7",
+          "score": 65,
+          "pv": "10...Qe7 11. Qe2 Ba6 12. Qe3 Bb5 13. Nc3"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qe7",
+          "score": 64,
+          "pv": "10...Qe7 11. f4 f6 12. Nc3 fxe5 13. fxe5 Qxe5+ 14. Be2"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "1439793246f7befed37d79061bbdb04cb07d75ac1bd267c19e3a2a5e38749e60",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qf5",
+          "score": -45,
+          "pv": "19...Qf5 20. Qxf5 Rxf5 21. Kh2 a6 22. b4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qf5",
+          "score": -49,
+          "pv": "19...Qf5 20. Qxf5 Rxf5 21. Kh2 a5 22. g4"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "07eaa8d718937d6ed00e78fb35f27eb90d20be18c9bfdc472ced65e24f47216c",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nd4",
+          "score": -74,
+          "pv": "17. Nd4 Be4 18. f3 Bg6 19. e6 O-O"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bb6",
+          "score": -93,
+          "pv": "17. Bb6 Rc8 18. Rhf1 Rf8 19. Kb1 Be4"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120059,
+          "depth": 15,
+          "choice": "Bb6",
+          "score": -197,
+          "pv": "17. Bb6 Be6"
+        },
+        {
+          "requested": 120000,
+          "used": 120084,
+          "depth": 15,
+          "choice": "Nd4",
+          "score": -185,
+          "pv": "17. Nd4 Bd7"
+        }
+      ]
+    },
+    {
+      "key": "0d0dd6f363d780f1d63aed97a0da62f8e5ad3c3f7a4de4416f3f79bd16fa6927",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Kh6",
+          "score": 210,
+          "pv": "44...Kh6 45. Rc6 Kg5 46. Rxd6 Bxg4+ 47. Kg3"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Rg1",
+          "score": 221,
+          "pv": "44...Rg1 45. Be6 Kg6 46. Rd7 Rh1+ 47. Kg3"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120097,
+          "depth": 17,
+          "choice": "Kh6",
+          "score": 420,
+          "pv": "44...Kh6 45. Kh4"
+        },
+        {
+          "requested": 120000,
+          "used": 120089,
+          "depth": 16,
+          "choice": "Rg1",
+          "score": 394,
+          "pv": "44...Rg1 45. Be6 e4 46. Re7 Kg6 47. Bf5+ Kg5 48. Bxe4"
+        }
+      ]
+    },
+    {
+      "key": "0391668a8a6855d7de924afa3a9d0dba0cbcd2e75491f0ed74f08d35ed9ade1f",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Qb4",
+          "score": -28,
+          "pv": "15. Qb4 Rac8 16. Bf4 a5 17. Bxc7 axb4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bxf6",
+          "score": -22,
+          "pv": "15. Bxf6 exf6 16. Nd4 Rad8 17. Nxe6 fxe6"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120123,
+          "depth": 17,
+          "choice": "Bxf6",
+          "score": -49,
+          "pv": "15. Bxf6 Bxf6 16. Nd4 Qxc5 17. Nxe6 fxe6 18. g3 e5"
+        },
+        {
+          "requested": 120000,
+          "used": 120133,
+          "depth": 17,
+          "choice": "Qb4",
+          "score": -38,
+          "pv": "15. Qb4 a5"
+        }
+      ]
+    },
+    {
+      "key": "17dae9d16b8216b21258c3bc17f2a1afd3b5385be389558ec62e50154dce6a5a",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Bb2",
+          "score": 26,
+          "pv": "10. Bb2 Nc6 11. e5 Nd5 12. O-O cxd4 13. Bxd4 Nxd4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "e5",
+          "score": 18,
+          "pv": "10. e5 Nfd7 11. O-O Nc6 12. dxc5 Ndxe5"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120071,
+          "depth": 15,
+          "choice": "Bb2",
+          "score": -47,
+          "pv": "10. Bb2 Nc6"
+        },
+        {
+          "requested": 120000,
+          "used": 120112,
+          "depth": 16,
+          "choice": "e5",
+          "score": -26,
+          "pv": "10. e5 Nfd7 11. Nc4 cxd4 12. Nxd4 Nc5 13. Be2 Nc6"
+        }
+      ]
+    },
+    {
+      "key": "0d912c54f330a76da85f0cd8479e162e5c7cd208e6a501533a7952125ef9bef4",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nf6",
+          "score": 23,
+          "pv": "20...Nf6 21. Nxf6+ Bxf6 22. c3 Rfd8 23. Rxd8+ Rxd8 24. Rd1"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nf6",
+          "score": 30,
+          "pv": "20...Nf6 21. Nxf6+ Bxf6 22. c3 Rfd8 23. Qc2 g6"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "0165c5274cb0de8c8a91a120f05130214fc53b287ee030f90c6239b1ee576c13",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Nxe5",
+          "score": 88,
+          "pv": "13...Nxe5 14. Bxe5 c3 15. Qd1 Qxh4 16. Bg3 Qh6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Nxe5",
+          "score": 90,
+          "pv": "13...Nxe5 14. Bxe5 c3 15. Qd1 Qxh4 16. Bg3 Qh6"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "1c13565013578748224fca7b310486bc18c90cabd1535cca6fe5923fb46377e4",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "h3",
+          "score": -3,
+          "pv": "10. h3 Bf5 11. Nd4 O-O 12. Nxf5 exf5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "h3",
+          "score": -17,
+          "pv": "10. h3 Bh5 11. g4 Bg6 12. Bg2 O-O 13. O-O"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "13fd4cc7dd87e63bf0f22eefb4ef0ead3bc1902cf15dcbc96a645678945cbdbe",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nf3",
+          "score": -14,
+          "pv": "10. Nf3 Na6 11. Ng5 d5 12. cxd5 cxd5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nf3",
+          "score": -9,
+          "pv": "10. Nf3 Rf8 11. Rd1 Nbd7 12. Bf4 Rd8"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "00911edcf28d0d6cce83c06a0eac1a0a9f8a5d24ab5eb316e48a4cb30ec2dab6",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Nbd2",
+          "score": 34,
+          "pv": "12. Nbd2 Nxg3 13. hxg3 d6 14. Bb5+ Bd7 15. Bxd7+ Kxd7"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Nbd2",
+          "score": 43,
+          "pv": "12. Nbd2 Nxg3 13. hxg3 d6 14. e4 Nb4 15. Rc1"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "0889e407f31c64790ac48a1680661d9f08c0215ccefdd53cc7ba33ec95d74dfa",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Qb6",
+          "score": 29,
+          "pv": "14...Qb6 15. Nd5 Nxd5 16. exd5 Bf5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qb6",
+          "score": 15,
+          "pv": "14...Qb6 15. b4 cxb4 16. Bxf6 bxc3 17. Bxc3 Bxc3 18. bxc3"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "17f5257d532c6bb86a649a013102c934a286a5c6885ebaeef8b3c494ae0bf24e",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "O-O",
+          "score": 82,
+          "pv": "18. O-O Rc3 19. Bxf6 Qxf6 20. Qb5+ Ke7 21. Qa4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Bxf6",
+          "score": 83,
+          "pv": "18. Bxf6 gxf6 19. Qd3 O-O 20. O-O"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120007,
+          "depth": 15,
+          "choice": "Bxf6",
+          "score": 62,
+          "pv": "18. Bxf6 gxf6"
+        },
+        {
+          "requested": 120000,
+          "used": 120089,
+          "depth": 17,
+          "choice": "O-O",
+          "score": 91,
+          "pv": "18. O-O O-O"
+        }
+      ]
+    },
+    {
+      "key": "1a756bc52dd960676cd9de99a6a70882f712a1252518072d948448075a7bfaca",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "e5",
+          "score": 8,
+          "pv": "28...e5 29. Nxc8 Rxc8 30. h5+ Kxh5 31. Nd6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "e5",
+          "score": -24,
+          "pv": "28...e5 29. Nxc8 Rxc8 30. h5+ Kxh5 31. Nd6"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "036a98fc4e279722eb90f12b12b8de1b6b85e052b664a816259502123cc16fd7",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Kf4",
+          "score": 187,
+          "pv": "30. Kf4 Kf8 31. Re2 Rg1 32. g3 g6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "a5",
+          "score": 147,
+          "pv": "30. a5 Kf8 31. Re5 g6 32. Kf4 Kg7"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120143,
+          "depth": 15,
+          "choice": "Kf4",
+          "score": 138,
+          "pv": "30. Kf4 Rf1"
+        },
+        {
+          "requested": 120000,
+          "used": 120121,
+          "depth": 16,
+          "choice": "a5",
+          "score": 206,
+          "pv": "30. a5 Rg1"
+        }
+      ]
+    },
+    {
+      "key": "031c7e1d0af8ae38cba4e2b79eef7a3c2b617ca599fb3275d7a06845299454ce",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nd4",
+          "score": 30,
+          "pv": "16. Nd4 Ne4 17. Qh5 c6 18. Bxe4 dxe4 19. Nxe6 fxe6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nd4",
+          "score": 38,
+          "pv": "16. Nd4 Ne4 17. Bxe4 dxe4 18. Nxe6 fxe6"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "2d63c94422fcb56699ceefa853d800af08de6737c59c8409797b1f068524cebd",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nd4",
+          "score": -4,
+          "pv": "12. Nd4 Bg6 13. f3 Nc5 14. b4 Nd7"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rc1",
+          "score": -20,
+          "pv": "12. Rc1 c5 13. Bxe4 Bxe4 14. Nd6 Bg5 15. Nxb7"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120106,
+          "depth": 16,
+          "choice": "Nd4",
+          "score": -23,
+          "pv": "12. Nd4 Bg6"
+        },
+        {
+          "requested": 120000,
+          "used": 120035,
+          "depth": 17,
+          "choice": "Rc1",
+          "score": -23,
+          "pv": "12. Rc1 c6"
+        }
+      ]
+    },
+    {
+      "key": "03e518dba4a538b60728eba50d46fadf049094ea78abd2b66c7b2f2bd2ddb337",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 8,
+          "choice": "Kf2",
+          "score": -208,
+          "pv": "27. Kf2 Rd2 28. Ke3 Rb2 29. Nf4 Rxh2 30. Nd3 Bxd3"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 8,
+          "choice": "Kf2",
+          "score": -210,
+          "pv": "27. Kf2 Rd2 28. Ke3 Ra2 29. Nf4 Rxh2 30. Nd3 Kg6"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "01dce059bbb8e6eb75093763341a733cce32876d0997fd50f9e638e6197d7398",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bd4",
+          "score": -117,
+          "pv": "19. Bd4 Rd8 20. Bc5 a6 21. h5 Rg8"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bb4",
+          "score": -132,
+          "pv": "19. Bb4 Kd7 20. h5 Rc6 21. Kf2 Rd8"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120007,
+          "depth": 17,
+          "choice": "Bb4",
+          "score": -313,
+          "pv": "19. Bb4 a5 20. Bd6 c3 21. bxc3 Rxc3 22. Rg1 Rc2"
+        },
+        {
+          "requested": 120000,
+          "used": 120043,
+          "depth": 16,
+          "choice": "Bd4",
+          "score": -395,
+          "pv": "19. Bd4 b4 20. e3 Ke7 21. Kf2 c3 22. bxc3 bxc3"
+        }
+      ]
+    },
+    {
+      "key": "0377e149e0a1966c970ce226a12ae1a9b568c9aaa793c1b00ea022963f74c34b",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "a4",
+          "score": -40,
+          "pv": "24...a4 25. Rb1 a3 26. dxc5 a2"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "a4",
+          "score": -67,
+          "pv": "24...a4 25. Ra1 a3 26. dxc5 Nxc5 27. Re1 Qxd3 28. Rxa3"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "0b3679ec71b039995dff3d067c4bc246ef1380a6c7608237bf8c6e918db254b4",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rb8",
+          "score": 0,
+          "pv": "54. Rb8 Kf5 55. Rf8+ Kg6 56. Rg8+ Kf5 57. Rf8+"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rb8",
+          "score": -14,
+          "pv": "54. Rb8 h3 55. Rg8+ Kf7 56. Rxg5 h2 57. Rg7+ Ke8"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "1aed243c2c146d6fbc234eda9cff6b74e1b910a86a30ff42ca415f3fd8569887",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Qd6",
+          "score": -292,
+          "pv": "36...Qd6 37. Qxd6 Bxd6 38. Rd7 Bc5 39. g3 Bxe3 40. Rxd5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Qb1",
+          "score": -439,
+          "pv": "36...Qb1 37. Rc7 Bb4 38. Qe5 Qg6 39. Qxd5"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120024,
+          "depth": 14,
+          "choice": "Qb1",
+          "score": -560,
+          "pv": "36...Qb1 37. Qf5+ Qxf5 38. Rxf5 Bxe3 39. Rh5+ Kg6 40. Rxh4"
+        },
+        {
+          "requested": 120000,
+          "used": 120021,
+          "depth": 24,
+          "choice": "Qd6",
+          "score": -719,
+          "pv": "36...Qd6 37. Qxd6 Bxd6 38. Kg1 d4 39. Rd7 Ba3 40. Rxd4"
+        }
+      ]
+    },
+    {
+      "key": "0d851c781d68beeb2a78600df79032cf4d44095f077969ec80403775f3bc5e9e",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "f4",
+          "score": 98,
+          "pv": "15. f4 gxf4 16. exf4 Qh4+ 17. Kf1 O-O-O 18. fxe5 Bxe5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "f4",
+          "score": 109,
+          "pv": "15. f4 gxf4 16. exf4 Qh4+ 17. Ng3 Bf3 18. fxe5 Bxd1"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "038f9170054e6b1c866c7525b30909f8fa200408047c17909e6abd1ddb93b615",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Ne5",
+          "score": 106,
+          "pv": "29. Ne5 Rxb5 30. Qxb5+ Kf8 31. Qb3 Qa5"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Ne5",
+          "score": 101,
+          "pv": "29. Ne5 Rxb5 30. Qxb5+ Kf8 31. Qb3 Ra5 32. Nd3"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "028afd3af34bb66645e120a3a1151f52a90d9cd4822609039f83458d3823c68c",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Rc1",
+          "score": -18,
+          "pv": "24. Rc1 Ra6 25. b3 Rad6 26. Re7 Rd2 27. Rxc7 Rxf2"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Rae1",
+          "score": 0,
+          "pv": "24. Rae1 Kh7 25. Kg3 Rg6+ 26. Kf3 Rf6+ 27. Kg3 Rd3+"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120119,
+          "depth": 14,
+          "choice": "Rae1",
+          "score": -29,
+          "pv": "24. Rae1 Kf8"
+        },
+        {
+          "requested": 120000,
+          "used": 120029,
+          "depth": 16,
+          "choice": "Rc1",
+          "score": -9,
+          "pv": "24. Rc1 Kf8"
+        }
+      ]
+    },
+    {
+      "key": "05d77a42d8d5d10b471b55a52c3bb19a7539cfdadd21b05a2a2ddc8c7673e8f7",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Kf3",
+          "score": -119,
+          "pv": "42. Kf3 Rb4 43. Ke3 Kf6 44. Be4"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "h4",
+          "score": -124,
+          "pv": "42. h4 Kf6 43. h5 Ke5 44. Rc6 f6"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120023,
+          "depth": 14,
+          "choice": "Kf3",
+          "score": -313,
+          "pv": "42. Kf3 c2"
+        },
+        {
+          "requested": 120000,
+          "used": 120015,
+          "depth": 17,
+          "choice": "h4",
+          "score": -19,
+          "pv": "42. h4 Kf6 43. hxg5+ hxg5 44. f4 gxf4+ 45. Kxf4 Be6+"
+        }
+      ]
+    },
+    {
+      "key": "0afb8ed8db1ac7ee29375906a4026245b7c81e372c6ae05065763400b632208e",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bd7",
+          "score": -212,
+          "pv": "25...Bd7 26. Rd1 Rxb6 27. Qxd7 Qxd7 28. Rxd7"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Bd7",
+          "score": -221,
+          "pv": "25...Bd7 26. Rd1 Rxb6 27. Qxd7 Qxd7 28. Rxd7"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "007b11e60a1ef32165c6b5f6b05ea92f704d90480036cf19a2ecca91fc035de0",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "e4",
+          "score": -35,
+          "pv": "26. e4 Qd1+ 27. Re1 Qc2 28. e5 Be7"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "e4",
+          "score": -40,
+          "pv": "26. e4 Qd3 27. Re1 e5 28. Be3 Be7"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "019e380f76ec48f8860606fa096ef16b2f73bb7bd11fe4f630196e42c03416f4",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Be5",
+          "score": 59,
+          "pv": "24...Be5 25. Ra3 Nd5 26. Qxe7 Nxe7"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nd5",
+          "score": 68,
+          "pv": "24...Nd5 25. Qxe7 Bxe7 26. Ra7 Bxb4 27. Bxb4 Nxb4"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120079,
+          "depth": 17,
+          "choice": "Be5",
+          "score": 76,
+          "pv": "24...Be5 25. Ra2"
+        },
+        {
+          "requested": 120000,
+          "used": 120017,
+          "depth": 14,
+          "choice": "Nd5",
+          "score": 228,
+          "pv": "24...Nd5 25. Qxe7"
+        }
+      ]
+    },
+    {
+      "key": "01798a9a50411f96028ec02a1745ce81b8fd083a1208efad79a068013e546524",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Rc1",
+          "score": 19,
+          "pv": "32. Rc1 Qe5 33. Qxe5 Rxe5 34. f3"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Rf3",
+          "score": 7,
+          "pv": "32. Rf3 Qe5 33. Qxe5 Rxe5 34. Nxh6+ gxh6 35. Rxf6 Rxe4"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120050,
+          "depth": 15,
+          "choice": "Rc1",
+          "score": -22,
+          "pv": "32. Rc1 h5"
+        },
+        {
+          "requested": 120000,
+          "used": 120073,
+          "depth": 16,
+          "choice": "Rf3",
+          "score": -22,
+          "pv": "32. Rf3 Qe5 33. Nxh6+ Kf8 34. Qc1 Re6 35. Ng4 Nxg4"
+        }
+      ]
+    },
+    {
+      "key": "0dae8d1a47efa1b0cd1a1c22e5ca8381150514f002ae4073eecc73bde060b177",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Nf6",
+          "score": 46,
+          "pv": "23...Nf6 24. Bb4 Bxb4 25. axb4 Rc2 26. Bd3 Rb2"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 8,
+          "choice": "Nf6",
+          "score": 51,
+          "pv": "23...Nf6 24. a4 Ne4 25. Rc1 Nxd2 26. Rxc8+ Bxc8 27. Nxd2"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "023b8e59c236e57382af904867277bc994ff302af15070c7e9d5d749c0a0165b",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nb6",
+          "score": 25,
+          "pv": "21...Nb6 22. Bf3 Ne4 23. Nxe4 dxe4 24. Bg2"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Nh5",
+          "score": 15,
+          "pv": "21...Nh5 22. e4 Nf4 23. e5 Nxg2 24. exd6"
+        }
+      ],
+      "forced": [
+        {
+          "requested": 120000,
+          "used": 120107,
+          "depth": 17,
+          "choice": "Nb6",
+          "score": 37,
+          "pv": "21...Nb6 22. e3"
+        },
+        {
+          "requested": 120000,
+          "used": 120026,
+          "depth": 17,
+          "choice": "Nh5",
+          "score": 40,
+          "pv": "21...Nh5 22. Bf3"
+        }
+      ]
+    },
+    {
+      "key": "03bd2d7d5f195952f966f12ed1818ca0f1f1453bbea06b30a9bd0252b2e87e43",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Ne7",
+          "score": -11,
+          "pv": "10...Ne7 11. dxe5 Nxe5 12. Nxe5 Bxe5 13. O-O"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "Ne7",
+          "score": -9,
+          "pv": "10...Ne7 11. dxe5 Nxe5 12. Nxe5 Bxe5 13. O-O"
+        }
+      ],
+      "forced": []
+    },
+    {
+      "key": "024e37059bb754d16076ce494e2aaac03b008d46c28e77631d3f3399bfeae6e9",
+      "choices": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Re4",
+          "score": 16,
+          "pv": "23. Re4 Ne7 24. Ne5 Bc6 25. Nxc6 Nxc6"
+        },
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Re4",
+          "score": 30,
+          "pv": "23. Re4 Qc7 24. c4 bxc4 25. Bxc4"
+        }
+      ],
+      "forced": []
+    }
+  ]
+}

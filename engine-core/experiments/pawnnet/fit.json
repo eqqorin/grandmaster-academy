@@ -1,0 +1,566 @@
+{
+  "seed": 718131,
+  "numpy": "2.3.5",
+  "chess": "1.11.2",
+  "inputs": {
+    "files": {
+      "part-0.jsonl": "e02050d0cfe279a5db8eb5e4f806c0ddad9f931327b1a9c863b16f2428c4baa0",
+      "part-1.jsonl": "06f4dfd8bd30377e67f77803553ad3ae3adfe1c83e3154a858e9cde05d0f2c7c",
+      "part-2.jsonl": "9ec73683928dd138dba2a8d6218882b3c30953333d9d0937f8fccec39ec0dd14",
+      "part-3.jsonl": "d2d2d2c8b4b2ee2af41ee4985ecad79ed5ba3c4cf48cb3d1b68a2797dc1313bc",
+      "part-4.jsonl": "9ecb3618042095ffacc7ff752dc7c72d684aae8e7c965246031929aefff65264"
+    },
+    "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "settings": {
+      "name": "Stockfish 19",
+      "settings": {
+        "Threads": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false
+      },
+      "network": "nn-1a298aa575a0.nnue",
+      "ponder": false
+    },
+    "hash_mb": 1,
+    "budget": 1200,
+    "totals": {
+      "nodes": 34210720,
+      "residual_outlier": 2405,
+      "mate_or_outside_range": 5656,
+      "noisy": 5825
+    },
+    "selected": {
+      "train": 11560,
+      "test": 1565,
+      "validation": 1479
+    },
+    "raw": 28490,
+    "source": "a08594c71b629f591bce1fed93f19a19c835963613870786bfd810655e73a735"
+  },
+  "choice": {
+    "epoch": 7,
+    "divisor": 2,
+    "mse": 6858.9885057471265
+  },
+  "sha256": "05f1e36b010b995af761e13a047babb3aa94e016036d995313050869b5136362",
+  "validation_grid": [
+    {
+      "epoch": 1,
+      "divisor": 4,
+      "mse": 7041.41784989858
+    },
+    {
+      "epoch": 1,
+      "divisor": 2,
+      "mse": 7023.14063556457
+    },
+    {
+      "epoch": 1,
+      "divisor": 1,
+      "mse": 7049.2197430696415
+    },
+    {
+      "epoch": 2,
+      "divisor": 4,
+      "mse": 7026.924273157539
+    },
+    {
+      "epoch": 2,
+      "divisor": 2,
+      "mse": 7005.549019607844
+    },
+    {
+      "epoch": 2,
+      "divisor": 1,
+      "mse": 7051.106828938472
+    },
+    {
+      "epoch": 3,
+      "divisor": 4,
+      "mse": 7010.152129817444
+    },
+    {
+      "epoch": 3,
+      "divisor": 2,
+      "mse": 6979.594320486815
+    },
+    {
+      "epoch": 3,
+      "divisor": 1,
+      "mse": 7022.473292765382
+    },
+    {
+      "epoch": 4,
+      "divisor": 4,
+      "mse": 6989.190669371197
+    },
+    {
+      "epoch": 4,
+      "divisor": 2,
+      "mse": 6973.087221095335
+    },
+    {
+      "epoch": 4,
+      "divisor": 1,
+      "mse": 7134.1737660581475
+    },
+    {
+      "epoch": 5,
+      "divisor": 4,
+      "mse": 6945.652467883705
+    },
+    {
+      "epoch": 5,
+      "divisor": 2,
+      "mse": 6871.685598377282
+    },
+    {
+      "epoch": 5,
+      "divisor": 1,
+      "mse": 6917.384719405003
+    },
+    {
+      "epoch": 6,
+      "divisor": 4,
+      "mse": 6950.4421906693715
+    },
+    {
+      "epoch": 6,
+      "divisor": 2,
+      "mse": 6908.535496957404
+    },
+    {
+      "epoch": 6,
+      "divisor": 1,
+      "mse": 7087.227856659905
+    },
+    {
+      "epoch": 7,
+      "divisor": 4,
+      "mse": 6921.862745098039
+    },
+    {
+      "epoch": 7,
+      "divisor": 2,
+      "mse": 6858.9885057471265
+    },
+    {
+      "epoch": 7,
+      "divisor": 1,
+      "mse": 7010.4374577417175
+    },
+    {
+      "epoch": 8,
+      "divisor": 4,
+      "mse": 6940.3914807302235
+    },
+    {
+      "epoch": 8,
+      "divisor": 2,
+      "mse": 6925.4144692359705
+    },
+    {
+      "epoch": 8,
+      "divisor": 1,
+      "mse": 7193.230561189993
+    },
+    {
+      "epoch": 9,
+      "divisor": 4,
+      "mse": 6946.8079783637595
+    },
+    {
+      "epoch": 9,
+      "divisor": 2,
+      "mse": 6941.674780256931
+    },
+    {
+      "epoch": 9,
+      "divisor": 1,
+      "mse": 7230.959432048681
+    },
+    {
+      "epoch": 10,
+      "divisor": 4,
+      "mse": 6969.710615280595
+    },
+    {
+      "epoch": 10,
+      "divisor": 2,
+      "mse": 7020.045977011494
+    },
+    {
+      "epoch": 10,
+      "divisor": 1,
+      "mse": 7430.3495605138605
+    },
+    {
+      "epoch": 11,
+      "divisor": 4,
+      "mse": 6941.338066260987
+    },
+    {
+      "epoch": 11,
+      "divisor": 2,
+      "mse": 6958.114942528736
+    },
+    {
+      "epoch": 11,
+      "divisor": 1,
+      "mse": 7295.662609871535
+    },
+    {
+      "epoch": 12,
+      "divisor": 4,
+      "mse": 6963.651791751183
+    },
+    {
+      "epoch": 12,
+      "divisor": 2,
+      "mse": 7023.273833671399
+    },
+    {
+      "epoch": 12,
+      "divisor": 1,
+      "mse": 7423.243407707911
+    },
+    {
+      "epoch": 13,
+      "divisor": 4,
+      "mse": 6971.649763353617
+    },
+    {
+      "epoch": 13,
+      "divisor": 2,
+      "mse": 7047.968897903989
+    },
+    {
+      "epoch": 13,
+      "divisor": 1,
+      "mse": 7489.901284651792
+    },
+    {
+      "epoch": 14,
+      "divisor": 4,
+      "mse": 6957.1690331304935
+    },
+    {
+      "epoch": 14,
+      "divisor": 2,
+      "mse": 7032.80459770115
+    },
+    {
+      "epoch": 14,
+      "divisor": 1,
+      "mse": 7485.872210953346
+    },
+    {
+      "epoch": 15,
+      "divisor": 4,
+      "mse": 6989.305611899932
+    },
+    {
+      "epoch": 15,
+      "divisor": 2,
+      "mse": 7125.430696416498
+    },
+    {
+      "epoch": 15,
+      "divisor": 1,
+      "mse": 7666.439486139283
+    },
+    {
+      "epoch": 16,
+      "divisor": 4,
+      "mse": 6982.270453008789
+    },
+    {
+      "epoch": 16,
+      "divisor": 2,
+      "mse": 7103.294793779581
+    },
+    {
+      "epoch": 16,
+      "divisor": 1,
+      "mse": 7628.245436105477
+    },
+    {
+      "epoch": 17,
+      "divisor": 4,
+      "mse": 6938.292765382015
+    },
+    {
+      "epoch": 17,
+      "divisor": 2,
+      "mse": 7020.274509803921
+    },
+    {
+      "epoch": 17,
+      "divisor": 1,
+      "mse": 7489.88032454361
+    },
+    {
+      "epoch": 18,
+      "divisor": 4,
+      "mse": 7005.62677484787
+    },
+    {
+      "epoch": 18,
+      "divisor": 2,
+      "mse": 7175.903313049358
+    },
+    {
+      "epoch": 18,
+      "divisor": 1,
+      "mse": 7771.523326572008
+    },
+    {
+      "epoch": 19,
+      "divisor": 4,
+      "mse": 7029.675456389452
+    },
+    {
+      "epoch": 19,
+      "divisor": 2,
+      "mse": 7256.914131169709
+    },
+    {
+      "epoch": 19,
+      "divisor": 1,
+      "mse": 7952.500338066261
+    },
+    {
+      "epoch": 20,
+      "divisor": 4,
+      "mse": 7042.098715348208
+    },
+    {
+      "epoch": 20,
+      "divisor": 2,
+      "mse": 7252.555780933063
+    },
+    {
+      "epoch": 20,
+      "divisor": 1,
+      "mse": 7934.589587559161
+    },
+    {
+      "epoch": 21,
+      "divisor": 4,
+      "mse": 7016.077755240027
+    },
+    {
+      "epoch": 21,
+      "divisor": 2,
+      "mse": 7223.083840432725
+    },
+    {
+      "epoch": 21,
+      "divisor": 1,
+      "mse": 7848.847194050034
+    },
+    {
+      "epoch": 22,
+      "divisor": 4,
+      "mse": 7048.421906693712
+    },
+    {
+      "epoch": 22,
+      "divisor": 2,
+      "mse": 7285.252873563219
+    },
+    {
+      "epoch": 22,
+      "divisor": 1,
+      "mse": 7999.358350236646
+    },
+    {
+      "epoch": 23,
+      "divisor": 4,
+      "mse": 7046.498309668695
+    },
+    {
+      "epoch": 23,
+      "divisor": 2,
+      "mse": 7289.039891818797
+    },
+    {
+      "epoch": 23,
+      "divisor": 1,
+      "mse": 7988.578093306288
+    },
+    {
+      "epoch": 24,
+      "divisor": 4,
+      "mse": 7044.073698444895
+    },
+    {
+      "epoch": 24,
+      "divisor": 2,
+      "mse": 7300.150101419878
+    },
+    {
+      "epoch": 24,
+      "divisor": 1,
+      "mse": 8088.9837728194725
+    },
+    {
+      "epoch": 25,
+      "divisor": 4,
+      "mse": 7042.24678837052
+    },
+    {
+      "epoch": 25,
+      "divisor": 2,
+      "mse": 7288.929682217715
+    },
+    {
+      "epoch": 25,
+      "divisor": 1,
+      "mse": 8005.586883029074
+    },
+    {
+      "epoch": 26,
+      "divisor": 4,
+      "mse": 7059.276538201488
+    },
+    {
+      "epoch": 26,
+      "divisor": 2,
+      "mse": 7328.0067613252195
+    },
+    {
+      "epoch": 26,
+      "divisor": 1,
+      "mse": 8056.15415821501
+    },
+    {
+      "epoch": 27,
+      "divisor": 4,
+      "mse": 7065.06490872211
+    },
+    {
+      "epoch": 27,
+      "divisor": 2,
+      "mse": 7338.169709263016
+    },
+    {
+      "epoch": 27,
+      "divisor": 1,
+      "mse": 8051.432048681541
+    },
+    {
+      "epoch": 28,
+      "divisor": 4,
+      "mse": 7054.228532792427
+    },
+    {
+      "epoch": 28,
+      "divisor": 2,
+      "mse": 7327.346855983773
+    },
+    {
+      "epoch": 28,
+      "divisor": 1,
+      "mse": 8054.2014874915485
+    },
+    {
+      "epoch": 29,
+      "divisor": 4,
+      "mse": 7083.555780933063
+    },
+    {
+      "epoch": 29,
+      "divisor": 2,
+      "mse": 7396.8911426639625
+    },
+    {
+      "epoch": 29,
+      "divisor": 1,
+      "mse": 8207.96213657877
+    },
+    {
+      "epoch": 30,
+      "divisor": 4,
+      "mse": 7068.453008789723
+    },
+    {
+      "epoch": 30,
+      "divisor": 2,
+      "mse": 7369.10277214334
+    },
+    {
+      "epoch": 30,
+      "divisor": 1,
+      "mse": 8161.102096010818
+    },
+    {
+      "epoch": 31,
+      "divisor": 4,
+      "mse": 7047.0392156862745
+    },
+    {
+      "epoch": 31,
+      "divisor": 2,
+      "mse": 7327.047329276538
+    },
+    {
+      "epoch": 31,
+      "divisor": 1,
+      "mse": 8042.74983096687
+    },
+    {
+      "epoch": 32,
+      "divisor": 4,
+      "mse": 7080.540229885058
+    },
+    {
+      "epoch": 32,
+      "divisor": 2,
+      "mse": 7399.751183231913
+    },
+    {
+      "epoch": 32,
+      "divisor": 1,
+      "mse": 8139.916835699797
+    }
+  ],
+  "validation": {
+    "openings": 68,
+    "samples": 1479,
+    "parent": {
+      "mae": 67.12981744421907,
+      "rmse": 84.10014073353025
+    },
+    "trial": {
+      "mae": 65.92832995267072,
+      "rmse": 82.81901053349482
+    },
+    "mean_abs_cp_change": 10.582150101419879,
+    "capped": 0,
+    "mse_difference": -213.84516565246787,
+    "bootstrap95": [
+      -363.79747008436345,
+      -72.34968880723575
+    ]
+  },
+  "test": {
+    "openings": 82,
+    "samples": 1565,
+    "parent": {
+      "mae": 68.65686900958467,
+      "rmse": 86.01459122819428
+    },
+    "trial": {
+      "mae": 67.78338658146964,
+      "rmse": 85.51318863958883
+    },
+    "mean_abs_cp_change": 10.16038338658147,
+    "capped": 0,
+    "mse_difference": -86.00447284345049,
+    "bootstrap95": [
+      -276.2360915929457,
+      98.02340954672569
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "item": {
+    "rd": 110,
+    "ply": 40,
+    "fen": "2r2rk1/p4ppp/2b1pn2/1p6/3P4/3B1N1P/PqN2PP1/2RQ1RK1 b - - 1 20",
+    "targets": [
+      "Qxa2"
+    ],
+    "trial": "Bxf3",
+    "parent": "Be4",
+    "points": 0
+  },
+  "binary": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "free": {
+    "requested": 2400000,
+    "used": 2400141,
+    "depth": 22,
+    "choice": "Nd5",
+    "score": -507,
+    "pv": "20...Nd5 21. Ne5 Ba8 22. Qg4 a5 23. Kh2 Qxa2 24. Ra1"
+  },
+  "forced": [
+    {
+      "requested": 2400000,
+      "used": 2400173,
+      "depth": 21,
+      "choice": "Be4",
+      "score": -479,
+      "pv": "20...Be4 21. Rb1 Qxb1 22. Qxb1 Bxd3 23. Nfe1 Be2 24. Ne3"
+    },
+    {
+      "requested": 2400000,
+      "used": 2400568,
+      "depth": 22,
+      "choice": "Bxf3",
+      "score": -537,
+      "pv": "20...Bxf3 21. Qxf3 a6 22. a4 bxa4 23. Rb1 Qc3 24. Rb4"
+    },
+    {
+      "requested": 2400000,
+      "used": 2400275,
+      "depth": 21,
+      "choice": "Nd5",
+      "score": -471,
+      "pv": "20...Nd5 21. Ne5 Ba8 22. Qg4 a6 23. a3 Rc7 24. Qg3"
+    },
+    {
+      "requested": 2400000,
+      "used": 2400564,
+      "depth": 21,
+      "choice": "Qxa2",
+      "score": -591,
+      "pv": "20...Qxa2 21. Nb4 Bxf3 22. Qxf3 Qb2 23. Rxc8 Rxc8 24. Nc6"
+    }
+  ]
+}

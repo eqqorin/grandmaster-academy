@@ -1,0 +1,24 @@
+{
+  "race-external": {
+    "pgn": "69bd75f11b5e0463eb1e3e5a03b2247d7876e4cfac6d217ae900a8d477495eaf",
+    "games": 16,
+    "plies": 1592,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "race-default": {
+    "pgn": "0e4da56ca644b080d8c375254133fb13eb5c0b0e44d908a156acb740f9285c8d",
+    "games": 48,
+    "plies": 6757,
+    "totals": [
+      22,
+      5,
+      21
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

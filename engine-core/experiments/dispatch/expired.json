@@ -1,0 +1,89 @@
+{
+  "manifest": "4367f3f43b7377d995a51c352b58f8c5878a8ab8abf6e41ccd5a999d606c6b37",
+  "budget": "05a63e235ee7022041f15f9b60787868d4fa83d47f5bfd0eb5456213e77e4981",
+  "engine": "d0748d289f6cc82f0209f184ec4b7535dcf4f3a5c29e6b15f532c4b46f9b1974",
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "rows": [
+    {
+      "item": {
+        "round": 1,
+        "ply": 91,
+        "nodes": 0,
+        "depth": 0,
+        "elapsed_ms": 377.7,
+        "fen": "2r3k1/p5pp/R3p3/1P1qPp2/3r4/2p2NPP/2Q2PK1/8 w - - 0 46",
+        "played": "Rxa7"
+      },
+      "first": "g4",
+      "expired": "Rxa7",
+      "trial": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Rd6",
+          "score": -290,
+          "pv": "46. Rd6 Qe4 47. Qxe4 Rxe4 48. Rc6 Rxc6 49. bxc6"
+        },
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 11,
+          "choice": "Rd6",
+          "score": -361,
+          "pv": "46. Rd6 Qe4 47. Qc1 Rd3 48. Rxd3 Qxd3 49. Qa3 Qxb5"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 12,
+          "choice": "Rd6",
+          "score": -420,
+          "pv": "46. Rd6 Qe4 47. Qc1 Rd3 48. Rxd3 Qxd3 49. Qa3 Qxb5"
+        }
+      ],
+      "free": {
+        "requested": 240000,
+        "used": 240055,
+        "depth": 18,
+        "choice": "Rxe6",
+        "score": -678,
+        "pv": "46. Rxe6 Rd3 47. Rd6 Qxf3+ 48. Kg1 Rxd6 49. exd6 Kh8"
+      },
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240053,
+          "depth": 18,
+          "choice": "Rd6",
+          "score": -746,
+          "pv": "46. Rd6 Qe4 47. Qa2 Rxd6 48. exd6 c2 49. d7 Rd8"
+        },
+        {
+          "requested": 240000,
+          "used": 240093,
+          "depth": 21,
+          "choice": "Rxa7",
+          "score": -933,
+          "pv": "46. Rxa7 Rd3 47. Kh2 Qxf3 48. Qxd3 Qxf2+ 49. Kh1 Qxa7"
+        },
+        {
+          "requested": 240000,
+          "used": 240068,
+          "depth": 22,
+          "choice": "Rxe6",
+          "score": -861,
+          "pv": "46. Rxe6 Rd3"
+        },
+        {
+          "requested": 240000,
+          "used": 240235,
+          "depth": 22,
+          "choice": "g4",
+          "score": -1304,
+          "pv": "46. g4 fxg4 47. Qe2 c2 48. Ra3 c1=Q 49. Re3 Rf8"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "builds": {
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd": {
+      "games": 792,
+      "wins": 0,
+      "draws": 2,
+      "losses": 790
+    },
+    "154ad263a8855d3022bbfc545d2fd74e92b2c4a6338ac88684b0887b57005c88": {
+      "games": 32,
+      "wins": 0,
+      "draws": 1,
+      "losses": 31
+    }
+  },
+  "archive": {
+    "games": 824,
+    "wins": 0,
+    "draws": 3,
+    "losses": 821
+  },
+  "prior": "78e7ba5b2bd43ea59fd607d11a5959eb17722aa228226a337e359933e95fa1d2",
+  "plan": "46a0713665759e2b8a535318f6c5e91e82b8d66fdc4f7eb3fbcf8b3e91514658",
+  "current": "c3522e818aa02819a0c0997f48ba4ff8a042a12c5ad0ab38c71ed604f8e8d193",
+  "next_offset": 64,
+  "search_reliability_passed": true,
+  "failures": [],
+  "release": false
+}

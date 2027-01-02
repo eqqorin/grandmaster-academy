@@ -1,0 +1,35 @@
+{
+  "escape-external": {
+    "pgn": "c471e04b754e5f931bce7589f5eaeaf03f1dff884065e57ceb6217310fae1282",
+    "games": 32,
+    "plies": 3542,
+    "totals": [
+      32,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "escape-default": {
+    "pgn": "edaba0e1d4ba40e13ec3d4ccaf022f5df80c244e83174830800fe05ef9ece36b",
+    "games": 40,
+    "plies": 6040,
+    "totals": [
+      12,
+      10,
+      18
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "escape-parent": {
+    "pgn": "73122560e93dd6216a80f1be8db40910e1cfba86d8f044743e5bb1de7d7c4c23",
+    "games": 40,
+    "plies": 5915,
+    "totals": [
+      10,
+      15,
+      15
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

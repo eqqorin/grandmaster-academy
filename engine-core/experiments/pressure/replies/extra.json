@@ -1,0 +1,71 @@
+{
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "searches": "46b038e0c1d44deec8753cacbbbfb1643129fdf21fe486f5241462c32ef62228",
+  "lines": [
+    {
+      "start": 31,
+      "turn": 34,
+      "round": 1,
+      "search": {
+        "requested": 1200000,
+        "used": 1200348,
+        "depth": 22,
+        "choice": "c4",
+        "score": 370,
+        "pv": "17...c4 18. f3 exf3 19. Bxf3 b6 20. d4 cxd3 21. c4"
+      }
+    },
+    {
+      "start": 40,
+      "turn": 43,
+      "round": 5,
+      "search": {
+        "requested": 1200000,
+        "used": 1200213,
+        "depth": 21,
+        "choice": "Qd4",
+        "score": 43,
+        "pv": "22. Qd4 b6 23. g5 Nd7 24. Qg4 f6 25. f4 Rf8"
+      }
+    },
+    {
+      "start": 40,
+      "turn": 43,
+      "round": 5,
+      "search": {
+        "requested": 1200000,
+        "used": 1200341,
+        "depth": 23,
+        "choice": "Rc1",
+        "score": 24,
+        "pv": "22. Rc1 Nd7"
+      }
+    },
+    {
+      "start": 40,
+      "turn": 47,
+      "round": 5,
+      "search": {
+        "requested": 1200000,
+        "used": 1200329,
+        "depth": 23,
+        "choice": "Qf5",
+        "score": 44,
+        "pv": "24. Qf5 f6 25. g6 Ne5 26. Qxc8+ Kxc8 27. f4 Rh8"
+      }
+    },
+    {
+      "start": 40,
+      "turn": 47,
+      "round": 5,
+      "search": {
+        "requested": 1200000,
+        "used": 1200490,
+        "depth": 21,
+        "choice": "Rh7",
+        "score": -33,
+        "pv": "24. Rh7 Rh8 25. Kc2 Nc5 26. Bxc5 Rxh7 27. Qxh7 dxc5"
+      }
+    }
+  ]
+}

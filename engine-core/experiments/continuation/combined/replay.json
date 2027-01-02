@@ -1,0 +1,68 @@
+{
+  "context-external": {
+    "pgn": "1c271f3a0c1b06d3aab539391b2c110faca4a7f46e47db07ded6ea08188df70f",
+    "games": 16,
+    "plies": 1848,
+    "totals": [
+      15,
+      1,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "context-default": {
+    "pgn": "d652099d060217bd806711796d3bea8c1e0beab11b411caad3cae1fe4e76a769",
+    "games": 48,
+    "plies": 6939,
+    "totals": [
+      11,
+      13,
+      24
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "return-external": {
+    "pgn": "edf66f2c759c108eb42cc7114bde4067cdd140b4ddeff456c485338e16aa7c1e",
+    "games": 32,
+    "plies": 3292,
+    "totals": [
+      32,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "return-default": {
+    "pgn": "5833b268e1bb93cc4a66e22e37f11a4193f8c445f64ca4dccf27186292bb13f8",
+    "games": 96,
+    "plies": 13404,
+    "totals": [
+      31,
+      30,
+      35
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "both-external": {
+    "pgn": "6a1dd607b35e1ec4ae35b7c2c00f624b27489a49479ddf1bd40f8cddda6c9287",
+    "games": 16,
+    "plies": 1600,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "both-continuation": {
+    "pgn": "4e8983595863b89705f179acc589204a0672c69e118cd11cde255c63aca73671",
+    "games": 48,
+    "plies": 7908,
+    "totals": [
+      15,
+      15,
+      18
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

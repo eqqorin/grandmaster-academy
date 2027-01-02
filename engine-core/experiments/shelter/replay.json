@@ -1,0 +1,24 @@
+{
+  "shelter-external": {
+    "pgn": "73df8bd5c1d5fa1eda774286aa6f3dfbba4f62fa5c3e85f06404fad2cb1f8709",
+    "games": 16,
+    "plies": 1714,
+    "totals": [
+      16,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "shelter-default": {
+    "pgn": "acc7fb7a20b05f2d24e9fc502531a6da6f8cca3efef068189434ea753c5721cb",
+    "games": 48,
+    "plies": 7761,
+    "totals": [
+      17,
+      10,
+      21
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

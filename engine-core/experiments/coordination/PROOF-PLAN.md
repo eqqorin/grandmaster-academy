@@ -1,0 +1,7 @@
+# Independent short mate search trial
+
+The first 32-case pilot for the white king on a6 found 19 keys in 4,000 nodes and 30 in 10,000 nodes with both builds. Develop an independent temporary copy of the unmodified control from `1964b9a` with an extra forcing search limited to 1,536 nodes per eligible root. Include all these nodes in the ordinary time and node budget. Only return a mating score after resolving every legal defense. A cutoff, a draw or a stalemate must not produce a proof.
+
+Use the same book and host as [the first plan](PLAN.md) on separate offsets. Complete both colors on every opening. After the first Stockfish trial, test this candidate against full-strength native Stockfish 19 on CPU 6, one thread each, one game at a time, 150 ms per move, offsets 108–113 inclusive. Play offsets 114–121 against the unmodified default for 8,000 nodes per move. No resignation, time wins or early stopping.
+
+Independently validate a 384-position sample of the full quiet mate family with seed 46219, one per distinct king pair and queen placement. Compare the control, combined build and mate search at 500, 4,000 and 10,000 nodes. Report identified first moves and actual mate scores separately. Count the pilot only once within the generated family. Check all 1,279 ordinary puzzles and native and browser agreement at 10,000 nodes. These trials are exploratory and do not authorize changing a default.

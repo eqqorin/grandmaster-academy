@@ -1,0 +1,73 @@
+[
+  {
+    "round": 37,
+    "ply": 112,
+    "nodes": 0,
+    "depth": 0,
+    "elapsed_ms": 605.61,
+    "fen": "8/4kp2/5R2/4p1PK/4P3/4b2P/8/8 b - - 0 56",
+    "played": "Bc1",
+    "original": "Bc1",
+    "expired": "Bc1",
+    "reproduced": true,
+    "moves": [
+      "Bd4",
+      "Bd4",
+      "Bd4"
+    ],
+    "reference": "Kf8",
+    "scores": {
+      "Bc1": -722,
+      "Bd4": -705,
+      "Kf8": -741
+    }
+  },
+  {
+    "round": 38,
+    "ply": 52,
+    "nodes": 0,
+    "depth": 0,
+    "elapsed_ms": 514.2,
+    "fen": "r4rk1/1p3ppp/p3p2P/8/4NQ2/2b3P1/Pq3PK1/1R2R3 b - - 1 26",
+    "played": "Bxe1",
+    "original": "a5",
+    "expired": "Bxe1",
+    "reproduced": true,
+    "moves": [
+      "Qa3",
+      "Be5",
+      "Be5"
+    ],
+    "reference": "Be5",
+    "scores": {
+      "Be5": -550,
+      "Bxe1": -956,
+      "Qa3": -626,
+      "a5": -842
+    }
+  },
+  {
+    "round": 44,
+    "ply": 24,
+    "nodes": 0,
+    "depth": 0,
+    "elapsed_ms": 328.09,
+    "fen": "r2q1rk1/ppp1n1bp/3p2p1/3PpbNn/2P5/P1N5/1P3PPP/R1BQKB1R b KQ - 4 12",
+    "played": "a5",
+    "original": "e4",
+    "expired": "a5",
+    "reproduced": true,
+    "moves": [
+      "Qd7",
+      "Qd7",
+      "Qd7"
+    ],
+    "reference": "Bd7",
+    "scores": {
+      "Bd7": -31,
+      "Qd7": -36,
+      "a5": -191,
+      "e4": -83
+    }
+  }
+]

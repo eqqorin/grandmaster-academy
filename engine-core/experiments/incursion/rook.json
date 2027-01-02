@@ -1,0 +1,14 @@
+{
+  "previous": "986cc26f0aee7f0cad37975742530f2a3020eec34e9622b0c78b5b4cae85e794",
+  "engine": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "fen": "r4r1k/1p2q1pp/p1n2p2/3p3b/Pb1P4/1P1B1N2/1BQ2PPP/2R2RK1 w - - 0 19",
+  "trial": "55731a20b5de0827b4853289d867a37c43bf22b9bc116c7492296fa154ca661f",
+  "extra": {
+    "requested": 2400000,
+    "used": 2400024,
+    "depth": 23,
+    "choice": "Rfd1",
+    "score": -301,
+    "pv": "19. Rfd1 Bxf3 20. gxf3 f5 21. Kh1 Qh4 22. Rg1 Bd6"
+  }
+}

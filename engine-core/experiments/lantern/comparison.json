@@ -1,0 +1,242 @@
+[
+  {
+    "game": 6,
+    "nodes": 188288,
+    "depths": [
+      9,
+      10
+    ],
+    "choices": [
+      "Qc8",
+      "b6"
+    ],
+    "reproduced": [
+      true,
+      true
+    ],
+    "fixed": [
+      "Qc8",
+      "Qc8"
+    ],
+    "cost": [
+      68727,
+      57991
+    ]
+  },
+  {
+    "game": 6,
+    "nodes": 600000,
+    "depths": [
+      11,
+      11
+    ],
+    "choices": [
+      "b6",
+      "b6"
+    ],
+    "reproduced": [
+      true,
+      true
+    ],
+    "fixed": [
+      "b6",
+      "b6"
+    ],
+    "cost": [
+      464699,
+      435056
+    ]
+  },
+  {
+    "game": 9,
+    "nodes": 95360,
+    "depths": [
+      8,
+      8
+    ],
+    "choices": [
+      "Bf4",
+      "Bf4"
+    ],
+    "reproduced": [
+      true,
+      true
+    ],
+    "fixed": [
+      "Bf4",
+      "Bf4"
+    ],
+    "cost": [
+      69242,
+      58626
+    ]
+  },
+  {
+    "game": 9,
+    "nodes": 600000,
+    "depths": [
+      11,
+      10
+    ],
+    "choices": [
+      "Rd1",
+      "Bf4"
+    ],
+    "reproduced": [
+      true,
+      true
+    ],
+    "fixed": [
+      "Rd1",
+      "Bf4"
+    ],
+    "cost": [
+      305423,
+      265400
+    ]
+  },
+  {
+    "game": 10,
+    "nodes": 47616,
+    "depths": [
+      6,
+      7
+    ],
+    "choices": [
+      "a5",
+      "a5"
+    ],
+    "reproduced": [
+      true,
+      true
+    ],
+    "fixed": [
+      "a5",
+      "a5"
+    ],
+    "cost": [
+      40860,
+      30647
+    ]
+  },
+  {
+    "game": 10,
+    "nodes": 600000,
+    "depths": [
+      10,
+      10
+    ],
+    "choices": [
+      "Qe7",
+      "Qe7"
+    ],
+    "reproduced": [
+      true,
+      true
+    ],
+    "fixed": [
+      "Qe7",
+      "Qe7"
+    ],
+    "cost": [
+      451440,
+      484869
+    ]
+  },
+  {
+    "game": 19,
+    "nodes": 220224,
+    "depths": [
+      10,
+      10
+    ],
+    "choices": [
+      "Re8",
+      "Re8"
+    ],
+    "reproduced": [
+      true,
+      true
+    ],
+    "fixed": [
+      "Re8",
+      "Re8"
+    ],
+    "cost": [
+      166263,
+      174256
+    ]
+  },
+  {
+    "game": 19,
+    "nodes": 600000,
+    "depths": [
+      11,
+      11
+    ],
+    "choices": [
+      "Re8",
+      "Re8"
+    ],
+    "reproduced": [
+      true,
+      true
+    ],
+    "fixed": [
+      "Re8",
+      "Re8"
+    ],
+    "cost": [
+      392378,
+      329681
+    ]
+  },
+  {
+    "game": 23,
+    "nodes": 147136,
+    "depths": [
+      8,
+      9
+    ],
+    "choices": [
+      "Rf8",
+      "d6"
+    ],
+    "reproduced": [
+      true,
+      true
+    ],
+    "fixed": [
+      "Rf8",
+      "Rf8"
+    ],
+    "cost": [
+      51506,
+      51177
+    ]
+  },
+  {
+    "game": 23,
+    "nodes": 600000,
+    "depths": [
+      11,
+      11
+    ],
+    "choices": [
+      "d5",
+      "h6"
+    ],
+    "reproduced": [
+      true,
+      true
+    ],
+    "fixed": [
+      "d5",
+      "h6"
+    ],
+    "cost": [
+      379842,
+      269406
+    ]
+  }
+]

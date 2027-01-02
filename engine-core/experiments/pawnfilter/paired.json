@@ -1,0 +1,68 @@
+{
+  "pawnfilter-external": {
+    "won": 0,
+    "drawn": 0,
+    "lost": 12,
+    "sign_two_sided": 0.00048828125,
+    "total_points": 0.5,
+    "played_both_colors": [
+      [
+        11,
+        1,
+        0
+      ],
+      [
+        12,
+        0,
+        0
+      ]
+    ],
+    "all_pairs": [
+      11,
+      1,
+      0,
+      0,
+      0
+    ],
+    "fully_searched_pairs": [
+      11,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "pawnfilter-parent": {
+    "won": 7,
+    "drawn": 7,
+    "lost": 6,
+    "sign_two_sided": 1,
+    "total_points": 21.5,
+    "played_both_colors": [
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        6,
+        6,
+        8
+      ]
+    ],
+    "all_pairs": [
+      0,
+      6,
+      7,
+      5,
+      2
+    ],
+    "fully_searched_pairs": [
+      0,
+      6,
+      7,
+      5,
+      2
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "games": {
+    "games": 464,
+    "wins": 0,
+    "draws": 2,
+    "losses": 462
+  },
+  "paired_openings": 232,
+  "timing": [
+    {
+      "moves": 1063,
+      "budgets": {
+        "150": 1063
+      },
+      "median_ms": 145.66,
+      "at_least_double": 19,
+      "no_search": 3,
+      "no_search_at_least_double": 3
+    },
+    {
+      "moves": 1075,
+      "budgets": {
+        "150": 1075
+      },
+      "median_ms": 153.17,
+      "at_least_double": 27,
+      "no_search": 0,
+      "no_search_at_least_double": 0
+    }
+  ],
+  "logged": [
+    {
+      "moves": 13283,
+      "no_search": 10,
+      "no_search_at_least_double": 9,
+      "at_least_double": 157
+    },
+    {
+      "moves": 13433,
+      "no_search": 0,
+      "no_search_at_least_double": 0,
+      "at_least_double": 198
+    }
+  ],
+  "logged_games": 300,
+  "zero": [
+    {
+      "log": "escape-external.jsonl",
+      "round": 209,
+      "ply": 27,
+      "fen": "r1bq1rk1/p3bppp/4p1n1/2ppP3/2P5/4BN2/PP2BPPP/R2Q1RK1 w - - 0 14",
+      "played": "a3",
+      "side": 0,
+      "elapsed_ms": 335.71,
+      "budget_ms": 150
+    },
+    {
+      "log": "escape-external.jsonl",
+      "round": 214,
+      "ply": 34,
+      "fen": "r3r1k1/1b1n1pb1/p3pBpp/q2pN3/Np1P1P2/3BP3/PP2Q1PP/R4RK1 b - - 0 17",
+      "played": "b3",
+      "side": 0,
+      "elapsed_ms": 373.31,
+      "budget_ms": 150
+    },
+    {
+      "log": "horizon-external.jsonl",
+      "round": 103,
+      "ply": 70,
+      "fen": "r5k1/1pq2ppb/2P2n1p/1B1pr3/pP1N4/P3PP1P/1Q4P1/2R1R1K1 b - - 0 35",
+      "played": "h5",
+      "side": 0,
+      "elapsed_ms": 158.36,
+      "budget_ms": 150
+    },
+    {
+      "log": "horizon-external.jsonl",
+      "round": 103,
+      "ply": 88,
+      "fen": "2R1n1k1/4rpp1/1PN5/q2p3p/p3b3/P3PP1P/1Q4P1/2R3K1 b - - 8 44",
+      "played": "d4",
+      "side": 0,
+      "elapsed_ms": 323.97,
+      "budget_ms": 150
+    },
+    {
+      "log": "visit-external.jsonl",
+      "round": 75,
+      "ply": 81,
+      "fen": "8/6k1/5pp1/1p6/3p4/NP4PP/2P5/3qrQK1 w - - 6 41",
+      "played": "c3",
+      "side": 0,
+      "elapsed_ms": 452.75,
+      "budget_ms": 150
+    },
+    {
+      "log": "scout-external.jsonl",
+      "round": 7,
+      "ply": 99,
+      "fen": "1k1r4/1pp5/p7/8/P1P2QP1/5K2/6P1/4q3 w - - 10 50",
+      "played": "g3",
+      "side": 0,
+      "elapsed_ms": 381.61,
+      "budget_ms": 150
+    },
+    {
+      "log": "dispatch-external.jsonl",
+      "round": 1,
+      "ply": 91,
+      "fen": "2r3k1/p5pp/R3p3/1P1qPp2/3r4/2p2NPP/2Q2PK1/8 w - - 0 46",
+      "played": "Rxa7",
+      "side": 0,
+      "elapsed_ms": 377.7,
+      "budget_ms": 150
+    },
+    {
+      "log": "levers-external.jsonl",
+      "round": 37,
+      "ply": 112,
+      "fen": "8/4kp2/5R2/4p1PK/4P3/4b2P/8/8 b - - 0 56",
+      "played": "Bc1",
+      "side": 0,
+      "elapsed_ms": 605.61,
+      "budget_ms": 150
+    },
+    {
+      "log": "levers-external.jsonl",
+      "round": 38,
+      "ply": 52,
+      "fen": "r4rk1/1p3ppp/p3p2P/8/4NQ2/2b3P1/Pq3PK1/1R2R3 b - - 1 26",
+      "played": "Bxe1",
+      "side": 0,
+      "elapsed_ms": 514.2,
+      "budget_ms": 150
+    },
+    {
+      "log": "levers-external.jsonl",
+      "round": 44,
+      "ply": 24,
+      "fen": "r2q1rk1/ppp1n1bp/3p2p1/3PpbNn/2P5/P1N5/1P3PPP/R1BQKB1R b KQ - 4 12",
+      "played": "a5",
+      "side": 0,
+      "elapsed_ms": 328.09,
+      "budget_ms": 150
+    }
+  ],
+  "previous": "b8a375ab8c2f4ce4652baa84e51e685207f39270accd7034927072a091eea31c",
+  "replay": "4858c0507911d5953f3d5a5577da78759047cee2f7d5441d2255546f510fa567"
+}

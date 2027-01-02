@@ -1,0 +1,639 @@
+{
+  "book": "cb4a509c4a5c11656002a709fc3ff1ba82d4fba3a1f07795c56ac119d295e93c",
+  "offset": 40,
+  "count": 32,
+  "nodes": 120000,
+  "review_nodes": 200000,
+  "candidates": [
+    "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+    "ea12f4cec8670304f7e8dec6d738abf555cf62252cec153c148d58c675b166ff",
+    "5d22e661f98ab7078d7228df2a49f86950a462fe3510f065d0637efcd1f22140"
+  ],
+  "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "different": 16,
+  "total_cp": [
+    523,
+    509,
+    370
+  ],
+  "positions": [
+    {
+      "index": 40,
+      "fen": "r1bq1rk1/pp1pbpp1/2n1p2p/2PnP3/8/2P2N2/PPQ2PPP/RNB1KB1R w KQ - 1 9",
+      "plays": [
+        "b4",
+        "b4",
+        "b4"
+      ],
+      "reference": "a3",
+      "forced_cp": {
+        "a3": 46,
+        "b4": -11
+      },
+      "shortfall_cp": [
+        57,
+        57,
+        57
+      ]
+    },
+    {
+      "index": 41,
+      "fen": "r1b1kbnr/p1qn1ppp/4p3/3p4/2pP4/4PN2/P1P1BPPP/RNBQ1RK1 w kq - 2 9",
+      "plays": [
+        "Nc3",
+        "Nc3",
+        "Nc3"
+      ],
+      "reference": "e4",
+      "forced_cp": {
+        "Nc3": -27,
+        "e4": 7
+      },
+      "shortfall_cp": [
+        34,
+        34,
+        34
+      ]
+    },
+    {
+      "index": 42,
+      "fen": "r1bqk2r/pp2bppp/2p1pn2/8/1n1Pp3/3BBN2/PPPN1PPP/R2QK2R w KQkq - 0 9",
+      "plays": [
+        "Nxe4",
+        "Nxe4",
+        "Nxe4"
+      ],
+      "reference": "Nxe4",
+      "forced_cp": {
+        "Nxe4": -14
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 43,
+      "fen": "r1bqkb1r/1p3ppp/p1n1pn2/2P5/8/P1P2NP1/3NPP1P/R1BQKB1R w KQkq - 1 9",
+      "plays": [
+        "Bb2",
+        "Bg2",
+        "Bg2"
+      ],
+      "reference": "Bg2",
+      "forced_cp": {
+        "Bb2": -10,
+        "Bg2": 2
+      },
+      "shortfall_cp": [
+        12,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 44,
+      "fen": "rn2k2r/pb2qppp/1p1bpn2/2pp4/P2P4/2P1PNB1/1P1N1PPP/R2QKB1R w KQkq - 0 9",
+      "plays": [
+        "Bb5+",
+        "Bb5+",
+        "a5"
+      ],
+      "reference": "Bb5+",
+      "forced_cp": {
+        "a5": 10,
+        "Bb5+": 31
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "index": 45,
+      "fen": "r1bqkb1r/pp1ppp2/1nn4p/1Bp1P1p1/8/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 9",
+      "plays": [
+        "d4",
+        "d4",
+        "d4"
+      ],
+      "reference": "d4",
+      "forced_cp": {
+        "d4": -2
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 46,
+      "fen": "r2qkb1r/ppp1n3/2n1b1Pp/3ppp2/4P3/P1PP4/1P1N1PP1/R1BQKBNR w KQkq - 0 9",
+      "plays": [
+        "exd5",
+        "Qh5",
+        "Qh5"
+      ],
+      "reference": "Ngf3",
+      "forced_cp": {
+        "Qh5": -65,
+        "exd5": -136,
+        "Ngf3": -16
+      },
+      "shortfall_cp": [
+        120,
+        49,
+        49
+      ]
+    },
+    {
+      "index": 47,
+      "fen": "r1b1kb1r/pp1pp1pp/5n2/q7/3n4/2P1B3/PP3PPP/RN1QKB1R w KQkq - 0 9",
+      "plays": [
+        "Bxd4",
+        "b4",
+        "Qxd4"
+      ],
+      "reference": "Qxd4",
+      "forced_cp": {
+        "b4": -23,
+        "Qxd4": 7,
+        "Bxd4": -11
+      },
+      "shortfall_cp": [
+        18,
+        30,
+        0
+      ]
+    },
+    {
+      "index": 48,
+      "fen": "rn1qk2r/pb2bppp/1p2pn2/3p4/2PP4/P4N2/1P1NBPPP/R1BQK2R w KQkq - 0 9",
+      "plays": [
+        "cxd5",
+        "O-O",
+        "O-O"
+      ],
+      "reference": "b3",
+      "forced_cp": {
+        "b3": -8,
+        "cxd5": -29,
+        "O-O": -21
+      },
+      "shortfall_cp": [
+        21,
+        13,
+        13
+      ]
+    },
+    {
+      "index": 49,
+      "fen": "2kr1bnr/pp1npp1p/2pP2p1/q2b4/8/N4N2/PPPPQPPP/R1B1KB1R w KQ - 3 9",
+      "plays": [
+        "Nc4",
+        "Nc4",
+        "Nc4"
+      ],
+      "reference": "Nc4",
+      "forced_cp": {
+        "Nc4": 32
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 50,
+      "fen": "r2qk1nr/pp2bppp/3pb3/n1p1p3/4P3/1PNB1N2/P1PP1PPP/R1BQ1RK1 w kq - 1 9",
+      "plays": [
+        "Bb2",
+        "Bb2",
+        "Bb5+"
+      ],
+      "reference": "Bb5+",
+      "forced_cp": {
+        "Bb2": 13,
+        "Bb5+": 29
+      },
+      "shortfall_cp": [
+        16,
+        16,
+        0
+      ]
+    },
+    {
+      "index": 51,
+      "fen": "rn1qk2r/4ppbp/p1p2np1/1pPp4/3P2b1/P3PN2/1PQB1PPP/RN2KB1R w KQkq - 1 9",
+      "plays": [
+        "Ne5",
+        "Ne5",
+        "Ne5"
+      ],
+      "reference": "Ne5",
+      "forced_cp": {
+        "Ne5": 14
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 52,
+      "fen": "rn2kb1r/pb2qp1p/1p1ppnp1/2p5/2P5/BPN1PN2/P2PBPPP/R2Q1RK1 w kq - 2 9",
+      "plays": [
+        "d4",
+        "d4",
+        "d4"
+      ],
+      "reference": "d4",
+      "forced_cp": {
+        "d4": 13
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 53,
+      "fen": "rn1qk2r/1p3ppp/2pbpn2/p2p1b2/1P1P4/P2BPN2/2PNQPPP/R1B1K2R w KQkq - 0 9",
+      "plays": [
+        "Bxf5",
+        "Bxf5",
+        "Bxf5"
+      ],
+      "reference": "Bxf5",
+      "forced_cp": {
+        "Bxf5": -10
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 54,
+      "fen": "r1b1k2r/ppp2ppp/2nb1n2/q7/3P4/4BN2/PP1N1PPP/R2QKB1R w KQkq - 3 9",
+      "plays": [
+        "Bc4",
+        "Be2",
+        "Be2"
+      ],
+      "reference": "Be2",
+      "forced_cp": {
+        "Bc4": -5,
+        "Be2": 1
+      },
+      "shortfall_cp": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 55,
+      "fen": "rn2k2r/ppq2pbp/2p1pnp1/P2p1b2/3P4/3BPN1P/1PPN1PP1/R1BQK2R w KQkq - 2 9",
+      "plays": [
+        "Bxf5",
+        "Bxf5",
+        "O-O"
+      ],
+      "reference": "O-O",
+      "forced_cp": {
+        "Bxf5": -14,
+        "O-O": 39
+      },
+      "shortfall_cp": [
+        53,
+        53,
+        0
+      ]
+    },
+    {
+      "index": 56,
+      "fen": "rn3b1r/pp1kpppp/5n2/2pp4/8/2PP1bP1/PP2PP1P/RNB1KB1R w KQ - 0 9",
+      "plays": [
+        "exf3",
+        "exf3",
+        "exf3"
+      ],
+      "reference": "exf3",
+      "forced_cp": {
+        "exf3": -19
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 57,
+      "fen": "r2qkb1r/pb3p1p/1pnppnp1/2p5/8/PPP1PN1P/3PBPP1/RNBQ1RK1 w kq - 1 9",
+      "plays": [
+        "d4",
+        "d4",
+        "d4"
+      ],
+      "reference": "Bb2",
+      "forced_cp": {
+        "Bb2": -13,
+        "d4": -10
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 58,
+      "fen": "rnbqk2r/1pp1bppp/3p4/p2Pp3/8/1P2P3/P2PNPPP/R1BQKB1R w KQkq - 0 9",
+      "plays": [
+        "Nc3",
+        "d4",
+        "Bb2"
+      ],
+      "reference": "Nc3",
+      "forced_cp": {
+        "Bb2": 4,
+        "d4": -4,
+        "Nc3": -2
+      },
+      "shortfall_cp": [
+        6,
+        8,
+        0
+      ]
+    },
+    {
+      "index": 59,
+      "fen": "r1bqkb1r/1pp2p2/p1np2pp/4p3/3PP1n1/2PBBN2/PP1NQPPP/R3K2R w KQkq - 0 9",
+      "plays": [
+        "O-O",
+        "Rd1",
+        "d5"
+      ],
+      "reference": "O-O",
+      "forced_cp": {
+        "Rd1": -20,
+        "d5": -39,
+        "O-O": 5
+      },
+      "shortfall_cp": [
+        0,
+        25,
+        44
+      ]
+    },
+    {
+      "index": 60,
+      "fen": "rn2kb1r/1p3ppp/1qp1pnb1/p2p4/1P1P1BP1/2P1P2P/P2N1P2/R2QKBNR w KQkq - 1 9",
+      "plays": [
+        "a3",
+        "bxa5",
+        "a3"
+      ],
+      "reference": "a3",
+      "forced_cp": {
+        "a3": -11,
+        "bxa5": -144
+      },
+      "shortfall_cp": [
+        0,
+        133,
+        0
+      ]
+    },
+    {
+      "index": 61,
+      "fen": "rnb2rk1/1pqp1ppp/p3pn2/2b5/8/1PP1PN2/PB1N1PPP/R2QKB1R w KQ - 0 9",
+      "plays": [
+        "Bd3",
+        "Bd3",
+        "b4"
+      ],
+      "reference": "c4",
+      "forced_cp": {
+        "b4": 5,
+        "c4": 31,
+        "Bd3": 26
+      },
+      "shortfall_cp": [
+        5,
+        5,
+        26
+      ]
+    },
+    {
+      "index": 62,
+      "fen": "r1bqkb1r/1pp2ppp/2n2n2/4p3/p3P3/P1pP1N1P/1P2NPP1/R1BQKB1R w KQkq - 0 9",
+      "plays": [
+        "Nxc3",
+        "Nxc3",
+        "Nxc3"
+      ],
+      "reference": "bxc3",
+      "forced_cp": {
+        "bxc3": -49,
+        "Nxc3": -41
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 63,
+      "fen": "r1bqkb1r/1pp2p2/pn1p1npp/3Pp3/4P3/2N2QP1/PPPBNP1P/R3KB1R w KQkq - 1 9",
+      "plays": [
+        "Qd3",
+        "Qd3",
+        "Bg2"
+      ],
+      "reference": "Nd1",
+      "forced_cp": {
+        "Nd1": 27,
+        "Bg2": -36,
+        "Qd3": -37
+      },
+      "shortfall_cp": [
+        64,
+        64,
+        63
+      ]
+    },
+    {
+      "index": 64,
+      "fen": "r2qkb1r/1p1bppp1/2n2n1p/p2p4/P2p4/2P2NP1/1P2PPBP/RNBQR1K1 w kq - 0 9",
+      "plays": [
+        "cxd4",
+        "cxd4",
+        "cxd4"
+      ],
+      "reference": "cxd4",
+      "forced_cp": {
+        "cxd4": -19
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 65,
+      "fen": "rn1qk2r/1pp1bppp/p3pn2/3pN3/3P1B2/2PbP3/PP3PPP/RN1QK2R w KQkq - 0 9",
+      "plays": [
+        "Nxd3",
+        "Nxd3",
+        "Nxd3"
+      ],
+      "reference": "Qxd3",
+      "forced_cp": {
+        "Qxd3": -8,
+        "Nxd3": -10
+      },
+      "shortfall_cp": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "index": 66,
+      "fen": "r1bq1rk1/3pppbp/ppn2np1/2p5/2P1P3/2NPBN1P/PP2QPP1/R3KB1R w KQ - 3 9",
+      "plays": [
+        "e5",
+        "Rd1",
+        "g4"
+      ],
+      "reference": "Qd2",
+      "forced_cp": {
+        "Rd1": -42,
+        "Qd2": -22,
+        "e5": -119,
+        "g4": -70
+      },
+      "shortfall_cp": [
+        97,
+        20,
+        48
+      ]
+    },
+    {
+      "index": 67,
+      "fen": "r2qkb1r/pp3p1p/2p1pnp1/n2p4/3P2b1/Q1P2N2/PP1NPPPP/R1B1KB1R w KQkq - 0 9",
+      "plays": [
+        "b4",
+        "b4",
+        "b4"
+      ],
+      "reference": "b4",
+      "forced_cp": {
+        "b4": 20
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 68,
+      "fen": "r3k2r/pp1nnppp/2p1p3/q2p1b2/2PP4/P3PN2/1P1N1PPP/R2QKB1R w KQkq - 0 9",
+      "plays": [
+        "Qb3",
+        "b4",
+        "Be2"
+      ],
+      "reference": "Be2",
+      "forced_cp": {
+        "b4": 22,
+        "Qb3": 19,
+        "Be2": 22
+      },
+      "shortfall_cp": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 69,
+      "fen": "r1bqk1nr/p1pnbppp/1p2p3/8/2pP4/P1B2N2/1P1NPPPP/R2QKB1R w KQkq - 2 9",
+      "plays": [
+        "Nxc4",
+        "e4",
+        "e3"
+      ],
+      "reference": "e4",
+      "forced_cp": {
+        "Nxc4": -2,
+        "e3": -6,
+        "e4": 7
+      },
+      "shortfall_cp": [
+        9,
+        0,
+        13
+      ]
+    },
+    {
+      "index": 70,
+      "fen": "r3kbnr/p1q1pp1p/2p5/2ppP3/6b1/2P2N2/PP1P1PP1/RNBQK2R w KQkq - 0 9",
+      "plays": [
+        "d4",
+        "d4",
+        "d4"
+      ],
+      "reference": "d4",
+      "forced_cp": {
+        "d4": -37
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 71,
+      "fen": "r1bqk2r/1p1nppbp/2p2np1/p7/2BP4/P3PN1P/1P3PP1/RNBQK2R w KQkq - 0 9",
+      "plays": [
+        "Nc3",
+        "Nc3",
+        "Nc3"
+      ],
+      "reference": "Nc3",
+      "forced_cp": {
+        "Nc3": 52
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

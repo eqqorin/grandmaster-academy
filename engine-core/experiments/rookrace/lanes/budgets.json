@@ -1,0 +1,496 @@
+{
+  "engine": "d500aeb96fadf09622574a3d8327964e314b14dc9053c2a86eadd0fff2653744",
+  "limits": [
+    1,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "decisions": [
+    {
+      "log": "escape-external.jsonl",
+      "ply": 27,
+      "played": "a3",
+      "choices": [
+        "cxd5",
+        "cxd5",
+        "cxd5",
+        "Rc1",
+        "Rc1",
+        "cxd5",
+        "cxd5",
+        "cxd5",
+        "cxd5",
+        "cxd5",
+        "cxd5"
+      ],
+      "depths": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "log": "escape-external.jsonl",
+      "ply": 34,
+      "played": "b3",
+      "choices": [
+        "Nxf6",
+        "Nxf6",
+        "Nxf6",
+        "Nxf6",
+        "Nxf6",
+        "Nxf6",
+        "Nxf6",
+        "Nxf6",
+        "Nxf6",
+        "Nxf6",
+        "Nxf6"
+      ],
+      "depths": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "log": "horizon-external.jsonl",
+      "ply": 70,
+      "played": "h5",
+      "choices": [
+        "bxc6",
+        "bxc6",
+        "bxc6",
+        "bxc6",
+        "Bg6",
+        "Bg6",
+        "Bg6",
+        "Bg6",
+        "b6",
+        "b6",
+        "b6"
+      ],
+      "depths": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "log": "horizon-external.jsonl",
+      "ply": 88,
+      "played": "d4",
+      "choices": [
+        "Bd3",
+        "Bd3",
+        "Bd3",
+        "Bd3",
+        "Qa6",
+        "Qa6",
+        "Qa6",
+        "Qa6",
+        "Qa6",
+        "Qa6",
+        "Qa6"
+      ],
+      "depths": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        4,
+        4,
+        5,
+        5,
+        6
+      ]
+    },
+    {
+      "log": "visit-external.jsonl",
+      "ply": 81,
+      "played": "c3",
+      "choices": [
+        "Nxb5",
+        "Nxb5",
+        "Nxb5",
+        "Qxe1",
+        "Qxe1",
+        "Qxe1",
+        "Qxe1",
+        "Qxe1",
+        "Qxe1",
+        "Qxe1",
+        "Qxe1"
+      ],
+      "depths": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7
+      ]
+    },
+    {
+      "log": "scout-external.jsonl",
+      "ply": 99,
+      "played": "g3",
+      "choices": [
+        "g3",
+        "g3",
+        "Qe3",
+        "Qe3",
+        "Qe3",
+        "Qe3",
+        "Qe3",
+        "g5",
+        "g5",
+        "g5",
+        "g5"
+      ],
+      "depths": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5
+      ]
+    },
+    {
+      "log": "dispatch-external.jsonl",
+      "ply": 91,
+      "played": "Rxa7",
+      "choices": [
+        "Rxa7",
+        "Rxa7",
+        "Rxa7",
+        "Rxa7",
+        "Rxa7",
+        "Rxa7",
+        "Rxa7",
+        "Rd6",
+        "Rd6",
+        "Rd6",
+        "Rd6"
+      ],
+      "depths": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "log": "levers-external.jsonl",
+      "ply": 112,
+      "played": "Bc1",
+      "choices": [
+        "Bc1",
+        "Bc1",
+        "Bd4",
+        "Bd4",
+        "Bd4",
+        "Bd4",
+        "Bd4",
+        "Bd4",
+        "Bd4",
+        "Bd4",
+        "Ba7"
+      ],
+      "depths": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        6,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "log": "levers-external.jsonl",
+      "ply": 52,
+      "played": "Bxe1",
+      "choices": [
+        "Bxe1",
+        "Bxe1",
+        "Bxe1",
+        "Bxe1",
+        "Bxe1",
+        "Qa3",
+        "Qa3",
+        "Qa3",
+        "Qc2",
+        "Qc2",
+        "Qa3"
+      ],
+      "depths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        6
+      ]
+    },
+    {
+      "log": "levers-external.jsonl",
+      "ply": 24,
+      "played": "a5",
+      "choices": [
+        "a5",
+        "a5",
+        "Nf4",
+        "Nf4",
+        "Nf4",
+        "Nf4",
+        "Nf4",
+        "Nf4",
+        "Qd7",
+        "Qd7",
+        "Qd7"
+      ],
+      "depths": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        5,
+        7
+      ]
+    },
+    {
+      "log": "storm-external.jsonl",
+      "ply": 128,
+      "played": "Ba1",
+      "choices": [
+        "Ba1",
+        "Kg2",
+        "Kg2",
+        "Kg2",
+        "g5+",
+        "g5+",
+        "Bc5",
+        "Kg2",
+        "Kg2",
+        "Kh2",
+        "Kg2"
+      ],
+      "depths": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "log": "storm-external.jsonl",
+      "ply": 82,
+      "played": "gxf5",
+      "choices": [
+        "gxf5",
+        "gxf5",
+        "gxf5",
+        "Rc8",
+        "Rc8",
+        "Rc8",
+        "Rd2+",
+        "Rd2+",
+        "Kg7",
+        "Kg7",
+        "Kg7"
+      ],
+      "depths": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "log": "pawnnet-external.jsonl",
+      "ply": 69,
+      "played": "hxg4",
+      "choices": [
+        "hxg4",
+        "hxg4",
+        "hxg4",
+        "hxg4",
+        "hxg4",
+        "hxg4",
+        "hxg4",
+        "hxg4",
+        "hxg4",
+        "hxg4",
+        "hxg4"
+      ],
+      "depths": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "log": "rookrace-external.jsonl",
+      "ply": 37,
+      "played": "Rxb7",
+      "choices": [
+        "Rxb7",
+        "Rxb7",
+        "Rxb7",
+        "Rxb7",
+        "Rxb7",
+        "Rxb7",
+        "Rxb7",
+        "Rxb7",
+        "Rxb7",
+        "Rxb7",
+        "Rxb7"
+      ],
+      "depths": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "log": "lanes-external.jsonl",
+      "ply": 37,
+      "played": "f3",
+      "choices": [
+        "f3",
+        "f3",
+        "Nd2",
+        "Nd2",
+        "Nd2",
+        "Nd2",
+        "Nd2",
+        "Nd2",
+        "Nd2",
+        "Nd2",
+        "h4"
+      ],
+      "depths": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        5,
+        7
+      ]
+    }
+  ],
+  "completed": [
+    0,
+    2,
+    9,
+    12,
+    14,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15
+  ]
+}

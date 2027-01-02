@@ -1,0 +1,61 @@
+{
+  "stream": "e18aecad0cb1a184b83bda0faa77bc47fbac7c91f17a1605bcb8b1a8e643e389",
+  "nodes_per_search": 4000,
+  "trials": [
+    {
+      "arm": "engine-core",
+      "cases": 116849,
+      "key": 39461,
+      "mate_in_two": 39461,
+      "total_nodes": 386660037,
+      "max_nodes": 4000,
+      "other_reports": {
+        "None": 63076,
+        "Some(3)": 13916,
+        "Some(4)": 396
+      },
+      "sample_misses": []
+    },
+    {
+      "arm": "proof",
+      "cases": 116849,
+      "key": 116846,
+      "mate_in_two": 116846,
+      "total_nodes": 42182551,
+      "max_nodes": 4000,
+      "other_reports": {
+        "Some(3)": 3
+      },
+      "sample_misses": [
+        {
+          "fen": "2k5/8/K3P3/4pQ2/8/8/8/8 w - - 0 1",
+          "returned": "e6e7",
+          "mate": "Some(3)",
+          "key": "a6b6"
+        },
+        {
+          "fen": "3k4/8/1K3P2/5pQ1/8/8/8/8 w - - 0 1",
+          "returned": "f6f7",
+          "mate": "Some(3)",
+          "key": "b6c6"
+        },
+        {
+          "fen": "3k4/8/1P3K2/Qp6/8/8/8/8 w - - 0 1",
+          "returned": "b6b7",
+          "mate": "Some(3)",
+          "key": "f6e6"
+        }
+      ]
+    },
+    {
+      "arm": "shorter",
+      "cases": 116849,
+      "key": 116849,
+      "mate_in_two": 116849,
+      "total_nodes": 42171526,
+      "max_nodes": 890,
+      "other_reports": {},
+      "sample_misses": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "positions": 132,
+  "answers": {
+    "Kf6": {
+      "paths": 8,
+      "moves": 3
+    },
+    "Kxg6": {
+      "paths": 24,
+      "moves": 4
+    },
+    "Kh6": {
+      "paths": 22,
+      "moves": 4
+    },
+    "gxf5": {
+      "paths": 1,
+      "moves": 2
+    },
+    "h5": {
+      "paths": 4,
+      "moves": 3
+    },
+    "Bf4": {
+      "paths": 12,
+      "moves": 4
+    },
+    "Bf2": {
+      "paths": 6,
+      "moves": 2
+    },
+    "Bg1": {
+      "paths": 5,
+      "moves": 2
+    },
+    "Bd2": {
+      "paths": 9,
+      "moves": 2
+    },
+    "Bc1": {
+      "paths": 5,
+      "moves": 2
+    }
+  }
+}

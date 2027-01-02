@@ -1,0 +1,1580 @@
+{
+  "pairs": 184,
+  "firstTurn": 91,
+  "totals": {
+    "pawn": {
+      "Crownforge": 56,
+      "Stockfish": 65,
+      "both": 16
+    },
+    "centralPush": {
+      "Crownforge": 12,
+      "Stockfish": 12,
+      "both": 2
+    },
+    "wingPush": {
+      "Crownforge": 17,
+      "Stockfish": 25,
+      "both": 2
+    },
+    "developsMinor": {
+      "Crownforge": 56,
+      "Stockfish": 44,
+      "both": 13
+    },
+    "knight": {
+      "Crownforge": 55,
+      "Stockfish": 49,
+      "both": 13
+    },
+    "bishop": {
+      "Crownforge": 37,
+      "Stockfish": 33,
+      "both": 9
+    },
+    "rook": {
+      "Crownforge": 9,
+      "Stockfish": 4,
+      "both": 0
+    },
+    "queen": {
+      "Crownforge": 11,
+      "Stockfish": 16,
+      "both": 4
+    },
+    "king": {
+      "Crownforge": 16,
+      "Stockfish": 17,
+      "both": 0
+    },
+    "castles": {
+      "Crownforge": 13,
+      "Stockfish": 17,
+      "both": 0
+    },
+    "capture": {
+      "Crownforge": 35,
+      "Stockfish": 32,
+      "both": 15
+    },
+    "pawnCapture": {
+      "Crownforge": 25,
+      "Stockfish": 18,
+      "both": 7
+    },
+    "savesAttackedPiece": {
+      "Crownforge": 23,
+      "Stockfish": 23,
+      "both": 9
+    },
+    "intoHalf": {
+      "Crownforge": 40,
+      "Stockfish": 25,
+      "both": 4
+    },
+    "check": {
+      "Crownforge": 2,
+      "Stockfish": 4,
+      "both": 0
+    },
+    "attacked": {
+      "Crownforge": 67,
+      "Stockfish": 62,
+      "both": 23
+    },
+    "unguarded": {
+      "Crownforge": 17,
+      "Stockfish": 16,
+      "both": 2
+    },
+    "hitsNonPawn": {
+      "Crownforge": 43,
+      "Stockfish": 30,
+      "both": 11
+    },
+    "pawnThreat": {
+      "Crownforge": 7,
+      "Stockfish": 9,
+      "both": 0
+    },
+    "kingOnCentralFile": {
+      "Crownforge": 126,
+      "Stockfish": 124,
+      "both": 109
+    }
+  },
+  "choices": [
+    {
+      "source": "expansion/pressure-external.pgn",
+      "round": 237,
+      "ply": 17,
+      "fen": "r1bqk2r/pp1nbpp1/2p2n1p/3p4/3P3B/2NBP3/PP3PPP/R2QK1NR w KQkq - 4 9",
+      "Crownforge": "g1f3",
+      "Stockfish": "d1c2"
+    },
+    {
+      "source": "expansion/pressure-external.pgn",
+      "round": 238,
+      "ply": 18,
+      "fen": "r1bqk2r/pppn1pbp/5np1/3P4/3N2P1/2N1B3/PPP2P1P/R2QKBR1 b Qkq - 0 9",
+      "Crownforge": "h7h5",
+      "Stockfish": "d7b6"
+    },
+    {
+      "source": "expansion/pressure-external.pgn",
+      "round": 239,
+      "ply": 17,
+      "fen": "rnb1k2r/pp3ppp/2p5/2b1p3/4P1n1/2N5/PPPN1PPP/R1B1KB1R w kq - 2 9",
+      "Crownforge": "c3d1",
+      "Stockfish": "h2h3"
+    },
+    {
+      "source": "expansion/pressure-external.pgn",
+      "round": 240,
+      "ply": 19,
+      "fen": "r1bqr1k1/1ppnbppp/p1p5/4p3/4P3/2NPBN2/PPP2PPP/R2Q1RK1 w - - 5 10",
+      "Crownforge": "d3d4",
+      "Stockfish": "c3e2"
+    },
+    {
+      "source": "expansion/trend-external.pgn",
+      "round": 241,
+      "ply": 17,
+      "fen": "r2qkb1r/ppnb1ppp/2n5/2p1p3/8/2NP2P1/PP1NPPBP/R1BQK2R w KQkq - 2 9",
+      "Crownforge": "e1g1",
+      "Stockfish": "a2a4"
+    },
+    {
+      "source": "expansion/trend-external.pgn",
+      "round": 242,
+      "ply": 18,
+      "fen": "rn1q1rk1/pp2bppp/2ppbn2/4p3/2P5/1PN2NP1/P2PPPBP/R1BQ1RK1 b - - 0 9",
+      "Crownforge": "b8a6",
+      "Stockfish": "b8d7"
+    },
+    {
+      "source": "expansion/trend-external.pgn",
+      "round": 243,
+      "ply": 17,
+      "fen": "r1bqkbnr/3p1ppp/p3p3/np6/4P3/1BN2N2/PP3PPP/R1BQ1RK1 w kq - 2 9",
+      "Crownforge": "c1g5",
+      "Stockfish": "b3c2"
+    },
+    {
+      "source": "expansion/trend-external.pgn",
+      "round": 244,
+      "ply": 17,
+      "fen": "r1bqkb1r/ppn1pp1p/1np3p1/8/3PP3/1Q4P1/PP3PBP/RNB1K1NR w KQkq - 1 9",
+      "Crownforge": "g1f3",
+      "Stockfish": "g1e2"
+    },
+    {
+      "source": "expansion/expanded-external.pgn",
+      "round": 245,
+      "ply": 17,
+      "fen": "rnbqk2r/1p2bppp/p3pn2/8/3N4/5B2/PPP2PPP/RNBQ1RK1 w kq - 3 9",
+      "Crownforge": "b1c3",
+      "Stockfish": "c1f4"
+    },
+    {
+      "source": "expansion/expanded-external.pgn",
+      "round": 246,
+      "ply": 18,
+      "fen": "r1b1kb1r/1p2pppp/2p2n2/p1n5/P3P3/5P2/1PPN2PP/R1BKNB1R b kq - 0 9",
+      "Crownforge": "c8e6",
+      "Stockfish": "g7g6"
+    },
+    {
+      "source": "expansion/expanded-external.pgn",
+      "round": 247,
+      "ply": 19,
+      "fen": "r1bqk2r/1pp2pp1/p2p1n1p/4pP2/2BbP3/2NP4/PPP1Q1PP/R1B1K2R w KQkq - 0 10",
+      "Crownforge": "c1e3",
+      "Stockfish": "c3d5"
+    },
+    {
+      "source": "expansion/expanded-external.pgn",
+      "round": 248,
+      "ply": 19,
+      "fen": "r4rk1/pppqbppp/3p1n2/n3p3/4P3/2PP1N2/PP3PPP/RNBQR1K1 w - - 0 10",
+      "Crownforge": "b1d2",
+      "Stockfish": "h2h3"
+    },
+    {
+      "source": "expansion/expanded-external.pgn",
+      "round": 249,
+      "ply": 17,
+      "fen": "rn1k3r/ppp3pp/4pn2/2b1p3/4P3/2N2P2/PPP3PP/R1B1K1NR w KQ - 1 9",
+      "Crownforge": "g1e2",
+      "Stockfish": "c3d1"
+    },
+    {
+      "source": "expansion/expanded-external.pgn",
+      "round": 250,
+      "ply": 17,
+      "fen": "r3kbnr/pp1n1ppp/2p1p3/8/4P3/8/PPP1KPPP/RNB1N2R w kq - 0 9",
+      "Crownforge": "c1e3",
+      "Stockfish": "b1d2"
+    },
+    {
+      "source": "perspectives/correct-external.pgn",
+      "round": 73,
+      "ply": 17,
+      "fen": "rn1qk2r/1bpp1pp1/p2bpn1p/p7/Q7/2P1PN2/1P1PBPPP/RNB2RK1 w kq - 2 9",
+      "Crownforge": "d2d4",
+      "Stockfish": "b1a3"
+    },
+    {
+      "source": "perspectives/correct-external.pgn",
+      "round": 74,
+      "ply": 17,
+      "fen": "r1bqk1nr/3n1pp1/pp1bp2p/2pp4/P7/2PPPN2/1P1NBPPP/R1BQ1RK1 w kq - 2 9",
+      "Crownforge": "a4a5",
+      "Stockfish": "b2b3"
+    },
+    {
+      "source": "perspectives/correct-external.pgn",
+      "round": 75,
+      "ply": 17,
+      "fen": "rn1qkb1r/1p3ppp/2p1pn2/p2p3b/P2P4/1PP1PNP1/5PBP/RNBQK2R w KQkq - 0 9",
+      "Crownforge": "c1b2",
+      "Stockfish": "d1c2"
+    },
+    {
+      "source": "perspectives/correct-external.pgn",
+      "round": 76,
+      "ply": 17,
+      "fen": "rn1qr1k1/1pp1ppbp/p4np1/3p1b2/1P6/2PPPN2/P1Q1BPPP/RNB2RK1 w - - 3 9",
+      "Crownforge": "f3d4",
+      "Stockfish": "b1d2"
+    },
+    {
+      "source": "perspectives/correct-external.pgn",
+      "round": 77,
+      "ply": 17,
+      "fen": "rn2kb1r/ppq1p1pp/2p5/3nQp2/8/2P2b2/PP1P1PPP/RNB1KB1R w KQkq - 0 9",
+      "Crownforge": "e5c7",
+      "Stockfish": "e5f5"
+    },
+    {
+      "source": "perspectives/correct-external.pgn",
+      "round": 78,
+      "ply": 17,
+      "fen": "r2qk1nr/pp1nbppp/2p5/3p4/3P2P1/P4N1P/1P2PP2/1RBQKB1R w Kkq - 1 9",
+      "Crownforge": "f1g2",
+      "Stockfish": "c1f4"
+    },
+    {
+      "source": "perspectives/dual-external.pgn",
+      "round": 79,
+      "ply": 18,
+      "fen": "r1bqk2r/pp2bppp/2p1p3/2p1P3/5n2/2N2N2/PPPP1PPP/R1B1KQ1R b KQkq - 4 9",
+      "Crownforge": "e8g8",
+      "Stockfish": "f4d5"
+    },
+    {
+      "source": "perspectives/dual-external.pgn",
+      "round": 80,
+      "ply": 17,
+      "fen": "r1bqkb1r/p2n1ppp/4p1n1/Pp1p4/3P4/4BN2/1P2PPPP/RN1QKB1R w KQkq b6 0 9",
+      "Crownforge": "g2g3",
+      "Stockfish": "h2h4"
+    },
+    {
+      "source": "perspectives/dual-external.pgn",
+      "round": 81,
+      "ply": 17,
+      "fen": "rn2kb1r/ppq2ppp/4pn2/1P1p4/3P4/2N2Q2/1PP2PPP/R1B1K1NR w KQkq - 0 9",
+      "Crownforge": "c1f4",
+      "Stockfish": "g2g4"
+    },
+    {
+      "source": "perspectives/dual-external.pgn",
+      "round": 82,
+      "ply": 18,
+      "fen": "rnbq1rk1/ppp2ppp/8/2bp4/3NnB2/2P3P1/PP1NPP1P/R2QKB1R b KQ - 7 9",
+      "Crownforge": "e4d2",
+      "Stockfish": "e4f6"
+    },
+    {
+      "source": "perspectives/dual-external.pgn",
+      "round": 83,
+      "ply": 17,
+      "fen": "r1b1kb1r/pp1ppp2/6pp/n1P5/2P1n2B/4P3/PP3PPP/RN2KBNR w KQkq - 0 9",
+      "Crownforge": "b1d2",
+      "Stockfish": "b1a3"
+    },
+    {
+      "source": "perspectives/dual-external.pgn",
+      "round": 84,
+      "ply": 20,
+      "fen": "r3kb1r/3npp1p/1qp2np1/pp1p1b2/P2P4/1QP2NP1/1P2PPBP/RNB2RK1 b kq - 2 10",
+      "Crownforge": "b5a4",
+      "Stockfish": "f8g7"
+    },
+    {
+      "source": "perspectives/mono-external.pgn",
+      "round": 85,
+      "ply": 22,
+      "fen": "r1b1k1nr/pppp1ppp/1b6/7q/1n2PB1P/2NB1P2/PP1QN1P1/R3K2R b KQkq - 2 11",
+      "Crownforge": "h5c5",
+      "Stockfish": "b4d3"
+    },
+    {
+      "source": "perspectives/mono-external.pgn",
+      "round": 86,
+      "ply": 17,
+      "fen": "r3kb1r/1pq1pppp/pnp2n2/3p1b2/2PP4/PPN1PN2/5PPP/R1BQKB1R w KQkq - 1 9",
+      "Crownforge": "c4c5",
+      "Stockfish": "f3h4"
+    },
+    {
+      "source": "perspectives/mono-external.pgn",
+      "round": 87,
+      "ply": 17,
+      "fen": "r1bq1rk1/pp1n1pbp/2p1pnp1/3p4/2PP4/2N1PN1P/PPQ1BPP1/R1B1K2R w KQ - 6 9",
+      "Crownforge": "c4d5",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "perspectives/mono-external.pgn",
+      "round": 88,
+      "ply": 17,
+      "fen": "r2qkb1r/2p1nppp/bpn1p3/p3P3/3p4/2PP1NP1/PPQN1P1P/R1B1KB1R w KQkq - 2 9",
+      "Crownforge": "f1e2",
+      "Stockfish": "a2a3"
+    },
+    {
+      "source": "perspectives/mono-external.pgn",
+      "round": 89,
+      "ply": 18,
+      "fen": "r1bqk2r/p3bppp/2p1pn2/3p4/8/1P2P3/PBP1BPPP/RN1Q1RK1 b kq - 1 9",
+      "Crownforge": "c6c5",
+      "Stockfish": "e8g8"
+    },
+    {
+      "source": "perspectives/mono-external.pgn",
+      "round": 90,
+      "ply": 17,
+      "fen": "1rb1kb1r/p2ppppp/1pp2n2/8/2PP4/2N5/PP2PPPP/R3KBNR w k - 2 9",
+      "Crownforge": "g1f3",
+      "Stockfish": "e2e4"
+    },
+    {
+      "source": "forks/pawnroot-external.pgn",
+      "round": 91,
+      "ply": 18,
+      "fen": "r3kbnr/ppq1pppp/2n1b3/8/2N5/2P2N2/PP2BPPP/R1BQK2R b KQkq - 0 9",
+      "Crownforge": "a8d8",
+      "Stockfish": "e6c4"
+    },
+    {
+      "source": "forks/pawnroot-external.pgn",
+      "round": 92,
+      "ply": 18,
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/3N4/2Pp4/P2P2P1/1P2PP1P/R1BQKB1R b KQ - 0 9",
+      "Crownforge": "f8e8",
+      "Stockfish": "f6d5"
+    },
+    {
+      "source": "forks/pawnroot-external.pgn",
+      "round": 93,
+      "ply": 21,
+      "fen": "r1b2rk1/ppqnbpp1/5n1p/3pp3/8/2PP1NPP/PP2QPB1/RNB2RK1 w - - 4 11",
+      "Crownforge": "f1e1",
+      "Stockfish": "c3c4"
+    },
+    {
+      "source": "forks/pawnroot-external.pgn",
+      "round": 94,
+      "ply": 18,
+      "fen": "r1bqkb1r/1p1n1pp1/2ppp2p/p7/P2P2nP/2P2NPB/1PQNPP2/R1B1K2R b KQkq - 2 9",
+      "Crownforge": "h6h5",
+      "Stockfish": "d7f6"
+    },
+    {
+      "source": "forks/pawnroot-external.pgn",
+      "round": 95,
+      "ply": 17,
+      "fen": "rn2k2r/1p3ppp/1qpbpn2/p2p4/P4Pb1/2PPPN2/1P1NB1PP/R1BQK2R w KQkq - 4 9",
+      "Crownforge": "d1b3",
+      "Stockfish": "f3d4"
+    },
+    {
+      "source": "forks/pawnroot-external.pgn",
+      "round": 96,
+      "ply": 17,
+      "fen": "r1bqk2r/pp1ppp2/2p2bpp/3Pn3/8/2P2N1P/PP1NPPP1/R2QKB1R w KQkq - 0 9",
+      "Crownforge": "d2e4",
+      "Stockfish": "e2e4"
+    },
+    {
+      "source": "forks/frontier-external.pgn",
+      "round": 17,
+      "ply": 17,
+      "fen": "rnbqk2r/p2nb1pp/1pp1p3/2PpNp2/1P1P4/8/P2NPPPP/1RBQKB1R w Kkq - 4 9",
+      "Crownforge": "d2f3",
+      "Stockfish": "e5d3"
+    },
+    {
+      "source": "forks/frontier-external.pgn",
+      "round": 18,
+      "ply": 22,
+      "fen": "r3kb1r/1pqnpppp/p1p2n2/8/2QP4/4PN2/PP1B1PPP/RN3RK1 b kq - 2 11",
+      "Crownforge": "a8d8",
+      "Stockfish": "e7e6"
+    },
+    {
+      "source": "forks/frontier-external.pgn",
+      "round": 19,
+      "ply": 18,
+      "fen": "rnbqk2r/pp3ppp/2pB4/3p4/3Pn3/2PB1N1P/PP3PP1/RN1QK2R b KQkq - 0 9",
+      "Crownforge": "d8d6",
+      "Stockfish": "e4d6"
+    },
+    {
+      "source": "forks/frontier-external.pgn",
+      "round": 20,
+      "ply": 19,
+      "fen": "r2qk2r/pp1n1ppp/2p1p3/3p1b2/P2PNb2/2P1P3/1P2BPPP/RN1QK2R w KQkq - 0 10",
+      "Crownforge": "e4g3",
+      "Stockfish": "e3f4"
+    },
+    {
+      "source": "forks/frontier-external.pgn",
+      "round": 21,
+      "ply": 17,
+      "fen": "r1bqkb1r/pppp1ppp/4n3/4Pn2/2B5/2P5/PP1Q1PPP/RNB1K1NR w KQkq - 1 9",
+      "Crownforge": "g2g3",
+      "Stockfish": "g1f3"
+    },
+    {
+      "source": "forks/frontier-external.pgn",
+      "round": 22,
+      "ply": 17,
+      "fen": "rnq1kb1r/1p3ppp/2p2n2/p2p1p2/3P4/1QP4P/PP1NPPP1/R1B1KB1R w KQkq - 0 9",
+      "Crownforge": "e2e3",
+      "Stockfish": "b3c2"
+    },
+    {
+      "source": "forks/ordering-external.pgn",
+      "round": 31,
+      "ply": 17,
+      "fen": "r3kb1r/ppp1n1pp/2n2p2/4pbN1/2Bq4/3P4/PPP2PPP/R1BQK1NR w KQkq - 0 9",
+      "Crownforge": "g5f7",
+      "Stockfish": "c4f7"
+    },
+    {
+      "source": "forks/ordering-external.pgn",
+      "round": 32,
+      "ply": 17,
+      "fen": "r1bqk2r/2p2ppp/ppnbpn2/8/P1pP4/4PN2/1P2BPPP/RNBQ1RK1 w kq - 0 9",
+      "Crownforge": "b1d2",
+      "Stockfish": "f3d2"
+    },
+    {
+      "source": "forks/ordering-external.pgn",
+      "round": 33,
+      "ply": 23,
+      "fen": "rn1qk2r/1p2bppp/p3pn2/8/2Pp4/2N2N2/PP3PPP/R1BQ1RK1 w kq - 0 12",
+      "Crownforge": "d1d4",
+      "Stockfish": "f3d4"
+    },
+    {
+      "source": "forks/ordering-external.pgn",
+      "round": 34,
+      "ply": 19,
+      "fen": "rn1qkb1r/1b1n1pp1/p2Pp2p/1pp5/8/P1N2N1P/1PPPBPP1/R1BQ1RK1 w kq - 1 10",
+      "Crownforge": "d2d3",
+      "Stockfish": "d2d4"
+    },
+    {
+      "source": "forks/ordering-external.pgn",
+      "round": 35,
+      "ply": 18,
+      "fen": "r1bqkb1r/1p1n1ppp/p1n5/P1p1p3/2NpP3/3P1N2/1PP2PPP/R1BQKB1R b KQkq - 0 9",
+      "Crownforge": "f8e7",
+      "Stockfish": "d8c7"
+    },
+    {
+      "source": "forks/ordering-external.pgn",
+      "round": 36,
+      "ply": 17,
+      "fen": "r1bqkbnr/pp3ppp/4p3/2p1p3/2N5/3P4/PPP1BPPP/R2QK1NR w KQkq - 0 9",
+      "Crownforge": "g1f3",
+      "Stockfish": "c4e5"
+    },
+    {
+      "source": "forks/quick-long.pgn",
+      "round": 37,
+      "ply": 17,
+      "fen": "r2qkb1r/pb1p1p1p/1p3pp1/2p5/3nP3/2NP1N2/PPP1BPPP/R2QK2R w KQkq - 2 9",
+      "Crownforge": "c3d5",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "forks/quick-long.pgn",
+      "round": 38,
+      "ply": 17,
+      "fen": "r1bq1rk1/ppp2ppp/5n2/n2pN3/2B1P3/2PP4/P1P1QPPP/R1B1K2R w KQ - 0 9",
+      "Crownforge": "e4d5",
+      "Stockfish": "c4b3"
+    },
+    {
+      "source": "forks/quick-long.pgn",
+      "round": 39,
+      "ply": 18,
+      "fen": "r1bq1rk1/p1p2ppp/1pnppn2/8/PPP1P3/2P2N2/2Q2PPP/R1B1KB1R b KQ - 0 9",
+      "Crownforge": "c6e5",
+      "Stockfish": "c8b7"
+    },
+    {
+      "source": "forks/quick-long.pgn",
+      "round": 40,
+      "ply": 19,
+      "fen": "r2qkb1r/pppn1ppp/4p3/3p4/3PbPP1/2P2N1P/PP2P1B1/R1BQK2R w KQkq - 0 10",
+      "Crownforge": "c1e3",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "center/centralrisk-external.pgn",
+      "round": 41,
+      "ply": 17,
+      "fen": "r1bq1rk1/p2nbppp/1pp1pn2/3p4/P7/2PP1NP1/1P2PPBP/RNBQK2R w KQ - 2 9",
+      "Crownforge": "c1f4",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "center/centralrisk-external.pgn",
+      "round": 42,
+      "ply": 19,
+      "fen": "2kr1b1r/pppq1ppp/3p1n2/8/8/2PP4/PP3PPP/RNBQ1RK1 w - - 1 10",
+      "Crownforge": "f1e1",
+      "Stockfish": "b1d2"
+    },
+    {
+      "source": "center/centralrisk-external.pgn",
+      "round": 43,
+      "ply": 19,
+      "fen": "r1b1k2r/1pq2ppp/p1n2n2/2b1p3/2P5/2N2N1P/PPQP1PP1/R1B1KB1R w KQkq - 0 10",
+      "Crownforge": "c3d5",
+      "Stockfish": "f1e2"
+    },
+    {
+      "source": "center/centralrisk-external.pgn",
+      "round": 44,
+      "ply": 17,
+      "fen": "rn1q1rk1/pp2bppp/4pn2/2p5/2pP2b1/1P2PN2/PB2BPPP/RN1Q1RK1 w - - 0 9",
+      "Crownforge": "d4c5",
+      "Stockfish": "b3c4"
+    },
+    {
+      "source": "center/centralrisk-external.pgn",
+      "round": 45,
+      "ply": 21,
+      "fen": "rnb1k2r/pp2bppp/3p4/2pP3n/4P3/2N5/P2B1PPP/2R1KBNR w Kkq - 1 11",
+      "Crownforge": "g1f3",
+      "Stockfish": "h2h3"
+    },
+    {
+      "source": "center/centralrisk-external.pgn",
+      "round": 46,
+      "ply": 17,
+      "fen": "r1b1k2r/pp1nqppp/3b1n2/2ppp3/P2P4/2PBP1B1/1P2NPPP/RN1QK2R w KQkq - 0 9",
+      "Crownforge": "e1g1",
+      "Stockfish": "b1d2"
+    },
+    {
+      "source": "coordination/coord-external.pgn",
+      "round": 63,
+      "ply": 17,
+      "fen": "r2qk1nr/1ppnbppp/p3p3/3p1b2/1PPP4/P3PN1P/3N1PP1/R1BQKB1R w KQkq - 1 9",
+      "Crownforge": "c4d5",
+      "Stockfish": "d2b3"
+    },
+    {
+      "source": "coordination/coord-external.pgn",
+      "round": 64,
+      "ply": 17,
+      "fen": "rn1qkb1r/1pp2pp1/p3pn1p/3pN3/3P4/P3P2P/1PP1QPP1/RNB1K2R w KQkq - 0 9",
+      "Crownforge": "b1d2",
+      "Stockfish": "c2c4"
+    },
+    {
+      "source": "coordination/coord-external.pgn",
+      "round": 65,
+      "ply": 17,
+      "fen": "r1bqkbnr/3npppp/p7/1p6/3PP3/1p3N2/4BPPP/RNBQK2R w KQkq - 0 9",
+      "Crownforge": "b1c3",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "coordination/coord-external.pgn",
+      "round": 66,
+      "ply": 20,
+      "fen": "r1b1k2r/pp2bppp/2n1pn2/q7/2BP4/1P3N2/PB1N1PPP/R2QK2R b KQkq - 0 10",
+      "Crownforge": "e8g8",
+      "Stockfish": "b7b5"
+    },
+    {
+      "source": "coordination/coord-external.pgn",
+      "round": 67,
+      "ply": 17,
+      "fen": "r1bqkb1r/p2n1ppp/1p2pn2/2p5/2PPN3/1P3N2/P1Q2PPP/R1B1KB1R w KQkq - 0 9",
+      "Crownforge": "d4c5",
+      "Stockfish": "e4f6"
+    },
+    {
+      "source": "coordination/coord-external.pgn",
+      "round": 68,
+      "ply": 17,
+      "fen": "r2qk2r/pp2bppp/2n2nb1/4p3/4P3/2N3P1/PP1P1PBP/R1BQK1NR w KQkq - 1 9",
+      "Crownforge": "g1f3",
+      "Stockfish": "d2d3"
+    },
+    {
+      "source": "coordination/coord-external.pgn",
+      "round": 69,
+      "ply": 17,
+      "fen": "r2qk2r/pppb1ppp/2n2n2/1N6/1b2p3/2N5/PPP1BPPP/R1BQ1RK1 w kq - 4 9",
+      "Crownforge": "c1f4",
+      "Stockfish": "c3d5"
+    },
+    {
+      "source": "coordination/coord-external.pgn",
+      "round": 70,
+      "ply": 18,
+      "fen": "r1bqk2r/1pp1ppbp/5np1/pP1n4/3P4/P3PN2/1B3PPP/RN1QKB1R b KQkq - 0 9",
+      "Crownforge": "c8f5",
+      "Stockfish": "c7c6"
+    },
+    {
+      "source": "coordination/coord-external.pgn",
+      "round": 71,
+      "ply": 19,
+      "fen": "r1bq1rk1/ppp1bpp1/2n2n1p/4p3/8/2NP2PP/PPP1NPB1/R1BQ1RK1 w - - 1 10",
+      "Crownforge": "c1e3",
+      "Stockfish": "g3g4"
+    },
+    {
+      "source": "coordination/coord-external.pgn",
+      "round": 72,
+      "ply": 17,
+      "fen": "r3kbnr/pp1n1pp1/1q2p2p/3p1b2/3P4/1Q3N1P/PP1BPPP1/RN2KB1R w KQkq - 2 9",
+      "Crownforge": "b1c3",
+      "Stockfish": "b3b6"
+    },
+    {
+      "source": "coordination/proof-external.pgn",
+      "round": 109,
+      "ply": 20,
+      "fen": "r2qkb1r/ppp2ppp/4b3/3p4/3PP3/5P2/PP4PP/RNB1QRK1 b kq - 0 10",
+      "Crownforge": "c7c5",
+      "Stockfish": "d5e4"
+    },
+    {
+      "source": "coordination/proof-external.pgn",
+      "round": 110,
+      "ply": 19,
+      "fen": "2rqkb1r/pp1bpppp/1n3n2/3P4/3P4/P1NQ3P/1P3PP1/R1B1KBNR w KQk - 3 10",
+      "Crownforge": "d3f3",
+      "Stockfish": "g1f3"
+    },
+    {
+      "source": "coordination/proof-external.pgn",
+      "round": 111,
+      "ply": 17,
+      "fen": "rn1qk2r/pp2bppp/2p1pn2/5b2/2BP4/2N2N1P/PPP2PP1/R1BQ1RK1 w kq - 1 9",
+      "Crownforge": "c1f4",
+      "Stockfish": "d1e2"
+    },
+    {
+      "source": "coordination/proof-external.pgn",
+      "round": 112,
+      "ply": 18,
+      "fen": "1r2kb1r/pppq1ppp/2n2n2/3p1p2/3P1B2/1QP1P3/PP2NPPP/RN3RK1 b k - 5 9",
+      "Crownforge": "f8e7",
+      "Stockfish": "f8d6"
+    },
+    {
+      "source": "coordination/proof-external.pgn",
+      "round": 113,
+      "ply": 21,
+      "fen": "r1b1kb1r/2q1nppp/2p1p3/p2pP3/Q7/2P1B3/PP1N1PPP/R3KB1R w KQkq - 6 11",
+      "Crownforge": "f1d3",
+      "Stockfish": "f2f4"
+    },
+    {
+      "source": "coordination/proof-external.pgn",
+      "round": 114,
+      "ply": 17,
+      "fen": "r1b1k2r/1pppqppp/p1nb1n2/4p3/N3P3/1PPP1N2/P3BPPP/R1BQK2R w KQkq - 0 9",
+      "Crownforge": "a4b2",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "coordination/shorter-external.pgn",
+      "round": 123,
+      "ply": 17,
+      "fen": "r1bqk2r/pppnbpp1/4pn1p/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 2 9",
+      "Crownforge": "c4d5",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "coordination/shorter-external.pgn",
+      "round": 124,
+      "ply": 18,
+      "fen": "rn1qk2r/pp2bpp1/2pp4/3n3p/3P2b1/8/PPPQBPPP/RNB1K1NR b KQkq - 3 9",
+      "Crownforge": "e8g8",
+      "Stockfish": "g4e2"
+    },
+    {
+      "source": "coordination/shorter-external.pgn",
+      "round": 125,
+      "ply": 19,
+      "fen": "r1bqkbr1/pp2pp2/2n4p/1BppP1pQ/8/2P4N/P1PP1PPP/R1B1K2R w KQq - 0 10",
+      "Crownforge": "h3g1",
+      "Stockfish": "b5c6"
+    },
+    {
+      "source": "coordination/shorter-external.pgn",
+      "round": 126,
+      "ply": 21,
+      "fen": "2rqk2r/1pp1ppbp/p1b2np1/8/2NP4/4PN1P/PP3PP1/R1BQK2R w KQk - 1 11",
+      "Crownforge": "c4e5",
+      "Stockfish": "b2b3"
+    },
+    {
+      "source": "coordination/shorter-external.pgn",
+      "round": 127,
+      "ply": 18,
+      "fen": "r1bqk2r/3nbppp/p3pn2/Pppp4/3P1B2/2P1PN1P/1P1N1PP1/R2QKB1R b KQkq - 0 9",
+      "Crownforge": "c8b7",
+      "Stockfish": "c5c4"
+    },
+    {
+      "source": "coordination/shorter-external.pgn",
+      "round": 128,
+      "ply": 17,
+      "fen": "r2qkb1r/pp1npp1p/2p2n2/6p1/2p1b3/4PN1P/PP1P1PP1/RNBQKB1R w KQkq - 0 9",
+      "Crownforge": "f3g5",
+      "Stockfish": "f1c4"
+    },
+    {
+      "source": "threats/protected-external.pgn",
+      "round": 47,
+      "ply": 18,
+      "fen": "r1bqk2r/pppp1ppp/5n2/2b1n3/4P3/2N5/PP2BPPP/RNBQ1R1K b kq - 6 9",
+      "Crownforge": "e8g8",
+      "Stockfish": "d7d5"
+    },
+    {
+      "source": "threats/protected-external.pgn",
+      "round": 48,
+      "ply": 17,
+      "fen": "r1b1kb1r/pppp1pp1/2n2q1p/8/4P3/2N1Q3/PPP2PPP/R2K1BNR w kq - 2 9",
+      "Crownforge": "d1c1",
+      "Stockfish": "g1f3"
+    },
+    {
+      "source": "threats/protected-external.pgn",
+      "round": 49,
+      "ply": 17,
+      "fen": "r2qk2r/pp1bbppp/2n1pn2/3p4/5B2/2P2N2/PPQNPPPP/R3KB1R w KQkq - 3 9",
+      "Crownforge": "a2a3",
+      "Stockfish": "e2e4"
+    },
+    {
+      "source": "threats/protected-external.pgn",
+      "round": 50,
+      "ply": 19,
+      "fen": "r1b1kb1r/pp1p1pp1/1qn1p2p/8/3P4/P4N2/1PQ1PPPP/RN2KB1R w KQkq - 3 10",
+      "Crownforge": "e2e3",
+      "Stockfish": "b1c3"
+    },
+    {
+      "source": "threats/protected-external.pgn",
+      "round": 51,
+      "ply": 20,
+      "fen": "rnbq1rk1/pp3ppp/3bp3/2p1N3/2NP4/2P1P3/P4PPP/R2QKB1R b KQ - 0 10",
+      "Crownforge": "d6e5",
+      "Stockfish": "c5d4"
+    },
+    {
+      "source": "threats/protected-external.pgn",
+      "round": 52,
+      "ply": 17,
+      "fen": "r2qkb1r/1p2pppp/p1n1bn2/3p4/2pP3N/P1N1P3/1PP1BPPP/R1BQ1RK1 w kq - 2 9",
+      "Crownforge": "b2b3",
+      "Stockfish": "f2f4"
+    },
+    {
+      "source": "passers/passers-external.pgn",
+      "round": 69,
+      "ply": 18,
+      "fen": "rnb1kb1r/ppq1pp1p/3p1np1/2p5/2P1P3/P1NP1NP1/1P3PBP/R1BQK2R b KQkq - 1 9",
+      "Crownforge": "f8g7",
+      "Stockfish": "c8g4"
+    },
+    {
+      "source": "passers/passers-external.pgn",
+      "round": 70,
+      "ply": 18,
+      "fen": "rn2kb1r/1p2pppp/pq2bn2/2ppN3/3P4/P1P1B3/1PQ1PPPP/RN2KB1R b KQkq - 1 9",
+      "Crownforge": "c5d4",
+      "Stockfish": "b8d7"
+    },
+    {
+      "source": "passers/passers-external.pgn",
+      "round": 71,
+      "ply": 19,
+      "fen": "r1bqk2r/pp1nbpp1/4p2p/2ppP3/P2n1P2/2NP1B2/1PPB2PP/R2QK1NR w KQkq - 1 10",
+      "Crownforge": "c3b5",
+      "Stockfish": "c3e2"
+    },
+    {
+      "source": "passers/passers-external.pgn",
+      "round": 72,
+      "ply": 17,
+      "fen": "rnbq1rk1/ppp2ppp/5b2/3Pp3/8/2P2N2/PPQP1PPP/RNB2RK1 w - - 1 9",
+      "Crownforge": "d2d4",
+      "Stockfish": "c3c4"
+    },
+    {
+      "source": "passers/passers-external.pgn",
+      "round": 73,
+      "ply": 17,
+      "fen": "rnbq1rk1/p1b2ppp/1p2pn2/2Pp2B1/8/P1PP2P1/4PPBP/RN1QK1NR w KQ - 0 9",
+      "Crownforge": "g1f3",
+      "Stockfish": "c5b6"
+    },
+    {
+      "source": "passers/passers-external.pgn",
+      "round": 74,
+      "ply": 17,
+      "fen": "rnbq1rk1/pp2ppbp/2p2np1/3p4/1P1P4/P3PN2/2PBBPPP/RN1QK2R w KQ - 0 9",
+      "Crownforge": "b1c3",
+      "Stockfish": "c2c4"
+    },
+    {
+      "source": "passers/passers-external.pgn",
+      "round": 75,
+      "ply": 18,
+      "fen": "rn2kb1r/1pq1pppp/p1p2n2/3pN3/2PP4/4P2P/PP2QPP1/RNB1K2R b KQkq - 0 9",
+      "Crownforge": "d5c4",
+      "Stockfish": "b8d7"
+    },
+    {
+      "source": "passers/passers-external.pgn",
+      "round": 76,
+      "ply": 18,
+      "fen": "r2qkb1r/pp1n1pp1/4pn1p/2pp1b2/3P1B2/P1P1PN1P/1P1N1PP1/R1Q1KB1R b KQkq - 1 9",
+      "Crownforge": "c5d4",
+      "Stockfish": "a8c8"
+    },
+    {
+      "source": "quiescence/horizon-external.pgn",
+      "round": 97,
+      "ply": 17,
+      "fen": "rnb1kb1r/pp2pppp/1qp5/3p4/3P4/2P4P/PP1KPPPB/R2Q1BNR w kq - 1 9",
+      "Crownforge": "d2c1",
+      "Stockfish": "d1c2"
+    },
+    {
+      "source": "quiescence/horizon-external.pgn",
+      "round": 98,
+      "ply": 17,
+      "fen": "rn1qk2r/1pp1bpp1/4bn1p/p2p4/3P4/P3PN2/1PQ2PPP/RNB1KB1R w KQkq - 2 9",
+      "Crownforge": "b1c3",
+      "Stockfish": "f1d3"
+    },
+    {
+      "source": "quiescence/horizon-external.pgn",
+      "round": 99,
+      "ply": 20,
+      "fen": "r1b2rk1/ppqn1ppp/2pb1n2/4p3/P1B1P3/5N1P/1PPNQPP1/R1B2RK1 b - - 6 10",
+      "Crownforge": "d7c5",
+      "Stockfish": "a7a5"
+    },
+    {
+      "source": "quiescence/horizon-external.pgn",
+      "round": 100,
+      "ply": 18,
+      "fen": "r2qkb1r/ppp3pp/2nppn2/8/4PN2/5N1P/PPPP2P1/R1BQK2R b KQkq - 0 9",
+      "Crownforge": "f6e4",
+      "Stockfish": "e6e5"
+    },
+    {
+      "source": "quiescence/horizon-external.pgn",
+      "round": 101,
+      "ply": 17,
+      "fen": "rnbqkb1r/4pppp/p4n2/3p4/P2P4/2p5/1P2BPPP/RNBQK1NR w KQkq - 0 9",
+      "Crownforge": "b1c3",
+      "Stockfish": "b2c3"
+    },
+    {
+      "source": "quiescence/horizon-external.pgn",
+      "round": 102,
+      "ply": 17,
+      "fen": "rn2kb1r/ppp1pppp/4b2n/q7/8/2NP3P/PPPBNP2/R2QKB1R w KQkq - 1 9",
+      "Crownforge": "e2f4",
+      "Stockfish": "f1g2"
+    },
+    {
+      "source": "quiescence/horizon-external.pgn",
+      "round": 103,
+      "ply": 17,
+      "fen": "r2qkb1r/1p2pppp/p1p2n2/n2p3b/Q2P4/2P1PN2/PP2BPPP/RNB1K2R w KQkq - 0 9",
+      "Crownforge": "b1d2",
+      "Stockfish": "a4c2"
+    },
+    {
+      "source": "quiescence/horizon-external.pgn",
+      "round": 104,
+      "ply": 17,
+      "fen": "r1b2b1r/pp2kppp/n2Npn2/2P5/4p3/8/PPP2PPP/R1BBK1NR w KQ - 5 9",
+      "Crownforge": "c1e3",
+      "Stockfish": "b2b4"
+    },
+    {
+      "source": "continuation/context-external.pgn",
+      "round": 1,
+      "ply": 19,
+      "fen": "r1bqk2r/pp3ppp/2p2n2/3pn3/8/P1P1P3/1PQN1PPP/R1B1KB1R w KQkq - 0 10",
+      "Crownforge": "h2h3",
+      "Stockfish": "f1e2"
+    },
+    {
+      "source": "continuation/context-external.pgn",
+      "round": 2,
+      "ply": 18,
+      "fen": "rnb1k2r/ppp2ppp/2qb1n2/4p3/1P6/P1NQ1B2/2PP1PPP/R1B1K1NR b KQkq - 6 9",
+      "Crownforge": "c6b6",
+      "Stockfish": "c6d7"
+    },
+    {
+      "source": "continuation/context-external.pgn",
+      "round": 3,
+      "ply": 17,
+      "fen": "r1bqk2r/1pp2pp1/3b1n1p/p2Pp3/3n4/P2PN3/1PP1BPPP/R1BQK1NR w KQkq - 0 9",
+      "Crownforge": "g1f3",
+      "Stockfish": "c2c3"
+    },
+    {
+      "source": "continuation/context-external.pgn",
+      "round": 4,
+      "ply": 18,
+      "fen": "r1bq1rk1/3pbppp/ppn1pn2/2p5/2PP4/PPN1PN2/4BPPP/R1BQ1RK1 b - - 0 9",
+      "Crownforge": "d7d5",
+      "Stockfish": "c5d4"
+    },
+    {
+      "source": "continuation/context-external.pgn",
+      "round": 5,
+      "ply": 20,
+      "fen": "r1b1kb1r/ppp2ppp/5n2/8/8/2P2BP1/PP2P2P/RNB1K2R b KQ - 0 10",
+      "Crownforge": "c7c6",
+      "Stockfish": "a7a5"
+    },
+    {
+      "source": "continuation/context-external.pgn",
+      "round": 6,
+      "ply": 17,
+      "fen": "r3kbnr/1p1npppp/p7/1B1p1b2/3P4/1P2P3/1P1B1PPP/RN2K1NR w KQkq - 0 9",
+      "Crownforge": "b1c3",
+      "Stockfish": "g1f3"
+    },
+    {
+      "source": "continuation/context-external.pgn",
+      "round": 7,
+      "ply": 17,
+      "fen": "r3k1nr/ppqnbppp/2pp4/4p3/2P1P3/1QN2BP1/PP1P1P1P/R1B1K2R w KQkq - 1 9",
+      "Crownforge": "e1g1",
+      "Stockfish": "d2d3"
+    },
+    {
+      "source": "continuation/context-external.pgn",
+      "round": 8,
+      "ply": 19,
+      "fen": "rnbq1rk1/p3bpp1/2p1pn1p/1p6/2B5/P1N1PN2/1PQP1PPP/R1B2RK1 w - - 0 10",
+      "Crownforge": "c4e2",
+      "Stockfish": "c4a2"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 33,
+      "ply": 19,
+      "fen": "r2qk2r/p1pb1pp1/3bpn2/2pp3p/2PP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 10",
+      "Crownforge": "c4d5",
+      "Stockfish": "b1c3"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 34,
+      "ply": 18,
+      "fen": "1r1qk2r/p1pn1ppp/Q2bpn2/3p4/3Pb3/2P2N2/PP1NPPPP/R1B1KB1R b KQk - 6 9",
+      "Crownforge": "e4g6",
+      "Stockfish": "e8g8"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 35,
+      "ply": 17,
+      "fen": "rnb1kb1r/2q1pppp/2p2n2/p1Pp4/1P6/P1N2N2/4PPPP/R1BQKB1R w KQkq - 0 9",
+      "Crownforge": "b4b5",
+      "Stockfish": "c1b2"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 36,
+      "ply": 18,
+      "fen": "rnbq1rk1/pp2bppp/5n2/2ppP3/3P4/P2B1N2/1P3PPP/RNBQK2R b KQ - 0 9",
+      "Crownforge": "f6e4",
+      "Stockfish": "f6d7"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 37,
+      "ply": 19,
+      "fen": "rn2k2r/pp3ppp/1q2pn2/3p4/1b1P4/4P2P/PP3PP1/RNBQKB1R w KQkq - 1 10",
+      "Crownforge": "b1c3",
+      "Stockfish": "c1d2"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 38,
+      "ply": 17,
+      "fen": "r2qk2r/pppbppb1/2n2np1/3p3p/3P4/2PBPN2/PPQ2PPP/RNB1K2R w KQkq - 2 9",
+      "Crownforge": "e1g1",
+      "Stockfish": "b1d2"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 39,
+      "ply": 18,
+      "fen": "rn1qkb1r/ppp3pp/5p2/4pb2/3P4/2P4P/P1P1NPP1/R1BQKB1R b KQkq - 0 9",
+      "Crownforge": "c7c5",
+      "Stockfish": "d8d5"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 40,
+      "ply": 18,
+      "fen": "rnbqk2r/p1p2pp1/1p1p1n1p/8/2PPp2B/2P1P3/P4PPP/R2QKBNR b KQkq - 0 9",
+      "Crownforge": "b8c6",
+      "Stockfish": "g7g5"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 41,
+      "ply": 17,
+      "fen": "r2qkb1r/p1pn1ppp/1p2p3/3pB2n/P2P4/2P1PN2/1P3PPP/RN1Q1K1R w kq - 0 9",
+      "Crownforge": "f1g1",
+      "Stockfish": "d1e2"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 42,
+      "ply": 18,
+      "fen": "r1bq1rk1/pppnB1pp/2np4/4pP2/7N/2PP4/PP2BPPP/RN1QK2R b KQ - 0 9",
+      "Crownforge": "d8e7",
+      "Stockfish": "c6e7"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 43,
+      "ply": 17,
+      "fen": "r2qk2r/pp1bbpp1/2n1pn1p/2pp4/2P2P2/N3PN2/PP1PB1PP/R1BQ1RK1 w kq - 1 9",
+      "Crownforge": "f3e5",
+      "Stockfish": "b2b3"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 44,
+      "ply": 19,
+      "fen": "r1bq1rk1/1p2ppbp/2n2np1/p2p4/3P4/P1NBPN2/1P3PPP/R1BQ1RK1 w - - 3 10",
+      "Crownforge": "c1d2",
+      "Stockfish": "h2h3"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 45,
+      "ply": 17,
+      "fen": "rnb2rk1/ppq2pbp/2pp1np1/4p3/3PP3/2P2NP1/PP3PBP/RNBQR1K1 w - - 1 9",
+      "Crownforge": "b1d2",
+      "Stockfish": "a2a4"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 46,
+      "ply": 17,
+      "fen": "r2qkb1r/1p1n1ppp/2p1pn2/p4b2/4N3/3P4/PPPNBPPP/R1BQ1RK1 w kq - 0 9",
+      "Crownforge": "f1e1",
+      "Stockfish": "a2a4"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 47,
+      "ply": 19,
+      "fen": "r2qkb1r/1p1n1p1p/p1p2np1/4pb2/P2PN3/2PB1P2/1PQ3PP/R1B1K1NR w KQkq - 0 10",
+      "Crownforge": "e4f6",
+      "Stockfish": "g1e2"
+    },
+    {
+      "source": "continuation/second/return-external.pgn",
+      "round": 48,
+      "ply": 17,
+      "fen": "r2qkb1r/pp1bpppp/3p1n2/3P4/8/4PB2/PP3PPP/RNBQK2R w KQkq - 1 9",
+      "Crownforge": "b1c3",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "continuation/combined/both-external.pgn",
+      "round": 97,
+      "ply": 18,
+      "fen": "r1bqk2r/1p1n1ppp/3bpn2/2pp4/B2P1P2/P1P1P3/1P1N2PP/R1BQK1NR b KQkq - 0 9",
+      "Crownforge": "e8g8",
+      "Stockfish": "c5d4"
+    },
+    {
+      "source": "continuation/combined/both-external.pgn",
+      "round": 98,
+      "ply": 18,
+      "fen": "r1b2rk1/ppq1bppp/2n1pn2/2pp4/2PP4/1PN1PNP1/P4PBP/R1BQ1RK1 b - - 4 9",
+      "Crownforge": "c5d4",
+      "Stockfish": "f8d8"
+    },
+    {
+      "source": "continuation/combined/both-external.pgn",
+      "round": 99,
+      "ply": 25,
+      "fen": "r1bq1rk1/pp3ppp/5b2/2pPB3/2B1n3/7P/PP3PP1/RN1Q1RK1 w - - 1 13",
+      "Crownforge": "e5f6",
+      "Stockfish": "f2f4"
+    },
+    {
+      "source": "continuation/combined/both-external.pgn",
+      "round": 100,
+      "ply": 17,
+      "fen": "r1bq1rk1/pp3ppp/2nbpn2/3p4/3P4/2NBPN1P/PP3PP1/R1BQK2R w KQ - 3 9",
+      "Crownforge": "a2a3",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "continuation/combined/both-external.pgn",
+      "round": 101,
+      "ply": 17,
+      "fen": "rnb1k2r/ppp2ppp/8/4N2n/4PB2/2P5/PP3bPP/RN1K1B1R w kq - 2 9",
+      "Crownforge": "f1b5",
+      "Stockfish": "f4c1"
+    },
+    {
+      "source": "continuation/combined/both-external.pgn",
+      "round": 102,
+      "ply": 19,
+      "fen": "r2qkb1r/pb1p1ppp/1p2pn2/8/P2N4/1P1nP3/1BP2PPP/RN1Q1RK1 w kq - 0 10",
+      "Crownforge": "d1d3",
+      "Stockfish": "c2d3"
+    },
+    {
+      "source": "continuation/combined/both-external.pgn",
+      "round": 103,
+      "ply": 18,
+      "fen": "r1bqk2r/pp1n1ppp/3bpn2/2p5/3PB3/1P3N2/PBPN1PPP/R2QK2R b KQkq - 1 9",
+      "Crownforge": "c5d4",
+      "Stockfish": "e8g8"
+    },
+    {
+      "source": "continuation/combined/both-external.pgn",
+      "round": 104,
+      "ply": 17,
+      "fen": "r3kb1r/1pp1pp2/p1nq1np1/3p1b1p/3P4/2P1PN1P/PP1N1PP1/R1BQKB1R w KQkq - 0 9",
+      "Crownforge": "f3h4",
+      "Stockfish": "d1b3"
+    },
+    {
+      "source": "races/race-external.pgn",
+      "round": 1,
+      "ply": 19,
+      "fen": "r1bq1rk1/1p2ppbp/p1np1np1/8/3P4/2P2NP1/PP1N1PBP/R1BQ1RK1 w - - 6 10",
+      "Crownforge": "f1e1",
+      "Stockfish": "d2c4"
+    },
+    {
+      "source": "races/race-external.pgn",
+      "round": 2,
+      "ply": 18,
+      "fen": "r3kb1r/pp1qpppp/2n2n2/2pp4/Q7/2PP2P1/PP2PPBP/RNB1K2R b KQkq - 1 9",
+      "Crownforge": "e7e5",
+      "Stockfish": "e7e6"
+    },
+    {
+      "source": "races/race-external.pgn",
+      "round": 3,
+      "ply": 18,
+      "fen": "r1bqk2r/p2nbpp1/1pp1pn1p/3p4/3PP3/2P2N2/PPQNBPPP/R1B2RK1 b kq - 0 9",
+      "Crownforge": "c8b7",
+      "Stockfish": "d5e4"
+    },
+    {
+      "source": "races/race-external.pgn",
+      "round": 4,
+      "ply": 18,
+      "fen": "r1bqk2r/ppp2pp1/2nbpn1p/3p4/P1PP4/4PN2/1P1B1PPP/RN1QKB1R b KQkq - 0 9",
+      "Crownforge": "e8g8",
+      "Stockfish": "d5c4"
+    },
+    {
+      "source": "races/race-external.pgn",
+      "round": 5,
+      "ply": 17,
+      "fen": "r1bqkb1r/1p3ppp/p1n1p3/3p4/3pn3/1PP1PN2/PB1NBPPP/R2QK2R w KQkq - 0 9",
+      "Crownforge": "c3d4",
+      "Stockfish": "d2e4"
+    },
+    {
+      "source": "races/race-external.pgn",
+      "round": 6,
+      "ply": 18,
+      "fen": "rn1qk2r/pb2bppp/1p2pn2/2pP4/8/BPN1PN2/P2PBPPP/R2Q1RK1 b kq - 0 9",
+      "Crownforge": "e6d5",
+      "Stockfish": "f6d5"
+    },
+    {
+      "source": "races/race-external.pgn",
+      "round": 7,
+      "ply": 17,
+      "fen": "r3kbnr/1p1n1ppp/1pp1p3/3p1b2/3P4/P1P1PN2/1P1N1PPP/R1B1KB1R w KQkq - 3 9",
+      "Crownforge": "f1e2",
+      "Stockfish": "b2b3"
+    },
+    {
+      "source": "races/race-external.pgn",
+      "round": 8,
+      "ply": 19,
+      "fen": "r2qkb1r/pppb1ppp/4n3/3Np3/4P3/2P5/PP3PPP/R1BQKB1R w KQkq - 1 10",
+      "Crownforge": "f1e2",
+      "Stockfish": "a2a4"
+    },
+    {
+      "source": "scouts/scout-external.pgn",
+      "round": 1,
+      "ply": 18,
+      "fen": "1rbqk2r/ppp1npb1/2np2pp/4p3/2P5/2NP1NP1/PP1BPPBP/2RQK2R b Kk - 1 9",
+      "Crownforge": "c8g4",
+      "Stockfish": "e8g8"
+    },
+    {
+      "source": "scouts/scout-external.pgn",
+      "round": 2,
+      "ply": 17,
+      "fen": "r3kb1r/ppqb1ppp/2n2n2/3pp3/P7/1N2PN1P/1PPP1PP1/R1BQKB1R w KQkq - 1 9",
+      "Crownforge": "a4a5",
+      "Stockfish": "f1e2"
+    },
+    {
+      "source": "scouts/scout-external.pgn",
+      "round": 3,
+      "ply": 17,
+      "fen": "r2qkbnr/1p1b1ppp/p3p3/n1p1P3/P1Bp3P/3P4/1PP1QPP1/RNB1K1NR w KQkq - 0 9",
+      "Crownforge": "c4a2",
+      "Stockfish": "b1d2"
+    },
+    {
+      "source": "scouts/scout-external.pgn",
+      "round": 4,
+      "ply": 18,
+      "fen": "1r1qk2r/p1pnbppp/2Q2nb1/3pp3/7N/2PP2P1/PP1NPP1P/R1B1KB1R b KQk - 4 9",
+      "Crownforge": "e8g8",
+      "Stockfish": "g6h5"
+    },
+    {
+      "source": "scouts/scout-external.pgn",
+      "round": 5,
+      "ply": 18,
+      "fen": "r3kb1r/2p1pppp/ppnq4/3p1b1n/3P4/N1P1BNP1/PP2PP1P/R2QKB1R b KQkq - 0 9",
+      "Crownforge": "a8d8",
+      "Stockfish": "e7e6"
+    },
+    {
+      "source": "scouts/scout-external.pgn",
+      "round": 6,
+      "ply": 24,
+      "fen": "r1b1k2r/pp2bppp/2N5/q3n3/5B2/2N5/PP3PPP/R2QKB1R b KQkq - 0 12",
+      "Crownforge": "e5c6",
+      "Stockfish": "b7c6"
+    },
+    {
+      "source": "scouts/scout-external.pgn",
+      "round": 7,
+      "ply": 17,
+      "fen": "r3kb1r/1pp1nppp/p1np1q2/8/3pP1b1/2P2N2/PP2BPPP/RNBQ1R1K w kq - 4 9",
+      "Crownforge": "f3d4",
+      "Stockfish": "c1g5"
+    },
+    {
+      "source": "scouts/scout-external.pgn",
+      "round": 8,
+      "ply": 21,
+      "fen": "r3k1nr/1p1n1ppp/p2bp1b1/2pp4/4PP2/N1PP2P1/PP4BP/R1B1K1NR w KQkq - 1 11",
+      "Crownforge": "e4d5",
+      "Stockfish": "g1h3"
+    },
+    {
+      "source": "incursion/incursion-external.pgn",
+      "round": 41,
+      "ply": 18,
+      "fen": "r1bqkb1r/pp2pppp/2p2n2/3p4/3PnB1P/1QP2NP1/PP2PPB1/RN2K2R b KQkq - 2 9",
+      "Crownforge": "e7e6",
+      "Stockfish": "f6h5"
+    },
+    {
+      "source": "incursion/incursion-external.pgn",
+      "round": 42,
+      "ply": 23,
+      "fen": "r2qkb1r/1p2n1pp/p1pp4/5b2/3PQ3/2P5/PP1B1PPP/RN2K1NR w KQkq - 0 12",
+      "Crownforge": "e4e2",
+      "Stockfish": "e4e3"
+    },
+    {
+      "source": "incursion/incursion-external.pgn",
+      "round": 43,
+      "ply": 17,
+      "fen": "r1b1k2r/ppppqpp1/2n2n1p/8/1b1NP3/2NQ4/PPP2PPP/R1B1KB1R w KQkq - 4 9",
+      "Crownforge": "d4c6",
+      "Stockfish": "c1d2"
+    },
+    {
+      "source": "incursion/incursion-external.pgn",
+      "round": 44,
+      "ply": 18,
+      "fen": "rnbqk2r/1p2bpp1/p2p1n1p/4p3/1P2P3/3P1N1P/P3BPP1/RNBQ1RK1 b kq - 0 9",
+      "Crownforge": "e8g8",
+      "Stockfish": "b8c6"
+    },
+    {
+      "source": "incursion/incursion-external.pgn",
+      "round": 45,
+      "ply": 18,
+      "fen": "r1bqkb1r/p2npp1p/5np1/N1p5/Qp1P4/5N1P/PP1BPPP1/R3KB1R b KQkq - 1 9",
+      "Crownforge": "f6e4",
+      "Stockfish": "f8g7"
+    },
+    {
+      "source": "incursion/incursion-external.pgn",
+      "round": 46,
+      "ply": 17,
+      "fen": "r1bqk2r/1p2bppp/2np1n2/p1p1p3/2P1P3/P1NPBN2/1P2BPPP/R2QK2R w KQkq - 0 9",
+      "Crownforge": "c3d5",
+      "Stockfish": "h2h3"
+    },
+    {
+      "source": "incursion/incursion-external.pgn",
+      "round": 47,
+      "ply": 17,
+      "fen": "rnbqk2r/p3ppbp/2p2np1/1p6/2pPPB2/5N1P/PPQN1PP1/R3KB1R w KQkq - 0 9",
+      "Crownforge": "a1d1",
+      "Stockfish": "b2b3"
+    },
+    {
+      "source": "incursion/incursion-external.pgn",
+      "round": 48,
+      "ply": 17,
+      "fen": "r2qk2r/p1pn1ppp/2bbpn2/3p4/5P2/2PP1N2/PPQ1P1PP/RNB1KB1R w KQkq - 4 9",
+      "Crownforge": "c3c4",
+      "Stockfish": "g2g3"
+    },
+    {
+      "source": "repetitions/visit-external.pgn",
+      "round": 73,
+      "ply": 19,
+      "fen": "r1bk1b1r/pppn1ppp/8/1N2n3/8/4PN2/PP3PPP/R1BK1B1R w - - 2 10",
+      "Crownforge": "b5d4",
+      "Stockfish": "f1e2"
+    },
+    {
+      "source": "repetitions/visit-external.pgn",
+      "round": 74,
+      "ply": 18,
+      "fen": "r1bqkb1r/ppp2p1p/5np1/4p3/4P3/3B3P/PPPN1PP1/R1BQK2R b KQkq - 1 9",
+      "Crownforge": "c8e6",
+      "Stockfish": "f8g7"
+    },
+    {
+      "source": "repetitions/visit-external.pgn",
+      "round": 75,
+      "ply": 19,
+      "fen": "2rqk2r/pp1nppbp/5np1/2pp4/8/1P1PPN1P/PBPN1PP1/R2QK2R w KQk - 4 10",
+      "Crownforge": "e3e4",
+      "Stockfish": "c2c4"
+    },
+    {
+      "source": "repetitions/visit-external.pgn",
+      "round": 76,
+      "ply": 17,
+      "fen": "r1b1k2r/ppqn1ppp/2nbp3/2pp4/3P4/2P1PN2/PPBN1PPP/R1BQK2R w KQkq - 5 9",
+      "Crownforge": "d4c5",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "repetitions/visit-external.pgn",
+      "round": 77,
+      "ply": 17,
+      "fen": "r1b1k1nr/pp2bppp/q3p3/2ppP1N1/3P4/2P5/PP3PPP/RNBQK2R w KQkq d6 0 9",
+      "Crownforge": "e5d6",
+      "Stockfish": "d4c5"
+    },
+    {
+      "source": "repetitions/visit-external.pgn",
+      "round": 78,
+      "ply": 17,
+      "fen": "rn2kb1r/pp2ppp1/1qp2n1p/3p3b/3P1B1N/2P5/PPQNPPPP/R3KB1R w KQkq - 2 9",
+      "Crownforge": "f4g3",
+      "Stockfish": "f4e5"
+    },
+    {
+      "source": "repetitions/visit-external.pgn",
+      "round": 79,
+      "ply": 18,
+      "fen": "rnbq1rk1/p3ppbp/2p3p1/1p1n4/3P4/1B3N2/PPP1NPPP/R1BQ1RK1 b - - 1 9",
+      "Crownforge": "a7a5",
+      "Stockfish": "b8d7"
+    },
+    {
+      "source": "repetitions/visit-external.pgn",
+      "round": 80,
+      "ply": 17,
+      "fen": "r1bqkb1r/1p1n1pp1/p3pn1p/3p4/3p4/1PP1P1P1/P2NNPBP/R1BQK2R w KQkq - 0 9",
+      "Crownforge": "c3d4",
+      "Stockfish": "e3d4"
+    },
+    {
+      "source": "approach/approach-external.pgn",
+      "round": 105,
+      "ply": 17,
+      "fen": "r1b1kb1r/1pqn1ppp/2p2n2/p1Ppp3/3P4/2NBP2P/PP2NPP1/R1BQK2R w KQkq - 0 9",
+      "Crownforge": "e2g3",
+      "Stockfish": "e1g1"
+    },
+    {
+      "source": "approach/approach-external.pgn",
+      "round": 106,
+      "ply": 19,
+      "fen": "r1bqk2r/pppp1pp1/5b2/3Np3/3nP2p/P2P2P1/1PP2PBP/R2QK1NR w KQkq - 0 10",
+      "Crownforge": "c2c3",
+      "Stockfish": "f2f4"
+    },
+    {
+      "source": "approach/approach-external.pgn",
+      "round": 107,
+      "ply": 17,
+      "fen": "r1bqkb1r/ppn2pp1/2p2n1p/3p4/3P1N2/4PN2/PP3PPP/R1BQKB1R w KQkq - 2 9",
+      "Crownforge": "h2h3",
+      "Stockfish": "f1d3"
+    },
+    {
+      "source": "approach/approach-external.pgn",
+      "round": 108,
+      "ply": 17,
+      "fen": "r1bqk2r/1pp2pp1/p1nbpn1p/P7/2B5/2N1PN1P/1P1P1PP1/R1BQK2R w KQkq - 2 9",
+      "Crownforge": "e1g1",
+      "Stockfish": "d2d4"
+    },
+    {
+      "source": "approach/approach-external.pgn",
+      "round": 109,
+      "ply": 17,
+      "fen": "r1bqk2r/1pp1ppb1/2np1np1/p7/P3PP1p/2PP3P/1PN3P1/R1BQKBNR w KQkq - 0 9",
+      "Crownforge": "c1e3",
+      "Stockfish": "f1e2"
+    },
+    {
+      "source": "approach/approach-external.pgn",
+      "round": 110,
+      "ply": 17,
+      "fen": "rnq1kb1r/ppp1pppb/3p1n1p/8/2P5/PQNPPN2/1P3PPP/R1B1KB1R w KQkq - 3 9",
+      "Crownforge": "e3e4",
+      "Stockfish": "b3d1"
+    },
+    {
+      "source": "approach/approach-external.pgn",
+      "round": 111,
+      "ply": 20,
+      "fen": "rnbqk2r/pp1p1ppp/4p3/1P6/3P4/8/PP1Q1PPP/R3KBNR b KQkq - 0 10",
+      "Crownforge": "d7d5",
+      "Stockfish": "e8g8"
+    },
+    {
+      "source": "approach/approach-external.pgn",
+      "round": 112,
+      "ply": 19,
+      "fen": "rnb1k2r/pp2bppp/4p3/3n4/8/1N4P1/PP2PP1P/RNB1KB1R w KQkq - 0 10",
+      "Crownforge": "a2a3",
+      "Stockfish": "f1g2"
+    },
+    {
+      "source": "shelter/shelter-external.pgn",
+      "round": 137,
+      "ply": 21,
+      "fen": "r1bqk2r/pp2bp1p/2p2np1/2np4/5B2/2P2N1P/PPQNPPP1/R3KB1R w KQkq - 0 11",
+      "Crownforge": "g2g4",
+      "Stockfish": "f3d4"
+    },
+    {
+      "source": "shelter/shelter-external.pgn",
+      "round": 138,
+      "ply": 17,
+      "fen": "r1bqkbnr/1ppp2pp/p7/5p2/7Q/2P2N2/PP2PPPP/RN2KB1R w KQkq - 0 9",
+      "Crownforge": "h4g3",
+      "Stockfish": "h4a4"
+    },
+    {
+      "source": "shelter/shelter-external.pgn",
+      "round": 139,
+      "ply": 18,
+      "fen": "r1b1k2r/ppqn1ppp/3bp3/2pp4/3P1BQ1/2P1P3/PP1N1PPP/R3KB1R b KQkq - 1 9",
+      "Crownforge": "g7g6",
+      "Stockfish": "d6f4"
+    },
+    {
+      "source": "shelter/shelter-external.pgn",
+      "round": 140,
+      "ply": 18,
+      "fen": "r1bqk2r/pp1n1pp1/2pbp2p/3p3n/2PP4/5NP1/PPQBPP1P/RN2KB1R b KQkq - 0 9",
+      "Crownforge": "d5c4",
+      "Stockfish": "e8g8"
+    },
+    {
+      "source": "shelter/shelter-external.pgn",
+      "round": 141,
+      "ply": 18,
+      "fen": "r1b2rk1/ppp1bppp/2n2n2/3qp3/8/2PP1N1P/PP1NBPP1/R1BQ1RK1 b - - 6 9",
+      "Crownforge": "c8e6",
+      "Stockfish": "f8d8"
+    },
+    {
+      "source": "shelter/shelter-external.pgn",
+      "round": 142,
+      "ply": 17,
+      "fen": "r1bqk1nr/1p3ppp/p1n1pb2/2p5/3p4/1PP1PN1P/P2PBPP1/RNBQR1K1 w kq - 0 9",
+      "Crownforge": "e2d3",
+      "Stockfish": "e3d4"
+    },
+    {
+      "source": "shelter/shelter-external.pgn",
+      "round": 143,
+      "ply": 17,
+      "fen": "r1b1k2r/p1q1bppp/1pn1pn2/2pp4/4P3/P1PP1N2/1P1NBPPP/R1BQ1RK1 w kq - 0 9",
+      "Crownforge": "b2b4",
+      "Stockfish": "f1e1"
+    },
+    {
+      "source": "shelter/shelter-external.pgn",
+      "round": 144,
+      "ply": 18,
+      "fen": "r1bqkb1r/pp3p1p/2n5/2pNpp2/2PpP3/3P1N2/PP2BPPP/R2QK2R b KQkq - 2 9",
+      "Crownforge": "f8g7",
+      "Stockfish": "f5e4"
+    }
+  ]
+}

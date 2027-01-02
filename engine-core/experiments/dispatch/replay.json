@@ -1,0 +1,24 @@
+{
+  "dispatch-external": {
+    "pgn": "38449acb0a50dd95d92651d05524e11bc318ef7b5db9fe6dc35355e4514f5069",
+    "games": 24,
+    "plies": 2418,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "dispatch-default": {
+    "pgn": "49fd0b916169b1d22dbc0bbabc7ac0f6edfda7513993155af580c3ee03648895",
+    "games": 48,
+    "plies": 7271,
+    "totals": [
+      14,
+      13,
+      21
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

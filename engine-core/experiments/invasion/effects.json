@@ -1,0 +1,185 @@
+[
+  {
+    "round": 1,
+    "ply": 34,
+    "forecast": "Nd3",
+    "reference": "g4",
+    "gap": 500,
+    "choices": [
+      [
+        "c4",
+        "c4"
+      ],
+      [
+        "Nd3",
+        "g4"
+      ]
+    ],
+    "scores": {
+      "g4": 566,
+      "Nd3": 66,
+      "c4": 370
+    },
+    "delta": [
+      -304,
+      196
+    ]
+  },
+  {
+    "round": 1,
+    "ply": 40,
+    "forecast": "gxf3",
+    "reference": "Rxh3",
+    "gap": -30,
+    "choices": [
+      [
+        "gxf3",
+        "gxf3"
+      ],
+      [
+        "exf3",
+        "gxf3"
+      ]
+    ],
+    "scores": {
+      "Rxh3": 893,
+      "gxf3": 923,
+      "exf3": 330
+    },
+    "delta": [
+      -593,
+      0
+    ]
+  },
+  {
+    "round": 5,
+    "ply": 43,
+    "forecast": "g5",
+    "reference": "b6",
+    "gap": 251,
+    "choices": [
+      [
+        "Qd4",
+        "Qd4"
+      ],
+      [
+        "Qd4",
+        "Kc2"
+      ]
+    ],
+    "scores": {
+      "b6": 270,
+      "g5": 19,
+      "Qd4": 43,
+      "Rc1": 24,
+      "Kc2": -3
+    },
+    "delta": [
+      0,
+      -46
+    ]
+  },
+  {
+    "round": 5,
+    "ply": 47,
+    "forecast": "Qh7",
+    "reference": "Qd4",
+    "gap": 677,
+    "choices": [
+      [
+        "Rh7",
+        "Rh7"
+      ],
+      [
+        "Rh7",
+        "Rh7"
+      ]
+    ],
+    "scores": {
+      "Qd4": 30,
+      "Qh7": -647,
+      "Qf5": 44,
+      "Rh7": -33
+    },
+    "delta": [
+      0,
+      0
+    ]
+  },
+  {
+    "round": 6,
+    "ply": 43,
+    "forecast": "Qh8+",
+    "reference": "Bd5",
+    "gap": 190,
+    "choices": [
+      [
+        "Qh8+",
+        "Qh8+"
+      ],
+      [
+        "Nxf8",
+        "Qh8+"
+      ]
+    ],
+    "scores": {
+      "Bd5": 187,
+      "Qh8+": -3,
+      "Nxf8": -519
+    },
+    "delta": [
+      -516,
+      0
+    ]
+  },
+  {
+    "round": 6,
+    "ply": 45,
+    "forecast": "Nfe5+",
+    "reference": "Qh5",
+    "gap": 231,
+    "choices": [
+      [
+        "Nfe5+",
+        "Nfe5+"
+      ],
+      [
+        "Nfe5+",
+        "Qh5"
+      ]
+    ],
+    "scores": {
+      "Qh5": -10,
+      "Nfe5+": -241
+    },
+    "delta": [
+      0,
+      231
+    ]
+  },
+  {
+    "round": 6,
+    "ply": 46,
+    "forecast": "Rxh3",
+    "reference": "Bxh3",
+    "gap": 600,
+    "choices": [
+      [
+        "Rxh3",
+        "Bxh3"
+      ],
+      [
+        "Rxh3",
+        "Bxh3"
+      ]
+    ],
+    "scores": {
+      "Bxh3": 595,
+      "Rxh3": -5
+    },
+    "delta": [
+      0,
+      0
+    ]
+  }
+]

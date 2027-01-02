@@ -1,0 +1,96 @@
+{
+  "cases": 48,
+  "changed": 9,
+  "budgets": [
+    300000,
+    1200000
+  ],
+  "gains": [
+    -66,
+    -102
+  ],
+  "positive": false,
+  "details": [
+    {
+      "index": 4,
+      "previous": "O-O",
+      "trial": "Bb7",
+      "gains": [
+        4,
+        -2
+      ]
+    },
+    {
+      "index": 23,
+      "previous": "O-O",
+      "trial": "a4",
+      "gains": [
+        -36,
+        -43
+      ]
+    },
+    {
+      "index": 24,
+      "previous": "Rd1",
+      "trial": "e3",
+      "gains": [
+        7,
+        19
+      ]
+    },
+    {
+      "index": 25,
+      "previous": "Rc8",
+      "trial": "O-O",
+      "gains": [
+        34,
+        9
+      ]
+    },
+    {
+      "index": 27,
+      "previous": "Nc3",
+      "trial": "O-O",
+      "gains": [
+        -5,
+        -5
+      ]
+    },
+    {
+      "index": 29,
+      "previous": "Bf4",
+      "trial": "O-O",
+      "gains": [
+        23,
+        15
+      ]
+    },
+    {
+      "index": 36,
+      "previous": "O-O",
+      "trial": "Bf5",
+      "gains": [
+        -31,
+        -32
+      ]
+    },
+    {
+      "index": 37,
+      "previous": "O-O",
+      "trial": "Nbd2",
+      "gains": [
+        -2,
+        -6
+      ]
+    },
+    {
+      "index": 45,
+      "previous": "Nc3",
+      "trial": "Qa4+",
+      "gains": [
+        -60,
+        -57
+      ]
+    }
+  ]
+}

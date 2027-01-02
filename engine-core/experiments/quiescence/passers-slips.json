@@ -1,0 +1,74 @@
+{
+  "reference": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "sha256": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "games": 16,
+  "sources": {
+    "passers-external.pgn": "04cf1c1e9a86679af6815ed271fdc443b24a6273eb7a76d71bf5c4c3f67088dc"
+  },
+  "decisions": [
+    {
+      "round": "69",
+      "fen": "r1b2rk1/1pq1ppbp/p1n2np1/2p5/2P1P3/P1NP1NPP/5PB1/1RBQ1RK1 b - - 1 14",
+      "ply": 28,
+      "move": "Rd8",
+      "suggestion": "Nd7",
+      "best_cp": -40,
+      "played_cp": -155,
+      "reply": "14...Rd8 15. Nd5 Nxd5 16. exd5 Nd4 17. Nxd4",
+      "alternative": "14...Nd7 15. Nd5"
+    },
+    {
+      "round": "70",
+      "fen": "3rkb1r/1pq1pppp/p1n1bn2/3pN3/N2P4/P3B3/1PQ1PPPP/2R1KB1R b Kk - 6 13",
+      "ply": 26,
+      "move": "Ng4",
+      "suggestion": "Rc8",
+      "best_cp": -55,
+      "played_cp": -249,
+      "reply": "13...Ng4 14. Bf4",
+      "alternative": "13...Rc8 14. Qb3"
+    },
+    {
+      "round": "71",
+      "fen": "3r1rk1/pp1bbpp1/q3p1np/P1p1P2N/3p1P2/1P1P1NQ1/2PB2PP/R4RK1 b - - 0 19",
+      "ply": 38,
+      "move": "Rfe8",
+      "suggestion": "Qc6",
+      "best_cp": -109,
+      "played_cp": -294,
+      "reply": "19...Rfe8 20. Qh3",
+      "alternative": "19...Qc6 20. Rae1"
+    },
+    {
+      "round": "73",
+      "fen": "1b1rr1k1/1b3pp1/1pn2q1p/1N1pp3/P7/2PP2P1/2QNPPBP/1R3RK1 b - - 3 18",
+      "ply": 36,
+      "move": "d4",
+      "suggestion": "Na5",
+      "best_cp": -136,
+      "played_cp": -257,
+      "reply": "18...d4 19. Qb2 Na5 20. cxd4 exd4 21. Nf3",
+      "alternative": "18...Na5 19. Nb3 Nxb3 20. Qxb3 Ba8 21. Na3"
+    },
+    {
+      "round": "76",
+      "fen": "2rqkbr1/1p1n1p2/p3pn1p/2pp1bp1/3P4/P1P1PN1P/1P1NBPPB/R1Q2RK1 w - - 2 13",
+      "ply": 25,
+      "move": "Re1",
+      "suggestion": "dxc5",
+      "best_cp": -33,
+      "played_cp": -152,
+      "reply": "13. Re1 h5",
+      "alternative": "13. dxc5 Nxc5"
+    }
+  ]
+}

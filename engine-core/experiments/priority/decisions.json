@@ -1,0 +1,243 @@
+{
+  "engines": [
+    "0afc5a6b4722fb6a624243b4a6431c881ddd84c1536e6916bd9120ea759115f2",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "inputs": {
+    "revisit.json": "a81daf26f5ab6bebc52068582416df631ec494b6cf6afc7c2bd9c948d011159c",
+    "castle/moves.json": "59d17379875f95dd303884b8e481354e4be983ec9428e3153ce4055077c054c5",
+    "castle/extra.json": "95ea9d46b0e4f07945f827317f76ae89f8b7d4132b013b20c4a9373f99456d92",
+    "contact/extra.json": "3bb6e39feeedb266814721bbdb23a2986697f2e4ce5f728ac2638d5aebfa4a75"
+  },
+  "rows": [
+    {
+      "game": 1,
+      "lines": [
+        {
+          "requested": 61440,
+          "used": 61440,
+          "depth": 8,
+          "choice": "Qd4",
+          "score": 4,
+          "pv": "18. Qd4 Qc7 19. Qxc4 Bc5+ 20. Kh1 Bf5 21. Bd3 Bg6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Qd4",
+          "score": -38,
+          "pv": "18. Qd4 Qc7 19. Qxc4 Qa7+ 20. Kh1 Bf5 21. Rb2 Bxa3"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 3,
+      "lines": [
+        {
+          "requested": 92096,
+          "used": 92096,
+          "depth": 8,
+          "choice": "Rc8",
+          "score": 2,
+          "pv": "17...Rc8 18. Ne5 O-O 19. Qf2 Nc6 20. Qxh4 Nxe5 21. fxe5"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "O-O",
+          "score": -18,
+          "pv": "17...O-O 18. Ne5 Nh7 19. Nxh7 Kxh7 20. Qf2 Nc6 21. g5"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 4,
+      "lines": [
+        {
+          "requested": 146816,
+          "used": 146816,
+          "depth": 10,
+          "choice": "Bh6",
+          "score": -39,
+          "pv": "17. Bh6 hxg3 18. hxg3 Re8 19. g4 Bc5+ 20. d4 Rxe1+"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Bh6",
+          "score": -55,
+          "pv": "17. Bh6 hxg3 18. hxg3 Re8 19. g4 Bc5+ 20. d4 Rxe1+"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 9,
+      "lines": [
+        {
+          "requested": 70208,
+          "used": 70208,
+          "depth": 8,
+          "choice": "Qxd7+",
+          "score": -14,
+          "pv": "16. Qxd7+ Kxd7 17. O-O Kxc7 18. Rfe1 Rhe8 19. Nd5+ Kd7"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Qxd7+",
+          "score": -4,
+          "pv": "16. Qxd7+ Kxd7 17. O-O Rxc7 18. Rfe1 Ke8 19. Rad1 Bg7"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 10,
+      "lines": [
+        {
+          "requested": 149824,
+          "used": 149824,
+          "depth": 8,
+          "choice": "Nec6",
+          "score": 27,
+          "pv": "18...Nec6 19. Qc4 a6 20. Ne4 Be7 21. Bg2 b5 22. Qd3"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Nec6",
+          "score": -13,
+          "pv": "18...Nec6 19. Qc5 Qe7 20. Qxe7 Bxe7 21. Nd5 Bh4 22. Bg2"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 11,
+      "lines": [
+        {
+          "requested": 89024,
+          "used": 89024,
+          "depth": 8,
+          "choice": "Nxe3",
+          "score": -31,
+          "pv": "11...Nxe3 12. Qxe3 O-O-O 13. cxd5 Bxd5 14. Bb5 Qc7 15. O-O"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Nxe3",
+          "score": -84,
+          "pv": "11...Nxe3 12. Qxe3 Rd8 13. cxd5 a6 14. Bc4 b5 15. Bb3"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 12,
+      "lines": [
+        {
+          "requested": 141952,
+          "used": 141952,
+          "depth": 10,
+          "choice": "Rxc6",
+          "score": -23,
+          "pv": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Rd1 Rad8 18. Nb5 Qxa2"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 14,
+          "choice": "Rxc6",
+          "score": -26,
+          "pv": "15. Rxc6 Nxe3 16. Qxe3 Qxb2 17. Rd1 Rad8 18. Nb5 Bxa2"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 17,
+      "lines": [
+        {
+          "requested": 135424,
+          "used": 135424,
+          "depth": 8,
+          "choice": "Rxa7",
+          "score": 95,
+          "pv": "16. Rxa7 Qb1+ 17. Qd1 Qe4 18. h4 Qb4+ 19. Qd2 Qc5"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 10,
+          "choice": "h4",
+          "score": 59,
+          "pv": "16. h4 d4 17. Bc4 Qxg2 18. Rf1 Kh8 19. Rxa7 Bg4"
+        }
+      ],
+      "extra": [
+        {
+          "requested": 2400000,
+          "used": 2400017,
+          "depth": 21,
+          "choice": "h4",
+          "score": -68,
+          "pv": "16. h4 d4"
+        }
+      ]
+    },
+    {
+      "game": 18,
+      "lines": [
+        {
+          "requested": 175808,
+          "used": 175808,
+          "depth": 9,
+          "choice": "Rab8",
+          "score": -27,
+          "pv": "18...Rab8 19. Bd2 Nd7 20. f4 Rb2 21. Rhe1 Rxe1 22. Rxe1"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 14,
+          "choice": "c6",
+          "score": -17,
+          "pv": "18...c6 19. dxc6 Rad8+ 20. Kc3 Rc8 21. Bf4 Nh5 22. Bg5"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 20,
+      "lines": [
+        {
+          "requested": 169472,
+          "used": 169472,
+          "depth": 9,
+          "choice": "cxd6",
+          "score": 10,
+          "pv": "14. cxd6 gxf3 15. g3 Qg5 16. Bb4 Qxh6 17. Bxe4 fxe4"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Ng5",
+          "score": -28,
+          "pv": "14. Ng5 Qxg5 15. cxd6 Qxh6 16. Bxe4 fxe4 17. Nc3 e5"
+        }
+      ],
+      "extra": []
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "fen": "5rk1/5pp1/3bp2p/2N5/1R1P4/n1B3P1/2P2P1P/6K1 w - - 4 32",
+  "source": "1c7bac77c0a81654f54a63f27809ac575cc88d8a56c8bfa12eef92750731a3da",
+  "engines": [
+    "4604375d41207514ada13f2e7b815485a7d60de31ef2ad934166326613863f66",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "candidate": [
+    {
+      "requested": 12000,
+      "used": 12000,
+      "depth": 7,
+      "choice": "Rb6",
+      "score": 115,
+      "pv": "32. Rb6 Be7 33. Rb7 Bxc5 34. dxc5 Rc8 35. Ra7 Nxc2"
+    },
+    {
+      "requested": 150000,
+      "used": 150000,
+      "depth": 10,
+      "choice": "Rb6",
+      "score": 92,
+      "pv": "32. Rb6 Be7 33. Rb7 Bxc5 34. dxc5 Rc8 35. Rb2 h5"
+    },
+    {
+      "requested": 600000,
+      "used": 600000,
+      "depth": 12,
+      "choice": "Rb6",
+      "score": 93,
+      "pv": "32. Rb6 Be7 33. Rb7 Bxc5 34. dxc5 Rc8 35. Rb4 Nxc2"
+    },
+    {
+      "requested": 2400000,
+      "used": 2400000,
+      "depth": 14,
+      "choice": "Rb2",
+      "score": 79,
+      "pv": "32. Rb2 Nc4 33. Rb5 Ra8 34. Rb4 Na3 35. Rb6 Bf8"
+    },
+    {
+      "requested": 8000000,
+      "used": 8000000,
+      "depth": 14,
+      "choice": "Rb2",
+      "score": 79,
+      "pv": "32. Rb2 Nc4 33. Rb5 Ra8 34. Rb4 Na3 35. Rb6 Bf8"
+    }
+  ],
+  "free": {
+    "requested": 8000000,
+    "used": 8000256,
+    "depth": 29,
+    "choice": "Ra4",
+    "score": 199,
+    "pv": "32. Ra4 Nb5 33. Bb2 Be7 34. c4 Nd6 35. Nd7 Rd8"
+  },
+  "Ra4": {
+    "requested": 8000000,
+    "used": 8000009,
+    "depth": 28,
+    "choice": "Ra4",
+    "score": 199,
+    "pv": "32. Ra4 Nb5 33. Bb2 Be7 34. c4 Nd6 35. Nd7 Rd8"
+  },
+  "Rb6": {
+    "requested": 8000000,
+    "used": 8000388,
+    "depth": 30,
+    "choice": "Rb6",
+    "score": 47,
+    "pv": "32. Rb6 Rd8 33. Ra6 Nb5 34. Bb2 Be7 35. Ra4 Rc8"
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "keep": true,
+  "targets": [
+    91,
+    0
+  ],
+  "groups": {
+    "game": {
+      "changes": 1,
+      "excluded": 0,
+      "better": 1,
+      "worse": 0,
+      "old": 2482,
+      "new": 2391
+    },
+    "deep": {
+      "changes": 2,
+      "excluded": 0,
+      "better": 1,
+      "worse": 1,
+      "old": 1150,
+      "new": 864
+    }
+  },
+  "extra": 1,
+  "panels": {
+    "game": [
+      {
+        "game": 1,
+        "ref": "exf5",
+        "old": "Qd2",
+        "new": "Qd2",
+        "old_gap": 374,
+        "new_gap": 374,
+        "delta": 0
+      },
+      {
+        "game": 4,
+        "ref": "Ne5",
+        "old": "h3",
+        "new": "h3",
+        "old_gap": 149,
+        "new_gap": 149,
+        "delta": 0
+      },
+      {
+        "game": 5,
+        "ref": "a3",
+        "old": "Qd3",
+        "new": "Qd3",
+        "old_gap": 51,
+        "new_gap": 51,
+        "delta": 0
+      },
+      {
+        "game": 7,
+        "ref": "c5",
+        "old": "Bb4",
+        "new": "Bb4",
+        "old_gap": 146,
+        "new_gap": 146,
+        "delta": 0
+      },
+      {
+        "game": 8,
+        "ref": "Ne2",
+        "old": "Qd2",
+        "new": "Qd2",
+        "old_gap": 85,
+        "new_gap": 85,
+        "delta": 0
+      },
+      {
+        "game": 9,
+        "ref": "Be2",
+        "old": "Qxc6",
+        "new": "Nde4",
+        "old_gap": 507,
+        "new_gap": 416,
+        "delta": 91
+      },
+      {
+        "game": 13,
+        "ref": "Kh2",
+        "old": "Qxb7",
+        "new": "Qxb7",
+        "old_gap": 197,
+        "new_gap": 197,
+        "delta": 0
+      },
+      {
+        "game": 16,
+        "ref": "Nd2",
+        "old": "cxb4",
+        "new": "cxb4",
+        "old_gap": 311,
+        "new_gap": 311,
+        "delta": 0
+      },
+      {
+        "game": 19,
+        "ref": "Be7",
+        "old": "Bd7",
+        "new": "Bd7",
+        "old_gap": 252,
+        "new_gap": 252,
+        "delta": 0
+      },
+      {
+        "game": 21,
+        "ref": "Rfe1",
+        "old": "Qc2",
+        "new": "Qc2",
+        "old_gap": 274,
+        "new_gap": 274,
+        "delta": 0
+      },
+      {
+        "game": 23,
+        "ref": "Na6",
+        "old": "Qb6",
+        "new": "Qb6",
+        "old_gap": -14,
+        "new_gap": -14,
+        "delta": 0
+      },
+      {
+        "game": 24,
+        "ref": "Qxd3",
+        "old": "cxd3",
+        "new": "cxd3",
+        "old_gap": 150,
+        "new_gap": 150,
+        "delta": 0
+      }
+    ],
+    "deep": [
+      {
+        "game": 1,
+        "ref": "exf5",
+        "old": "exf5",
+        "new": "exf5",
+        "old_gap": 0,
+        "new_gap": 0,
+        "delta": 0
+      },
+      {
+        "game": 4,
+        "ref": "Ne5",
+        "old": "h3",
+        "new": "h3",
+        "old_gap": 149,
+        "new_gap": 149,
+        "delta": 0
+      },
+      {
+        "game": 5,
+        "ref": "a3",
+        "old": "a3",
+        "new": "Qd3",
+        "old_gap": 0,
+        "new_gap": 51,
+        "delta": -51
+      },
+      {
+        "game": 7,
+        "ref": "c5",
+        "old": "Bb4",
+        "new": "Bb4",
+        "old_gap": 146,
+        "new_gap": 146,
+        "delta": 0
+      },
+      {
+        "game": 8,
+        "ref": "Ne2",
+        "old": "Qd2",
+        "new": "Qd2",
+        "old_gap": 85,
+        "new_gap": 85,
+        "delta": 0
+      },
+      {
+        "game": 9,
+        "ref": "Be2",
+        "old": "Ra4",
+        "new": "Nc4",
+        "old_gap": 370,
+        "new_gap": 33,
+        "delta": 337
+      },
+      {
+        "game": 13,
+        "ref": "Kh2",
+        "old": "Qxb7",
+        "new": "Qxb7",
+        "old_gap": 197,
+        "new_gap": 197,
+        "delta": 0
+      },
+      {
+        "game": 16,
+        "ref": "Nd2",
+        "old": "Nd2",
+        "new": "Nd2",
+        "old_gap": 0,
+        "new_gap": 0,
+        "delta": 0
+      },
+      {
+        "game": 19,
+        "ref": "Be7",
+        "old": "Be7",
+        "new": "Be7",
+        "old_gap": 0,
+        "new_gap": 0,
+        "delta": 0
+      },
+      {
+        "game": 21,
+        "ref": "Rfe1",
+        "old": "h4",
+        "new": "h4",
+        "old_gap": 67,
+        "new_gap": 67,
+        "delta": 0
+      },
+      {
+        "game": 23,
+        "ref": "Na6",
+        "old": "Qb6",
+        "new": "Qb6",
+        "old_gap": -14,
+        "new_gap": -14,
+        "delta": 0
+      },
+      {
+        "game": 24,
+        "ref": "Qxd3",
+        "old": "cxd3",
+        "new": "cxd3",
+        "old_gap": 150,
+        "new_gap": 150,
+        "delta": 0
+      }
+    ]
+  }
+}

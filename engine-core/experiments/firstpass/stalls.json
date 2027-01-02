@@ -1,0 +1,152 @@
+[
+  {
+    "game": "scout-external.jsonl",
+    "ply": 99,
+    "free": {
+      "requested": 600000,
+      "used": 600339,
+      "depth": 24,
+      "choice": "g5",
+      "score": -1018,
+      "pv": "50. g5 Qf1+ 51. Kg3 Rd3+ 52. Kg4 Qxg2+ 53. Kf5 Rf3"
+    },
+    "forced": [
+      {
+        "requested": 600000,
+        "used": 600414,
+        "depth": 44,
+        "choice": "g3",
+        "score": -4993,
+        "pv": "50. g3 Re8 51. Qd4 Qe2+ 52. Kf4 Qf1+ 53. Kg5 Rg8+"
+      },
+      {
+        "requested": 600000,
+        "used": 600235,
+        "depth": 51,
+        "choice": "Qf6",
+        "score": -4994,
+        "pv": "50. Qf6 Qf1+ 51. Kg3 Qxf6 52. g5 Qxg5+ 53. Kf2 Qf4+"
+      }
+    ]
+  },
+  {
+    "game": "levers-external.jsonl",
+    "ply": 112,
+    "free": {
+      "requested": 600000,
+      "used": 600360,
+      "depth": 21,
+      "choice": "Bc5",
+      "score": -761,
+      "pv": "56...Bc5 57. Kh6 Bb4 58. Kg7 Bc3 59. Kg8 Bb4 60. h4"
+    },
+    "forced": [
+      {
+        "requested": 600000,
+        "used": 600196,
+        "depth": 24,
+        "choice": "Bc1",
+        "score": -823,
+        "pv": "56...Bc1 57. h4 Bf4 58. Kh6 Bg3 59. Kg7 Bxh4 60. Rxf7+"
+      },
+      {
+        "requested": 600000,
+        "used": 600271,
+        "depth": 21,
+        "choice": "Bd4",
+        "score": -726,
+        "pv": "56...Bd4 57. Kg4 Bc5 58. h4 Kf8 59. Rc6 Be7 60. Rb6"
+      }
+    ]
+  },
+  {
+    "game": "levers-external.jsonl",
+    "ply": 24,
+    "free": {
+      "requested": 600000,
+      "used": 600084,
+      "depth": 19,
+      "choice": "h6",
+      "score": -37,
+      "pv": "12...h6 13. Nge4 Rc8 14. g3 Qd7 15. f3 g5 16. g4"
+    },
+    "forced": [
+      {
+        "requested": 600000,
+        "used": 600223,
+        "depth": 18,
+        "choice": "a5",
+        "score": -175,
+        "pv": "12...a5 13. g4"
+      },
+      {
+        "requested": 600000,
+        "used": 600028,
+        "depth": 20,
+        "choice": "Nf4",
+        "score": -76,
+        "pv": "12...Nf4 13. g3 h6 14. Nge4 Nh5 15. Be2 Qd7 16. Be3"
+      }
+    ]
+  },
+  {
+    "game": "storm-external.jsonl",
+    "ply": 128,
+    "free": {
+      "requested": 600000,
+      "used": 600258,
+      "depth": 24,
+      "choice": "Kg2",
+      "score": -1073,
+      "pv": "64...Kg2 65. a7 Bxa7 66. Rxa7 Kf2 67. Re7 g5+ 68. Kxg5"
+    },
+    "forced": [
+      {
+        "requested": 600000,
+        "used": 600052,
+        "depth": 41,
+        "choice": "Ba1",
+        "score": -4993,
+        "pv": "64...Ba1 65. a7 Kg2 66. a8=Q g5+ 67. Kf5 Kg3 68. Qxa1"
+      },
+      {
+        "requested": 600000,
+        "used": 600160,
+        "depth": 22,
+        "choice": "Kg2",
+        "score": -1045,
+        "pv": "64...Kg2 65. a7 g5+ 66. Kxg5 Bxa7 67. Rxa7 Kg3 68. Rh7"
+      }
+    ]
+  },
+  {
+    "game": "lanes-external.jsonl",
+    "ply": 37,
+    "free": {
+      "requested": 600000,
+      "used": 600420,
+      "depth": 20,
+      "choice": "h4",
+      "score": -114,
+      "pv": "19. h4 f4"
+    },
+    "forced": [
+      {
+        "requested": 600000,
+        "used": 600182,
+        "depth": 19,
+        "choice": "f3",
+        "score": -454,
+        "pv": "19. f3 Rc8 20. Ra2 Bh6 21. Qe2 Rg8 22. Qe5 Nd7"
+      },
+      {
+        "requested": 600000,
+        "used": 600205,
+        "depth": 18,
+        "choice": "Nd2",
+        "score": -236,
+        "pv": "19. Nd2 h4"
+      }
+    ]
+  }
+]

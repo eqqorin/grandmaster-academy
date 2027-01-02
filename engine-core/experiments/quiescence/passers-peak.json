@@ -1,0 +1,43 @@
+{
+  "binary": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "pgn": "04cf1c1e9a86679af6815ed271fdc443b24a6273eb7a76d71bf5c4c3f67088dc",
+  "fen": "rn2kb1r/ppq1pp1p/3p1np1/2p5/2P1P1b1/P1NP1NP1/1P3PBP/R1BQK2R w KQkq - 2 10",
+  "played": "h3",
+  "suggested": "Nb5",
+  "best": {
+    "requested": 2000000,
+    "used": 2000532,
+    "depth": 27,
+    "choice": "h3",
+    "score": 21,
+    "pv": "10. h3 Bxf3"
+  },
+  "forced": {
+    "h3": {
+      "requested": 2000000,
+      "used": 2000424,
+      "depth": 27,
+      "choice": "h3",
+      "score": 22,
+      "pv": "10. h3 Bxf3"
+    },
+    "Nb5": {
+      "requested": 2000000,
+      "used": 2000571,
+      "depth": 27,
+      "choice": "Nb5",
+      "score": 9,
+      "pv": "10. Nb5 Qd8"
+    }
+  }
+}

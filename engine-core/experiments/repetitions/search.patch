@@ -1,0 +1,9 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -16,1 +16,2 @@
+-mod forks;
++mod forks;
++mod repeats;
+@@ -609,1 +610,1 @@
+-        if ply > 0 && self.path[self.null_floor.unwrap_or(0)..].contains(&key) {
++        if ply > 0 && repeats::third(&self.path[self.null_floor.unwrap_or(0)..], key) {

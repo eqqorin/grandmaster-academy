@@ -1,0 +1,37 @@
+{
+  "pin": "7f4239fae9dbe07158bdd2ad8930f1ce6152ec7f",
+  "pgn": "380a32de2bda283e406f35a10ca368d6f87613bf1135aa8e2dd1a8dbac02588d",
+  "log": "6568278584be4dd98b87770f9f1515bbb02ff4ba1a939a803e18472dbe10b33d",
+  "stockfish": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "pair": [
+    {
+      "white": 1,
+      "plies": 145,
+      "score": 0,
+      "end": "CHECKMATE",
+      "clock": 0,
+      "decisions": []
+    },
+    {
+      "white": 0,
+      "plies": 244,
+      "score": 0.5,
+      "end": "FIFTY_MOVES",
+      "clock": 100,
+      "decisions": [
+        [
+          "8/P1k5/7p/4R3/3nN1P1/1p6/r4PKP/8 w - - 1 41",
+          "Re7+"
+        ],
+        [
+          "8/P3R3/2k4p/8/3n2P1/1pN5/5PKP/r7 w - - 5 43",
+          "Rh7"
+        ]
+      ]
+    }
+  ],
+  "overlap": {
+    "8": 0,
+    "16": 0
+  }
+}

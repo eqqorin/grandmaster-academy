@@ -1,0 +1,43 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -16,0 +17 @@
++mod mate_probe;
+@@ -583,9 +584 @@
+-    // None propagates an interrupted iteration. Never store that node as a bound.
+-    fn negamax(
+-        &mut self,
+-        b: &mut Board,
+-        depth: u8,
+-        ply: usize,
+-        mut alpha: i32,
+-        mut beta: i32,
+-    ) -> Option<i32> {
++    fn enter_node(&mut self) -> Option<()> {
+@@ -606,0 +600,13 @@
++        Some(())
++    }
++
++    // None propagates an interrupted iteration. Never store that node as a bound.
++    fn negamax(
++        &mut self,
++        b: &mut Board,
++        depth: u8,
++        ply: usize,
++        mut alpha: i32,
++        mut beta: i32,
++    ) -> Option<i32> {
++        self.enter_node()?;
+@@ -1429,0 +1436,13 @@
++            }
++            if depth == 1
++                && max_depth >= 3
++                && worker.id == 0
++                && options.target_elo.is_none()
++                && score.abs() < MATE_BOUND
++            {
++                if let Some(line) = mate_probe::prove(&mut state, &b) {
++                    pv = line.iter().map(|m| m.uci()).collect();
++                    score = MATE_SCORE - 3;
++                    completed = 3;
++                    break;
++                }

@@ -1,0 +1,32 @@
+{
+  "games": 140,
+  "logs": {
+    "threats": "ca7473c5a4fcf6f84a97d1bbad2241831c8fdfa5c9c4342f2e1cc12d81df6ec3",
+    "passers": "1e8995bb8de38f1dae9885136f29fb558146e9d6fadcdd54425a8cf35bad7eee",
+    "quiescence": "ab26089cef25c326dab1385565621e9a341ea8bda0269ec89405bca0dde179d5",
+    "continuation": "ba20433a7df05cd1da8e11233374404a910a0fbd937e4ab7842904f4fbc4cadd",
+    "continuation/second": "63bf47365484c2873bbf11e91c959626f72f2dfcb33aaaddfa5dfa4c0193211b",
+    "continuation/combined": "2d43e31c1067fa7a2ecf336b216769e62652ea2e40e971e3757365056fd3e569",
+    "races": "352afab1b35ecd9c2eb034d056c7256be718ceafa40c1240a8726ed461114b7f",
+    "scouts": "69232f6792738649bef5341bd521375dd53af176f25ba3ec47b8c7c8e346a966"
+  },
+  "crownforge": {
+    "turns": 6177,
+    "canRepeat": 79,
+    "repeated": 75,
+    "forced": 8,
+    "canClaim": 0,
+    "claimed": 0
+  },
+  "reference": {
+    "turns": 6247,
+    "canRepeat": 272,
+    "repeated": 42,
+    "forced": 0,
+    "canClaim": 17,
+    "claimed": 1
+  },
+  "discretionary": 67,
+  "affectedGames": 38,
+  "earliestPly": 47
+}

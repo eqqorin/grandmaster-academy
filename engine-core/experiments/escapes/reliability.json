@@ -1,0 +1,56 @@
+{
+  "search_reliability_passed": false,
+  "eligible_for_release": false,
+  "gate": "248399110c0b0c3dee46cef1ca26ed2ffbef536e886fa04f713c27c45e054bf6",
+  "failed_check": "require(not any(m['zero_nodes']+m['zero_depth']) and sum(m['pair_histogram'])==pairs)",
+  "details": {
+    "escape-external": {
+      "zero_nodes": [
+        2,
+        0
+      ],
+      "zero_depth": [
+        2,
+        0
+      ],
+      "candidate_depth_zero": [
+        {
+          "round": 209,
+          "ply": 27,
+          "nodes": 0,
+          "depth": 0,
+          "elapsed_ms": 335.71
+        },
+        {
+          "round": 214,
+          "ply": 34,
+          "nodes": 0,
+          "depth": 0,
+          "elapsed_ms": 373.31
+        }
+      ]
+    },
+    "escape-default": {
+      "zero_nodes": [
+        0,
+        0
+      ],
+      "zero_depth": [
+        0,
+        0
+      ],
+      "candidate_depth_zero": []
+    },
+    "escape-parent": {
+      "zero_nodes": [
+        0,
+        0
+      ],
+      "zero_depth": [
+        0,
+        0
+      ],
+      "candidate_depth_zero": []
+    }
+  }
+}

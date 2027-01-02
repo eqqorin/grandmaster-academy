@@ -1,0 +1,35 @@
+{
+  "storm-external": {
+    "pgn": "0664af384fca2303fddc8a219a9d27a09ee1a3327ca88c82dd2d8f4d64293806",
+    "games": 24,
+    "plies": 2532,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "storm-default": {
+    "pgn": "9e327c5e71ca4566740fb3c4e2dce20821fc6e6a4df6d0fb0ec2a4ad7240ebc5",
+    "games": 40,
+    "plies": 5850,
+    "totals": [
+      9,
+      16,
+      15
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "storm-parent": {
+    "pgn": "e8d324190bd5b556de376e77b5672ab18c8ef25c5b48b10a8b5ac42df65749a5",
+    "games": 40,
+    "plies": 5919,
+    "totals": [
+      15,
+      13,
+      12
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "versions": {
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+    "wasm-bindgen": "wasm-bindgen 0.2.100",
+    "node": "v24.24.0"
+  },
+  "artifacts": {
+    "control": {
+      "native": "9cdf2e90306aa3630e4a002538e3ffaa64c524a463c8698ccf668ede7b962ec6",
+      "wasm": "87a786f30eb801973828c2d4f40521a05120448731c8a9fdc0729f51d0f4d9f6"
+    },
+    "compact": {
+      "native": "4705ddd8258bc88318fdb28cbf9fcaf8070d0681bb4ba324acafab16d7847412",
+      "wasm": "475bd275ceff0c8e4bd5493b48ae2aaf7748733ee74473050527976e739c7db9",
+      "tests": [
+        49,
+        0,
+        0,
+        4,
+        2,
+        1,
+        7,
+        8,
+        3,
+        0
+      ],
+      "total": 74,
+      "clippy_warnings": 0,
+      "parity": "1279 positions matched at 10000 nodes. Perft 4 passed.",
+      "against": "compact native"
+    },
+    "fused": {
+      "native": "5d3e6b8c96df8240bc139f12bea48fcb62f2ad43291439e4e690824b069908c9",
+      "wasm": "1296b07fb0c5899ae07d371863d5a6bef2856309754bcee8e450115715ee9af4",
+      "tests": [
+        49,
+        0,
+        0,
+        4,
+        2,
+        1,
+        7,
+        8,
+        3,
+        0
+      ],
+      "total": 74,
+      "clippy_warnings": 0,
+      "parity": "1279 positions matched at 10000 nodes. Perft 4 passed.",
+      "against": "compact native"
+    }
+  }
+}

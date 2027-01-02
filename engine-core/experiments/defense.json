@@ -1,0 +1,72 @@
+[
+  {
+    "round": 161,
+    "fen": "rn3rk1/1p1b1ppp/p1pq2n1/3p2N1/N2P4/3BPP2/PPQ3PP/2KR3R b - - 2 14",
+    "played": "Qe7",
+    "retry": "h6",
+    "reply": "14... Qe7 15. h4 b5 16. Nb6 Ra7",
+    "recommendation": "14... h6 15. Nb6",
+    "reference_cp": -87,
+    "played_cp": -283
+  },
+  {
+    "round": 162,
+    "fen": "r1b2rk1/1p4pp/pqnbpn2/3pN3/B2P1PP1/P1NQB3/7P/R4RK1 b - - 0 16",
+    "played": "Kh8",
+    "retry": "Bxe5",
+    "reply": "16... Kh8 17. Rf3",
+    "recommendation": "16... Ne7 17. Rab1 Qc7 18. Rbc1 Qd8",
+    "reference_cp": 0,
+    "played_cp": -131
+  },
+  {
+    "round": 162,
+    "fen": "1r3rk1/p1q3pp/2pbpn2/3pN2b/2pP4/P1P2N2/1P2QPPP/R1B1R1K1 w - - 10 17",
+    "played": "Kh1",
+    "retry": "Be3",
+    "reply": "17. Kh1 Ne4 18. Qc2 Bxe5 19. Rxe4",
+    "recommendation": "17. Qc2 h6",
+    "reference_cp": -147,
+    "played_cp": -327
+  },
+  {
+    "round": 163,
+    "fen": "1r3rk1/3b1pbp/2np1qp1/p1p1p3/2P1P3/PP3NPP/1B3PB1/2RQ1RK1 w - - 0 17",
+    "played": "Qd3",
+    "retry": "Re1",
+    "reply": "17. Qd3 a4",
+    "recommendation": "17. Rb1 Nd4 18. Bc3 Bxh3 19. Bxh3",
+    "reference_cp": -83,
+    "played_cp": -222
+  },
+  {
+    "round": 163,
+    "fen": "3r1rk1/pp1q1pb1/5npp/2p1p3/P1P1P3/R1NP1QPP/5PK1/2BR4 b - - 6 18",
+    "played": "Qe7",
+    "retry": "Nh7",
+    "reply": "18... Qe7 19. a5 b6 20. Be3 Qd6",
+    "recommendation": "18... Nh7 19. Rb3 f5 20. exf5 Rf7",
+    "reference_cp": -107,
+    "played_cp": -158
+  },
+  {
+    "round": 164,
+    "fen": "5k2/p4ppp/1pp1P3/5P2/6P1/7P/PP1r4/5RK1 w - - 1 30",
+    "played": "Rf2",
+    "retry": "Rf2",
+    "reply": "30. Rf2 Rxf2 31. Kxf2 fxe6 32. h4",
+    "recommendation": "30. g5 c5 31. exf7 Kxf7 32. Rf2",
+    "reference_cp": -14,
+    "played_cp": -393
+  },
+  {
+    "round": 165,
+    "fen": "r2q2k1/1p3rpp/1bn1bp2/p3p3/4P3/P4NP1/1P1B1PBP/2RQ1RK1 w - - 1 17",
+    "played": "b3",
+    "retry": "h3",
+    "reply": "17. b3 Rd7",
+    "recommendation": "17. Qe2 Rc8",
+    "reference_cp": -45,
+    "played_cp": -219
+  }
+]

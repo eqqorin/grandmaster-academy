@@ -1,0 +1,272 @@
+{
+  "selected": "combined",
+  "scores": {
+    "default": {
+      "binary": "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+      "sacrifice": true,
+      "correct": [
+        1149,
+        1163
+      ],
+      "drills": [
+        11,
+        80
+      ],
+      "changes": [
+        {
+          "gained": [],
+          "lost": []
+        },
+        {
+          "gained": [],
+          "lost": []
+        }
+      ],
+      "queen": [
+        "Nxg6",
+        "Qxg6+",
+        "Qxg6+",
+        "Nxg6",
+        "Nxg6",
+        "Nxg6",
+        "Nxg6"
+      ],
+      "lift": [
+        "Qh6+",
+        "Rfd1",
+        "Rfd1",
+        "Rfd1",
+        "Qg4",
+        "Ra3",
+        "Ra3"
+      ]
+    },
+    "shelter": {
+      "binary": "8c4972a95fceef476921b924a0d2d481d1b67e6cc9e88d940aefb7233e6838a6",
+      "sacrifice": false,
+      "correct": [
+        1150,
+        1165
+      ],
+      "drills": [
+        10,
+        80
+      ],
+      "changes": [
+        {
+          "gained": [
+            "00XXM",
+            "017Vq",
+            "08OPe"
+          ],
+          "lost": [
+            "06O8q",
+            "0MioD"
+          ]
+        },
+        {
+          "gained": [
+            "00Gz6",
+            "09KIV",
+            "0BNSS",
+            "0C79A"
+          ],
+          "lost": [
+            "02nDq",
+            "06O8q"
+          ]
+        }
+      ],
+      "queen": [
+        "Nxg6",
+        "Nxg6",
+        "Nxg6",
+        "Nxg6",
+        "Nxg6",
+        "Nxg6",
+        "Qxg6+"
+      ],
+      "lift": [
+        "Qh6+",
+        "Rfd1",
+        "Rfd1",
+        "Rfd1",
+        "Qg4",
+        "f4",
+        "Ra3"
+      ]
+    },
+    "order": {
+      "binary": "888c32615f183a1ef9c77932251b83123579794ccb5231d33027eb3fe73bb172",
+      "sacrifice": true,
+      "correct": [
+        1151,
+        1167
+      ],
+      "drills": [
+        12,
+        80
+      ],
+      "changes": [
+        {
+          "gained": [
+            "00XXM",
+            "017Vq",
+            "08OPe"
+          ],
+          "lost": [
+            "0MioD"
+          ]
+        },
+        {
+          "gained": [
+            "00Gz6",
+            "01A5W",
+            "09KIV",
+            "0BNSS",
+            "0C79A"
+          ],
+          "lost": [
+            "02nDq"
+          ]
+        }
+      ],
+      "queen": [
+        "Nxg6",
+        "Qxg6+",
+        "Qxg6+",
+        "Qxg6+",
+        "Qxg6+",
+        "Qxg6+",
+        "Qxg6+"
+      ],
+      "lift": [
+        "Qh6+",
+        "Qh6+",
+        "Ra3",
+        "Ra3",
+        "Ra3",
+        "Ra3",
+        "Ra3"
+      ]
+    },
+    "value": {
+      "binary": "47cf516e0c01c121e3290a15349ad0fb8da1764403b4307d8d62fc23404e79a6",
+      "sacrifice": false,
+      "correct": [
+        1151,
+        1167
+      ],
+      "drills": [
+        11,
+        80
+      ],
+      "changes": [
+        {
+          "gained": [
+            "00XXM",
+            "017Vq",
+            "08OPe",
+            "0AXg1"
+          ],
+          "lost": [
+            "06O8q",
+            "0MioD"
+          ]
+        },
+        {
+          "gained": [
+            "00Gz6",
+            "00UQj",
+            "05gRn",
+            "09KIV",
+            "0BNSS",
+            "0C79A"
+          ],
+          "lost": [
+            "02nDq",
+            "06O8q"
+          ]
+        }
+      ],
+      "queen": [
+        "Nxg6",
+        "Nxg6",
+        "Nxg6",
+        "Nxg6",
+        "Nxg6",
+        "Qxg6+",
+        "Qxg6+"
+      ],
+      "lift": [
+        "Qh6+",
+        "Rfd1",
+        "Rfd1",
+        "Rfd1",
+        "Rfc1",
+        "Ra3",
+        "Ra3"
+      ]
+    },
+    "combined": {
+      "binary": "aa34b196866f36ee7e0155b8b0683ecbb0083474ab07a85cc2cdf9cd99ae5d96",
+      "sacrifice": true,
+      "correct": [
+        1151,
+        1169
+      ],
+      "drills": [
+        13,
+        80
+      ],
+      "changes": [
+        {
+          "gained": [
+            "00XXM",
+            "017Vq",
+            "08OPe",
+            "0AXg1"
+          ],
+          "lost": [
+            "06dkb",
+            "0MioD"
+          ]
+        },
+        {
+          "gained": [
+            "00Gz6",
+            "00UQj",
+            "01A5W",
+            "04TQD",
+            "05gRn",
+            "09KIV",
+            "0BNSS",
+            "0C79A"
+          ],
+          "lost": [
+            "02nDq",
+            "06dkb"
+          ]
+        }
+      ],
+      "queen": [
+        "Nxg6",
+        "Qxg6+",
+        "Qxg6+",
+        "Qxg6+",
+        "Qxg6+",
+        "Qxg6+",
+        "Qxg6+"
+      ],
+      "lift": [
+        "Qh6+",
+        "Qh6+",
+        "Ra3",
+        "Ra3",
+        "Ra3",
+        "Ra3",
+        "Ra3"
+      ]
+    }
+  }
+}

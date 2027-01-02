@@ -1,0 +1,175 @@
+{
+  "source": "f483cc5eebc9d23d51b7f0caf433496574c6dfaefbbba5048511aa087abbed2a",
+  "fen": "r1b2rk1/pp3ppp/2nbp3/6q1/3PQ3/1P1B2P1/PB1N1PKP/R4R2 b - - 1 17",
+  "played": "e5",
+  "results": [
+    {
+      "sha256": "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+      "trials": [
+        {
+          "limit": 1,
+          "nodes": 1,
+          "depth": 0,
+          "pick": "e5",
+          "opponent_mates": [
+            "Qxh7#"
+          ]
+        },
+        {
+          "limit": 100,
+          "nodes": 100,
+          "depth": 1,
+          "pick": "Qh5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 500,
+          "nodes": 500,
+          "depth": 1,
+          "pick": "Qh5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 1000,
+          "nodes": 1000,
+          "depth": 2,
+          "pick": "f5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 2000,
+          "nodes": 2000,
+          "depth": 3,
+          "pick": "f5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 4000,
+          "nodes": 4000,
+          "depth": 3,
+          "pick": "f5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 8000,
+          "nodes": 8000,
+          "depth": 4,
+          "pick": "Qh6",
+          "opponent_mates": []
+        },
+        {
+          "limit": 16000,
+          "nodes": 16000,
+          "depth": 6,
+          "pick": "Qh6",
+          "opponent_mates": []
+        },
+        {
+          "limit": 32000,
+          "nodes": 32000,
+          "depth": 7,
+          "pick": "Qh6",
+          "opponent_mates": []
+        },
+        {
+          "limit": 64000,
+          "nodes": 64000,
+          "depth": 9,
+          "pick": "Qh6",
+          "opponent_mates": []
+        },
+        {
+          "limit": 128000,
+          "nodes": 128000,
+          "depth": 9,
+          "pick": "Qh6",
+          "opponent_mates": []
+        }
+      ]
+    },
+    {
+      "sha256": "cad8547cb86ca0c9c740dec689912d5beb3424899b960080c627fbac985ac1a6",
+      "trials": [
+        {
+          "limit": 1,
+          "nodes": 1,
+          "depth": 0,
+          "pick": "e5",
+          "opponent_mates": [
+            "Qxh7#"
+          ]
+        },
+        {
+          "limit": 100,
+          "nodes": 100,
+          "depth": 1,
+          "pick": "Qh5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 500,
+          "nodes": 500,
+          "depth": 1,
+          "pick": "Qh5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 1000,
+          "nodes": 1000,
+          "depth": 2,
+          "pick": "f5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 2000,
+          "nodes": 2000,
+          "depth": 3,
+          "pick": "f5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 4000,
+          "nodes": 4000,
+          "depth": 5,
+          "pick": "f5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 8000,
+          "nodes": 8000,
+          "depth": 5,
+          "pick": "f5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 16000,
+          "nodes": 16000,
+          "depth": 5,
+          "pick": "f5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 32000,
+          "nodes": 32000,
+          "depth": 6,
+          "pick": "f5",
+          "opponent_mates": []
+        },
+        {
+          "limit": 64000,
+          "nodes": 64000,
+          "depth": 7,
+          "pick": "Qh6",
+          "opponent_mates": []
+        },
+        {
+          "limit": 128000,
+          "nodes": 128000,
+          "depth": 9,
+          "pick": "Qh6",
+          "opponent_mates": []
+        }
+      ]
+    }
+  ]
+}

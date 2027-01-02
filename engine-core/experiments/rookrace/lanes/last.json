@@ -1,0 +1,184 @@
+[
+  {
+    "case": {
+      "round": 6,
+      "side": "w",
+      "ply": 109,
+      "actual": "Kf4",
+      "alternatives": [
+        [
+          "Kg4",
+          false
+        ],
+        [
+          "Kf4",
+          true
+        ],
+        [
+          "Ke5",
+          true
+        ]
+      ],
+      "nodes": 256768,
+      "depth": 5,
+      "fen": "8/5pk1/1r5p/5K2/7P/8/6P1/1q6 w - - 0 55"
+    },
+    "searches": [
+      {
+        "requested": 256768,
+        "used": 256768,
+        "depth": 5,
+        "choice": "Kf4",
+        "score": -1741,
+        "pv": "55. Kf4 Qf1+ 56. Ke3 Qxg2 57. h5 Rb3+ 58. Kd4 Qe2"
+      },
+      {
+        "requested": 12000,
+        "used": 12000,
+        "depth": 3,
+        "choice": "Ke5",
+        "score": -1662,
+        "pv": "55. Ke5 Qb2+ 56. Kf5 Qf2+ 57. Ke5 Rb5+ 58. Ke4 Qxg2+"
+      },
+      {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 4,
+        "choice": "Kf4",
+        "score": -1716,
+        "pv": "55. Kf4 Qf1+ 56. Ke5 Qxg2 57. h5 Qf3"
+      },
+      {
+        "requested": 600000,
+        "used": 600000,
+        "depth": 5,
+        "choice": "Kf4",
+        "score": -1741,
+        "pv": "55. Kf4 Qf1+ 56. Ke3 Qxg2 57. h5 Rb3+ 58. Kd4 Qe2"
+      }
+    ],
+    "forced": [
+      {
+        "requested": 240000,
+        "used": 240142,
+        "depth": 51,
+        "choice": "Kg4",
+        "score": -4996,
+        "pv": "55. Kg4 Qe4+ 56. Kh3 Rg6 57. g4 Qxg4+ 58. Kh2 Qxh4#"
+      },
+      {
+        "requested": 240000,
+        "used": 240069,
+        "depth": 117,
+        "choice": "Kf4",
+        "score": -4997,
+        "pv": "55. Kf4 Qd3 56. g3 Rf6+ 57. Ke5 Rf5#"
+      },
+      {
+        "requested": 240000,
+        "used": 240047,
+        "depth": 132,
+        "choice": "Ke5",
+        "score": -4997,
+        "pv": "55. Ke5 Qb4 56. Kd5 Kf6 57. g4 Rd6#"
+      }
+    ]
+  },
+  {
+    "case": {
+      "round": 12,
+      "side": "w",
+      "ply": 135,
+      "actual": "Kxh3",
+      "alternatives": [
+        [
+          "f3",
+          true
+        ],
+        [
+          "f4",
+          true
+        ],
+        [
+          "Kg3",
+          false
+        ],
+        [
+          "Kxh3",
+          true
+        ]
+      ],
+      "nodes": 63168,
+      "depth": 7,
+      "fen": "8/p4p1k/2p3p1/5pP1/8/7p/5P1K/1q6 w - - 0 68"
+    },
+    "searches": [
+      {
+        "requested": 63168,
+        "used": 63168,
+        "depth": 7,
+        "choice": "Kxh3",
+        "score": -1502,
+        "pv": "68. Kxh3 Qg1 69. f3 Kg7 70. f4 Qg4+ 71. Kh2 Qxf4+"
+      },
+      {
+        "requested": 12000,
+        "used": 12000,
+        "depth": 6,
+        "choice": "Kxh3",
+        "score": -1395,
+        "pv": "68. Kxh3 Qg1 69. f3 Qxg5 70. Kh2 Qe3"
+      },
+      {
+        "requested": 150000,
+        "used": 150000,
+        "depth": 7,
+        "choice": "Kxh3",
+        "score": -1502,
+        "pv": "68. Kxh3 Qg1 69. f3 Kg7 70. f4 Qg4+ 71. Kh2 Qxf4+"
+      },
+      {
+        "requested": 600000,
+        "used": 600000,
+        "depth": 8,
+        "choice": "Kg3",
+        "score": -2412,
+        "pv": "68. Kg3 Qg1+ 69. Kf4 Qxf2+ 70. Ke5 Qe3+ 71. Kd6 h2"
+      }
+    ],
+    "forced": [
+      {
+        "requested": 240000,
+        "used": 188149,
+        "depth": 245,
+        "choice": "f3",
+        "score": -4997,
+        "pv": "68. f3 f4 69. Kxh3 Qg1 70. Kh4 Qg3#"
+      },
+      {
+        "requested": 240000,
+        "used": 133089,
+        "depth": 245,
+        "choice": "f4",
+        "score": -4997,
+        "pv": "68. f4 Qb3 69. Kg1 Qf3 70. Kh2 Qg2#"
+      },
+      {
+        "requested": 240000,
+        "used": 240015,
+        "depth": 58,
+        "choice": "Kg3",
+        "score": -4996,
+        "pv": "68. Kg3 Qh1 69. f3 Qg1+ 70. Kxh3 f4 71. Kh4 Qg3#"
+      },
+      {
+        "requested": 240000,
+        "used": 185302,
+        "depth": 245,
+        "choice": "Kxh3",
+        "score": -4997,
+        "pv": "68. Kxh3 Qg1 69. f3 f4 70. Kh4 Qg3#"
+      }
+    ]
+  }
+]

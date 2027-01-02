@@ -1,0 +1,101 @@
+{
+  "rookrace-external": {
+    "won": 0,
+    "drawn": 0,
+    "lost": 12,
+    "sign_two_sided": 0.00048828125,
+    "total_points": 0.0,
+    "played_both_colors": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0
+      ]
+    ],
+    "all_pairs": [
+      12,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fully_searched_pairs": [
+      11,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "rookrace-default": {
+    "won": 10,
+    "drawn": 5,
+    "lost": 5,
+    "sign_two_sided": 0.3017578125,
+    "total_points": 23.5,
+    "played_both_colors": [
+      [
+        6,
+        5,
+        9
+      ],
+      [
+        6,
+        4,
+        10
+      ]
+    ],
+    "all_pairs": [
+      3,
+      2,
+      5,
+      5,
+      5
+    ],
+    "fully_searched_pairs": [
+      3,
+      2,
+      5,
+      5,
+      5
+    ]
+  },
+  "rookrace-parent": {
+    "won": 0,
+    "drawn": 20,
+    "lost": 0,
+    "sign_two_sided": 1,
+    "total_points": 20.0,
+    "played_both_colors": [
+      [
+        7,
+        4,
+        9
+      ],
+      [
+        9,
+        4,
+        7
+      ]
+    ],
+    "all_pairs": [
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    "fully_searched_pairs": [
+      0,
+      0,
+      20,
+      0,
+      0
+    ]
+  }
+}

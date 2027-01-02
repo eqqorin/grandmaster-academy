@@ -1,0 +1,105 @@
+#[cfg(test)]
+mod continuation_tests {
+    use super::*;
+
+    fn read(s: &str) -> Result<Position, &'static str> {
+        let tokens = s.split_ascii_whitespace().collect::<Vec<_>>();
+        position(&tokens)
+    }
+
+    fn request(d: &mut Driver, p: &Position, n: u64)
+        -> Result<gma_engine::search::SearchResult, &'static str>
+    {
+        let history = p.history.iter().map(String::as_str).collect::<Vec<_>>();
+        d.engine.search(&p.fen, &history, 64, if n == 0 { 0 } else { u32::MAX }, n,
+                        &AtomicBool::new(false))
+    }
+
+    #[test]
+    fn route_and_failure_only() -> Result<(), &'static str> {
+        let mut d = Driver::default();
+        let before = read("startpos moves g1f3 g8f6")?;
+        let after = read("startpos moves g1f3 g8f6 b1c3 b8c6")?;
+        let transposed = read("startpos moves b1c3 b8c6 g1f3 g8f6")?;
+        assert_eq!(after.fen, transposed.fen);
+        let line = ["b1c3".into(), "b8c6".into(), "e2e4".into()];
+        for (p, depth, nodes, cancel, expected) in [
+            (&after, 4, 0, false, true),
+            (&transposed, 4, 0, false, false),
+            (&after, 4, 0, true, false),
+            (&after, 2, 0, false, false),
+            (&after, 4, 2000, false, false),
+        ] {
+            d.remember(&before, &line, depth, 4000);
+            let mut r = request(&mut d, p, nodes)?;
+            let original = (r.best_move.clone(),r.pv.clone());
+            let facts = (r.depth,r.nodes,r.score_cp,r.mate_in);
+            assert_eq!(d.finish_line(p,&mut r,cancel),expected);
+            assert_eq!((r.depth,r.nodes,r.score_cp,r.mate_in),facts);
+            if expected {
+                assert_eq!(r.best_move.as_deref(), Some("e2e4"));
+                assert_eq!(r.pv, ["e2e4"]);
+                assert!(!d.finish_line(p,&mut r,false));
+            } else {
+                assert_eq!((r.best_move,r.pv),original);
+            }
+        }
+        d.next=Some((after.route.clone(),"a1a8".into()));
+        let mut expired = request(&mut d,&after,0)?;
+        assert!(!d.finish_line(&after,&mut expired,false));
+        let mut reset=Driver::default();
+        assert!(!reset.finish_line(&after,&mut expired,false));
+        let mate=read("fen 7k/6Q1/6K1/8/8/8/8/8 b - - 0 1")?;
+        let mut terminal=request(&mut reset,&mate,0)?;
+        assert!(terminal.best_move.is_none());
+        assert!(!reset.finish_line(&mate,&mut terminal,false));
+        Ok(())
+    }
+
+    #[test]
+    fn archived_continuations() -> Result<(), &'static str> {
+        let mut count = [0; 4];
+        for row in include_str!("continuations.tsv").lines() {
+            let fields = row.split('\t').collect::<Vec<_>>();
+            let [root, turn, trace, nodes, depth, actual, expected] = fields.as_slice() else {
+                return Err("invalid test record");
+            };
+            let prev=read(root)?;
+            let p=read(turn)?;
+            let line=trace.split_ascii_whitespace().map(str::to_string).collect::<Vec<_>>();
+            let n=nodes.parse::<u64>().map_err(|_| "nodes")?;
+            let dep=depth.parse::<u8>().map_err(|_| "depth")?;
+            let mut d=Driver::default();
+            if *actual != "-" {
+                // Regenerate the previous iteration on the three real stalls.
+                let mut prior=request(&mut d,&prev,n)?;
+                assert_eq!(prior.pv.iter().take(3).collect::<Vec<_>>(),line.iter().collect::<Vec<_>>());
+                assert_eq!((prior.depth,prior.nodes),(dep,n));
+                assert!(!d.finish_line(&prev,&mut prior,false));
+                count[2]+=1;
+            } else {
+                // Other turns use recorded fixed-budget reconstructions.
+                d.remember(&prev,&line,dep,n);
+            }
+            let mut r=request(&mut d,&p,0)?;
+            let before=r.best_move.clone();
+            if *actual != "-" {
+                assert_eq!(before.as_deref(),Some(*actual));
+            }
+            let hit=d.finish_line(&p,&mut r,false);
+            assert_eq!(hit,*expected!="-");
+            assert_eq!((r.nodes,r.depth),(0,0));
+            if hit {
+                assert_eq!(r.best_move.as_deref(),Some(*expected));
+                assert_eq!(r.pv,[*expected]);
+                count[1]+=1;
+                count[3]+=usize::from(*actual!="-");
+            } else {
+                assert_eq!(r.best_move,before);
+            }
+            count[0]+=1;
+        }
+        assert_eq!(count,[1039,498,3,2]);
+        Ok(())
+    }
+}

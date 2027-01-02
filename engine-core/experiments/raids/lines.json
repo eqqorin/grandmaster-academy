@@ -1,0 +1,461 @@
+{
+  "header": {
+    "plan": "d5a6a7358bc00d3c37a4c0ec177aefcc1136133ce7a8db8dd2e1233959fde68a",
+    "source": "95122a96b1956311d45a60a45fb020db3dd207865f771d0022c4122fe243731a",
+    "parent": "cb3f694b75a9e115d4d54703e8099f19d4252f6bc2e4aac69fd85dc69225dbc5",
+    "trial": "bb3e2672eb7672d3ef96535483bd06c88ac1aa1182af376bbdf43169f776ee6a",
+    "ref": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "tests": [
+      "avoid_mate_in_three_if_four_is_available",
+      "back_rank_mate_in_one_at_depth_four",
+      "book::tests::legal_weighted_choices_and_special_moves",
+      "book::tests::standard_keys_including_pinned_ep",
+      "converts_a_lone_major_piece_without_a_fifty_move_draw",
+      "endgame_en_passant",
+      "eof_ends_infinite_search",
+      "escapes::tests::cheaper_attackers_matter_even_when_defended",
+      "escapes::tests::hung_bishop_can_retreat_on_either_side",
+      "escapes::tests::moving_along_the_same_rook_ray_is_unsafe",
+      "eval::tests::cache_tracks_only_pawns_and_matches_linear_model",
+      "eval::tests::central_shelter_with_heavy_pieces",
+      "eval::tests::perspective_and_phase",
+      "eval::tests::piece_activity",
+      "eval::tests::structure_and_shelter",
+      "explain::tests::deterministic_fork_and_illegal_move",
+      "explain::tests::grades",
+      "handshake_then_fen_with_moves_and_mate",
+      "illegal_moves",
+      "kiwipete",
+      "knight_fork_wins_queen_at_depth_four",
+      "kpk::tests::opposition_reflections_and_the_fifty_move_boundary",
+      "kpk::tests::reference_totals",
+      "mate_in_two_and_signed_distance_for_defender",
+      "movegen::quiet_tests::prefilter_keeps_all_legal_quiet_checks",
+      "movegen::swaps::tests::swaps_match_full_board_recaptures",
+      "native::tests::analytic_gradients_match_central_differences",
+      "native::tests::labels_are_white_relative_and_unknown_uses_teacher",
+      "native::tests::parallel_reduction_matches_serial",
+      "native::tests::position_and_history",
+      "native::tests::rejects_empty_or_duplicate_only_streams",
+      "native::tests::time_controls",
+      "nnue::tests::all_special_moves_and_undo_match_rebuilds",
+      "nnue::tests::avx2_matches_portable_on_signed_extremes_and_random_rows",
+      "nnue::tests::format_and_integer_arithmetic",
+      "personality::tests::hanging_queen_is_removed_even_outside_first_k",
+      "personality::tests::naturalness_looks_at_real_last_capture_and_relative_direction",
+      "personality::tests::opening_weights_distinguish_the_personas",
+      "personality::tests::root_order_and_every_principal_variation_are_legal",
+      "personality::tests::terminal_and_repetition_never_enter_book",
+      "promotions",
+      "qsearch_preserves_own_queen_against_pawn_recapture",
+      "qsearch_rejects_poisoned_queen_at_one_ply",
+      "ready_and_stop_during_search_then_reuse",
+      "repeated_interrupts_and_game_boundaries",
+      "search::dispatch_tests::reused_storage_preserves_no_prior_search",
+      "search::emergency::tests::respects_check_and_special_moves",
+      "search::lifts::tests::lines_and_obstructions",
+      "search::lifts::tests::mirrored_routes",
+      "search::raid_tests::both_colors_at_root",
+      "search::raid_tests::exclude_quiets_and_unqualified_captures",
+      "search::raid_tests::interrupts_restore_extension_count_and_position",
+      "search::tests::aspiration_retries_both_directions_and_preserves_board",
+      "search::tests::deadline_reserves_return_time",
+      "search::tests::exact_pawn_scores_are_local_to_the_solved_ending",
+      "search::tests::exchange_accounts_for_pins_xrays_ep_and_promotions",
+      "search::tests::extensions_and_reductions_are_bounded",
+      "search::tests::interrupted_iteration_keeps_completed_line",
+      "search::tests::limited_search_replays_and_keeps_only_complete_iterations",
+      "search::tests::losing_capture_pruned_unless_it_checks",
+      "search::tests::no_null_cutoff_in_pawn_endings_or_stalemate",
+      "search::tests::null_probe_clears_ep_and_isolates_history",
+      "search::tests::pruning_preserves_stalemates_and_tactical_move_generation",
+      "search::tests::tt_mate_distance",
+      "search::tests::wdl_cutoffs_require_matching_clock_and_non_pv_window",
+      "special_move_state",
+      "start",
+      "terminal_positions_and_invalid_input",
+      "timed_search_reports_legal_black_reply",
+      "tt::generation_tests::firstpass_prevents_resurrection_after_wrap",
+      "tt::generation_tests::firstpass_reset_skips_bulk_clear",
+      "tt::tests::contended_slots_and_signed_scores",
+      "tt::tests::full_key_and_depth",
+      "tt::tests::keys_round_trip",
+      "tt::tests::repetition_requires_legal_ep",
+      "twofold_is_a_search_draw_not_an_automatic_root_draw",
+      "validation"
+    ],
+    "rust": "c3605177d205655e704c82dd4be21fbc947ff167ecd34026f5e465b963e8cc07",
+    "wasm": "1a36add8f149d2f8c207f7235a707b336d271e91bc6428f135820e49a1644738"
+  },
+  "rows": [
+    {
+      "game": 1,
+      "lines": [
+        {
+          "requested": 93056,
+          "used": 93056,
+          "depth": 9,
+          "choice": "Qd2",
+          "score": -28,
+          "pv": "18. Qd2 fxe4 19. dxe4 c6 20. Nf4 Qg5 21. g3 Bxh3"
+        },
+        {
+          "requested": 93056,
+          "used": 93056,
+          "depth": 9,
+          "choice": "Qd2",
+          "score": -28,
+          "pv": "18. Qd2 fxe4 19. dxe4 c6 20. Nf4 Qg5 21. g3 Bxh3"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 14,
+          "choice": "exf5",
+          "score": -41,
+          "pv": "18. exf5 Bxf5 19. Nf4 c6 20. Be2 Qg5 21. g3 Rae8"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 4,
+      "lines": [
+        {
+          "requested": 82432,
+          "used": 82432,
+          "depth": 7,
+          "choice": "h3",
+          "score": -1,
+          "pv": "15. h3 Rae8 16. Nc3 c6 17. Bc2 Rf7 18. Rfe1"
+        },
+        {
+          "requested": 82432,
+          "used": 82432,
+          "depth": 7,
+          "choice": "h3",
+          "score": -1,
+          "pv": "15. h3 Rae8 16. Nc3 c6 17. Bc2 Rf7 18. Rfe1"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "h3",
+          "score": -6,
+          "pv": "15. h3 Rae8 16. Nc3 c6 17. Kh1 Qg6 18. Nh4 Qf7"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 5,
+      "lines": [
+        {
+          "requested": 77184,
+          "used": 77184,
+          "depth": 8,
+          "choice": "Qd3",
+          "score": -40,
+          "pv": "16. Qd3 h6 17. Be3 Qxa2 18. Qc2 Bd6 19. Bd4 Bg4"
+        },
+        {
+          "requested": 77184,
+          "used": 77184,
+          "depth": 8,
+          "choice": "Qd3",
+          "score": -40,
+          "pv": "16. Qd3 h6 17. Be3 Qxa2 18. Qc2 Bd6 19. Bd4 Bg4"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 11,
+          "choice": "Qd3",
+          "score": -28,
+          "pv": "16. Qd3 Qxa2 17. Qc2 Be6 18. Nd4 Bd7 19. Bf4 Bc5"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 7,
+      "lines": [
+        {
+          "requested": 60416,
+          "used": 60416,
+          "depth": 7,
+          "choice": "Bb4",
+          "score": 134,
+          "pv": "16...Bb4 17. a3 Be7 18. f3 Bg6 19. Kg2 Rh4"
+        },
+        {
+          "requested": 60416,
+          "used": 60416,
+          "depth": 7,
+          "choice": "Bb4",
+          "score": 134,
+          "pv": "16...Bb4 17. a3 Be7 18. f3 Bg6 19. Kg2 Rh4"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Bb4",
+          "score": 94,
+          "pv": "16...Bb4 17. f3 Bxe1 18. fxe4 Ba5 19. exd5 cxd5 20. Be3"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 8,
+      "lines": [
+        {
+          "requested": 145600,
+          "used": 145600,
+          "depth": 10,
+          "choice": "Qd2",
+          "score": -34,
+          "pv": "15. Qd2 O-O 16. b4 Nh4 17. f4 a5 18. bxa5 Rxa5"
+        },
+        {
+          "requested": 145600,
+          "used": 145600,
+          "depth": 10,
+          "choice": "Qd2",
+          "score": -34,
+          "pv": "15. Qd2 O-O 16. b4 Nh4 17. f4 a5 18. bxa5 Rxa5"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 14,
+          "choice": "Qd2",
+          "score": -32,
+          "pv": "15. Qd2 O-O 16. Na4 Rb8 17. b3 Nh4 18. f4 Nf5"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 9,
+      "lines": [
+        {
+          "requested": 140160,
+          "used": 140160,
+          "depth": 8,
+          "choice": "Qxc6",
+          "score": 0,
+          "pv": "13. Qxc6 Re8+ 14. Be2 Ne5 15. Qxa8 Nd3+ 16. Kd1 Nxf2+"
+        },
+        {
+          "requested": 140160,
+          "used": 140160,
+          "depth": 8,
+          "choice": "Nde4",
+          "score": 2,
+          "pv": "13. Nde4 Nxe4 14. Qxe4 Qxe4+ 15. Nxe4 Bb4+ 16. Bd2 Re8"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 10,
+          "choice": "Nc4",
+          "score": -39,
+          "pv": "13. Nc4 Ne5 14. Nxe5 Qxe5+ 15. Qe3 Bb7 16. bxc6 Bxc6"
+        }
+      ],
+      "extra": [
+        {
+          "requested": 2400000,
+          "used": 2400009,
+          "depth": 21,
+          "choice": "Nde4",
+          "score": -433,
+          "pv": "13. Nde4 Nxe4 14. Be3 Qb4 15. Qxe4 Qxb2 16. Rc1 Bb4"
+        }
+      ]
+    },
+    {
+      "game": 13,
+      "lines": [
+        {
+          "requested": 43264,
+          "used": 43264,
+          "depth": 7,
+          "choice": "Qxb7",
+          "score": 59,
+          "pv": "18. Qxb7 Rd8 19. Qa6 Nxg2 20. Kxg2 Nf4+ 21. Bxf4 exf4"
+        },
+        {
+          "requested": 43264,
+          "used": 43264,
+          "depth": 6,
+          "choice": "Qxb7",
+          "score": 65,
+          "pv": "18. Qxb7 Rd8 19. Qb6 Ne2+ 20. Kh1 N6f4 21. Rad1 Ba4"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 11,
+          "choice": "Qxb7",
+          "score": -60,
+          "pv": "18. Qxb7 Rd8 19. Ne1 O-O 20. Bd2 Qe7 21. Qa6 a4"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 16,
+      "lines": [
+        {
+          "requested": 71168,
+          "used": 71168,
+          "depth": 7,
+          "choice": "cxb4",
+          "score": -115,
+          "pv": "11. cxb4 Nxd5 12. Qxe4 Nxe3 13. Qxb7 Bxb4+ 14. Nc3 Nc2+"
+        },
+        {
+          "requested": 71168,
+          "used": 71168,
+          "depth": 7,
+          "choice": "cxb4",
+          "score": -115,
+          "pv": "11. cxb4 Nxd5 12. Qxe4 Nxe3 13. Qxb7 Bxb4+ 14. Nc3 Nc2+"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Nd2",
+          "score": -136,
+          "pv": "11. Nd2 Nxd5 12. Bd4 e3 13. Ne4 bxc3 14. bxc3 c5"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 19,
+      "lines": [
+        {
+          "requested": 60160,
+          "used": 60160,
+          "depth": 7,
+          "choice": "Bd7",
+          "score": 11,
+          "pv": "15...Bd7 16. h3 Nf6 17. Nc3 Qc7 18. Rc1 Qb6"
+        },
+        {
+          "requested": 60160,
+          "used": 60160,
+          "depth": 7,
+          "choice": "Bd7",
+          "score": 11,
+          "pv": "15...Bd7 16. h3 Nf6 17. Nc3 Qc7 18. Rc1 Qb6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "Be7",
+          "score": -61,
+          "pv": "15...Be7 16. Nf3 Bd7 17. Nc3 Bb5 18. Nxb5 axb5 19. h3"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 21,
+      "lines": [
+        {
+          "requested": 7744,
+          "used": 7744,
+          "depth": 4,
+          "choice": "Qc2",
+          "score": 17,
+          "pv": "17. Qc2 Bf5 18. e3 Re8"
+        },
+        {
+          "requested": 7744,
+          "used": 7744,
+          "depth": 4,
+          "choice": "Qc2",
+          "score": 17,
+          "pv": "17. Qc2 Bf5 18. e3 Re8"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "h4",
+          "score": -85,
+          "pv": "17. h4 h6 18. Bxh6 f5 19. Bxg7 Kxg7 20. Ng5 d5"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 23,
+      "lines": [
+        {
+          "requested": 39744,
+          "used": 39744,
+          "depth": 6,
+          "choice": "Qb6",
+          "score": -55,
+          "pv": "15...Qb6 16. Rd1 c5 17. Qd2 d4 18. Nd5 Nxd5 19. exd5"
+        },
+        {
+          "requested": 39744,
+          "used": 39744,
+          "depth": 6,
+          "choice": "Qb6",
+          "score": -55,
+          "pv": "15...Qb6 16. Rd1 c5 17. Qd2 d4 18. Nd5 Nxd5 19. exd5"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Qb6",
+          "score": -63,
+          "pv": "15...Qb6 16. O-O-O c5 17. Qd2 d4 18. Nce2 g5 19. c3"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": 24,
+      "lines": [
+        {
+          "requested": 37056,
+          "used": 37056,
+          "depth": 9,
+          "choice": "cxd3",
+          "score": 17,
+          "pv": "17. cxd3 O-O 18. a5 Qb5 19. O-O Nbc6 20. Rfb1 Ng6"
+        },
+        {
+          "requested": 37056,
+          "used": 37056,
+          "depth": 9,
+          "choice": "cxd3",
+          "score": 17,
+          "pv": "17. cxd3 O-O 18. a5 Qb5 19. O-O Nbc6 20. Rfb1 Ng6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "cxd3",
+          "score": 0,
+          "pv": "17. cxd3 Nbc6 18. O-O O-O 19. a5 Qa6 20. Ng3 Ng6"
+        }
+      ],
+      "extra": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "diverged": 0,
+  "identical": 20,
+  "free_agreement": [
+    0,
+    0
+  ],
+  "improved_both_30cp": 0,
+  "worsened_both_30cp": 0,
+  "forced": [
+    {
+      "nodes": 200000,
+      "positive": 0,
+      "negative": 0,
+      "tied": 0,
+      "median": null
+    },
+    {
+      "nodes": 1200000,
+      "positive": 0,
+      "negative": 0,
+      "tied": 0,
+      "median": null
+    }
+  ],
+  "changes": []
+}

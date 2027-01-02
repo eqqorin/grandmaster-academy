@@ -1,0 +1,75 @@
+{
+  "pgn": "b2cde17b7e1a21ac3d3c5ba623e97b0fef4c3d654011971b1aa21d90d4f76709",
+  "log": "0acf0d24dec2298884d65ae917426dda5d66e5f6a37229a8519eb9c87978479f",
+  "results": [
+    {
+      "case": {
+        "round": 193,
+        "ply": 37,
+        "fen": "r4rk1/pp3pp1/2n1p2p/3pP3/P3n3/4PN1P/q2B1PP1/1R1Q1RK1 w - - 2 19",
+        "move": "Rxb7",
+        "ms": 375.36
+      },
+      "retries": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Rxb7",
+          "score": -26,
+          "pv": "19. Rxb7 Nxd2 20. Nxd2 Nxe5 21. Qa1 Qxa1 22. Rxa1"
+        },
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 10,
+          "choice": "Rxb7",
+          "score": -86,
+          "pv": "19. Rxb7 Rfb8 20. Rc7 Rc8 21. Rd7 Nxd2 22. Qxd2 Qxd2"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 12,
+          "choice": "Rxb7",
+          "score": -77,
+          "pv": "19. Rxb7 Rab8 20. Rc7 Rfc8 21. Rxc8+ Rxc8 22. Qb1 Qxb1"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 14,
+          "choice": "Rxb7",
+          "score": -102,
+          "pv": "19. Rxb7 Rab8 20. Rc7 Rfc8 21. Rxc8+ Rxc8 22. Bc1 Nb4"
+        }
+      ],
+      "free": {
+        "requested": 2400000,
+        "used": 2400404,
+        "depth": 24,
+        "choice": "Ra1",
+        "score": -221,
+        "pv": "19. Ra1 Qc4"
+      },
+      "forced": [
+        {
+          "requested": 2400000,
+          "used": 2400402,
+          "depth": 27,
+          "choice": "Ra1",
+          "score": -234,
+          "pv": "19. Ra1 Qc4 20. Qb1 Rfc8 21. Rc1 Nxd2 22. Nxd2 Qb4"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400589,
+          "depth": 26,
+          "choice": "Rxb7",
+          "score": -281,
+          "pv": "19. Rxb7 Rab8 20. Rb5 a6 21. Rb1 Rfc8 22. a5 Nxd2"
+        }
+      ]
+    }
+  ]
+}

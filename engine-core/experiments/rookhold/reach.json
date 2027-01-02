@@ -1,0 +1,18 @@
+{
+  "rookhold-external": {
+    "games": 24,
+    "with_material": 0,
+    "with_flags": 0,
+    "positions": 0,
+    "flagged": 0,
+    "examples": []
+  },
+  "rookhold-parent": {
+    "games": 40,
+    "with_material": 0,
+    "with_flags": 0,
+    "positions": 0,
+    "flagged": 0,
+    "examples": []
+  }
+}

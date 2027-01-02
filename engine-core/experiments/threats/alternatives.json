@@ -1,0 +1,61 @@
+{
+  "source": "536aaed7b94033a027416c0224fd03af9811d3ab3568dc36a4e88d4c65a8ffe1",
+  "choices": [
+    {
+      "round": "47",
+      "ply": 20,
+      "third": {
+        "requested": 440000,
+        "used": 440399,
+        "depth": 19,
+        "choice": "Ng6",
+        "score": -24,
+        "pv": "10...Ng6 11. Nd5"
+      },
+      "gain_over_played": 94,
+      "gap_to_alternative": 50
+    },
+    {
+      "round": "49",
+      "ply": 35,
+      "third": {
+        "requested": 440000,
+        "used": 440296,
+        "depth": 18,
+        "choice": "Qxd5",
+        "score": -193,
+        "pv": "18. Qxd5 Be6"
+      },
+      "gain_over_played": 110,
+      "gap_to_alternative": 88
+    },
+    {
+      "round": "50",
+      "ply": 54,
+      "third": {
+        "requested": 440000,
+        "used": 440108,
+        "depth": 19,
+        "choice": "Bc7",
+        "score": -54,
+        "pv": "27...Bc7 28. Be4 Qd7 29. Rc1 Bb6 30. Bxc6 bxc6 31. Qc2"
+      },
+      "gain_over_played": 108,
+      "gap_to_alternative": 40
+    },
+    {
+      "round": "51",
+      "ply": 22,
+      "third": {
+        "requested": 440000,
+        "used": 440086,
+        "depth": 19,
+        "choice": "Qxd1+",
+        "score": -70,
+        "pv": "11...Qxd1+ 12. Rxd1"
+      },
+      "gain_over_played": 57,
+      "gap_to_alternative": 67
+    }
+  ]
+}

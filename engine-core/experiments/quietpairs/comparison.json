@@ -1,0 +1,91 @@
+{
+  "probe": "9f8cc8bcb81fd8599519c3b965ae5cc7078bdf1b444caf566c8838dc0f365140",
+  "features": "21345e00d31d03a04634ce40499b522261121dc4b4f0f3156645617d85a1983d",
+  "trial": "896270543ff99d249c49b23a5726b12ccf50690c23e9edf9d91b5f2740922292",
+  "weights": "1eee4d721629344812bf688902a43a130fa906a72ccaae50b9815035f6e20b8c",
+  "checked": 17942,
+  "scores": {
+    "train": {
+      "previous": {
+        "pairs": 7070,
+        "loss": 47968.35643564357,
+        "absolute_mae": 120.55205091937765,
+        "absolute_rmse": 172.162399073897,
+        "difference_rmse": 135.38266056169746,
+        "clear": 4768,
+        "correct": 3622,
+        "reversed": 1096,
+        "tied": 50
+      },
+      "trial": {
+        "pairs": 7070,
+        "loss": 42426.143635077795,
+        "absolute_mae": 109.7461810466761,
+        "absolute_rmse": 157.2044437308083,
+        "difference_rmse": 133.08984373859982,
+        "clear": 4768,
+        "correct": 3680,
+        "reversed": 1054,
+        "tied": 34
+      }
+    },
+    "validation": {
+      "previous": {
+        "pairs": 864,
+        "loss": 43865.76331018518,
+        "absolute_mae": 117.02372685185185,
+        "absolute_rmse": 168.29107864880353,
+        "difference_rmse": 124.67508234369612,
+        "clear": 600,
+        "correct": 447,
+        "reversed": 143,
+        "tied": 10
+      },
+      "trial": {
+        "pairs": 864,
+        "loss": 39926.69039351852,
+        "absolute_mae": 109.73090277777777,
+        "absolute_rmse": 157.52030108728727,
+        "difference_rmse": 122.93919285113633,
+        "clear": 600,
+        "correct": 440,
+        "reversed": 156,
+        "tied": 4
+      }
+    },
+    "test": {
+      "previous": {
+        "pairs": 1037,
+        "loss": 47011.39392478303,
+        "absolute_mae": 123.9079074252652,
+        "absolute_rmse": 175.49315140749906,
+        "difference_rmse": 127.33243001626741,
+        "clear": 698,
+        "correct": 525,
+        "reversed": 166,
+        "tied": 7
+      },
+      "trial": {
+        "pairs": 1037,
+        "loss": 41484.805207328835,
+        "absolute_mae": 113.66923818707811,
+        "absolute_rmse": 161.06747629176135,
+        "difference_rmse": 124.66785186378935,
+        "clear": 698,
+        "correct": 518,
+        "reversed": 176,
+        "tied": 4
+      }
+    }
+  },
+  "test_groups": {
+    "n": 82,
+    "improved": 62,
+    "worsened": 20,
+    "mean_delta": -6041.685463820053,
+    "interval95": [
+      -8030.557919002988,
+      -4256.364087614892
+    ]
+  }
+}

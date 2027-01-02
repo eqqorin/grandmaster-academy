@@ -1,0 +1,46 @@
+[
+  {
+    "free": {
+      "requested": 2400000,
+      "used": 2400397,
+      "depth": 27,
+      "choice": "Rd6",
+      "score": -820,
+      "pv": "46. Rd6 Qe4 47. Qxe4 Rxe4 48. Rd1 Rb4 49. Rc1 Rxb5"
+    },
+    "forced": [
+      {
+        "requested": 2400000,
+        "used": 2400480,
+        "depth": 27,
+        "choice": "Rd6",
+        "score": -821,
+        "pv": "46. Rd6 Qe4 47. Qxe4 Rxe4 48. Rd1 Rb4 49. Rc1 c2"
+      },
+      {
+        "requested": 2400000,
+        "used": 2400183,
+        "depth": 26,
+        "choice": "Rxa7",
+        "score": -1176,
+        "pv": "46. Rxa7 Rd3 47. Qe2 c2 48. Ra5 c1=Q 49. b6 Qxa5"
+      },
+      {
+        "requested": 2400000,
+        "used": 2400379,
+        "depth": 28,
+        "choice": "Rxe6",
+        "score": -1008,
+        "pv": "46. Rxe6 Rd3 47. Rd6 Qxf3+ 48. Kh2 Rxd6 49. exd6 Qd5"
+      },
+      {
+        "requested": 2400000,
+        "used": 2400423,
+        "depth": 30,
+        "choice": "g4",
+        "score": -1941,
+        "pv": "46. g4 fxg4 47. Qe2 Qxf3+ 48. Qxf3 gxf3+ 49. Kxf3 c2"
+      }
+    ]
+  }
+]

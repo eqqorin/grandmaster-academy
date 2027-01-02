@@ -1,0 +1,551 @@
+{
+  "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "candidates": [
+    "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+    "a3fa06bdc9b14452428cc0c59ebec2e261f1302e3dfc6e7d9e2ceab1bed3f89e",
+    "8b662a57a146db9cd83466f03266073474096cf04a7e39261e6dd8ace575662a"
+  ],
+  "sources": {
+    "review-correct.json": "0c7e0017153ea804112f62afe79aa9dfcdec5d930fe44a694a7d33c0a3aac2c0",
+    "review-dual.json": "33c718864109eac09f7f0d927446df5ba9fd281a42142c5c2b040c7f1b769883",
+    "review-mono.json": "39911079ca5fb472ee321247c9b250f33622277a4ac798d388b1d2d4134be977"
+  },
+  "nodes": 120000,
+  "review_nodes": 400000,
+  "new_forced_searches": 2,
+  "total_cp": [
+    2846,
+    2583,
+    2967
+  ],
+  "at_least_100cp": [
+    10,
+    8,
+    10
+  ],
+  "positions": [
+    {
+      "study": "correct",
+      "round": "73",
+      "fen": "r2q1rk1/2ppbpp1/p1n1pn1p/N7/QPP1b3/3PPN2/4BPPP/R1B2RK1 b - - 0 14",
+      "plays": [
+        "Bxf3",
+        "Bxf3",
+        "Bxf3"
+      ],
+      "forced_cp": {
+        "Nxa5": -82,
+        "Bxf3": -365
+      },
+      "shortfall_cp": [
+        283,
+        283,
+        283
+      ]
+    },
+    {
+      "study": "correct",
+      "round": "74",
+      "fen": "2r2rk1/1b2qpp1/pp2p2p/3p4/P2Pn3/R1P1PN2/1Q2BPPP/2R3K1 b - - 2 18",
+      "plays": [
+        "Bc6",
+        "Bc6",
+        "Qc7"
+      ],
+      "forced_cp": {
+        "a5": -68,
+        "Bc6": -84,
+        "Rc6": -164,
+        "Nd6": -49,
+        "Nf6": -111,
+        "Qc7": -110
+      },
+      "shortfall_cp": [
+        35,
+        35,
+        61
+      ]
+    },
+    {
+      "study": "correct",
+      "round": "74",
+      "fen": "rnbqr1k1/5pp1/p2b1n1p/Pppp4/8/2PP1NN1/1P2BPPP/R1BQR1K1 w - - 6 15",
+      "plays": [
+        "Qc2",
+        "d4",
+        "Qc2"
+      ],
+      "forced_cp": {
+        "Qc2": -190,
+        "d4": -85
+      },
+      "shortfall_cp": [
+        105,
+        0,
+        105
+      ]
+    },
+    {
+      "study": "correct",
+      "round": "77",
+      "fen": "4r3/3n1qk1/2p3pp/Qp2br2/P7/2P1RN2/1P4BP/4R2K b - - 0 34",
+      "plays": [
+        "bxa4",
+        "bxa4",
+        "Rh5"
+      ],
+      "forced_cp": {
+        "bxa4": -78,
+        "Qa2": -298,
+        "Qc4": -238,
+        "g5": -170,
+        "Rh5": -86
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        8
+      ]
+    },
+    {
+      "study": "correct",
+      "round": "78",
+      "fen": "r3k2r/1p1n1ppp/1ppB4/8/3P2P1/P3Pp1P/1P1K1P2/1R5R b kq - 1 16",
+      "plays": [
+        "O-O-O",
+        "O-O-O",
+        "O-O-O"
+      ],
+      "forced_cp": {
+        "Nf6": -176,
+        "Nf8": -209,
+        "O-O-O": -69,
+        "h5": -43
+      },
+      "shortfall_cp": [
+        26,
+        26,
+        26
+      ]
+    },
+    {
+      "study": "correct",
+      "round": "78",
+      "fen": "r2q1rk1/pp1n2pp/2pn4/3p1p2/3P2P1/P3PN1P/1P3PB1/2RQ1RK1 w - - 0 15",
+      "plays": [
+        "Ne5",
+        "Ne5",
+        "Ne5"
+      ],
+      "forced_cp": {
+        "a4": -122,
+        "Qb3": -94,
+        "Qc2": -109,
+        "Qe2": -135,
+        "Re1": -130,
+        "Ne5": -4,
+        "g5": -100
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "study": "dual",
+      "round": "79",
+      "fen": "r1bq1rk1/pp2bppp/2p1p3/2p1P3/5n2/2NP1N2/PPP2PPP/R1B1KQ1R b KQ - 0 10",
+      "plays": [
+        "Ng6",
+        "Ng6",
+        "Ng6"
+      ],
+      "forced_cp": {
+        "Nd5": -42,
+        "Ng6": -136
+      },
+      "shortfall_cp": [
+        94,
+        94,
+        94
+      ]
+    },
+    {
+      "study": "dual",
+      "round": "80",
+      "fen": "2rq1rk1/p2nnppp/b2bp3/P2p4/Np1P4/1P2BNP1/4PPBP/R2Q1RK1 w - - 1 15",
+      "plays": [
+        "Nb2",
+        "Nb2",
+        "Nb2"
+      ],
+      "forced_cp": {
+        "Nb2": -244,
+        "Qd2": -115,
+        "Re1": -118,
+        "Bh3": -176
+      },
+      "shortfall_cp": [
+        129,
+        129,
+        129
+      ]
+    },
+    {
+      "study": "dual",
+      "round": "81",
+      "fen": "rn5r/pp2kppp/4pn2/1P1p2Q1/1q1P4/2N5/1PP2PPP/R3K1NR w KQ - 4 13",
+      "plays": [
+        "O-O-O",
+        "Ne2",
+        "O-O-O"
+      ],
+      "forced_cp": {
+        "O-O-O": -222,
+        "Ne2": 0
+      },
+      "shortfall_cp": [
+        222,
+        0,
+        222
+      ]
+    },
+    {
+      "study": "dual",
+      "round": "81",
+      "fen": "rn2k1n1/ppq2pp1/3bp3/1P1p2P1/3P4/2N5/1PP2P2/R1B1K1NQ b Qq - 0 14",
+      "plays": [
+        "Bf8",
+        "Bf8",
+        "Bf8"
+      ],
+      "forced_cp": {
+        "Nd7": -54,
+        "Bb4": -262,
+        "Bf8": -165
+      },
+      "shortfall_cp": [
+        111,
+        111,
+        111
+      ]
+    },
+    {
+      "study": "dual",
+      "round": "82",
+      "fen": "r2r2k1/bb3pp1/2p2q1p/R7/1pPp4/1N4P1/3QPPBP/5RK1 b - - 1 22",
+      "plays": [
+        "d3",
+        "d3",
+        "d3"
+      ],
+      "forced_cp": {
+        "Bb6": -79,
+        "Bc8": -222,
+        "d3": -51
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "study": "dual",
+      "round": "82",
+      "fen": "r1bqr1k1/pp3pp1/2p3np/2bp1N2/3NnB2/2P1P1P1/PP3PBP/2RQ1RK1 w - - 1 17",
+      "plays": [
+        "Qg4",
+        "Qg4",
+        "Qg4"
+      ],
+      "forced_cp": {
+        "Rc2": -242,
+        "c4": -152,
+        "Qg4": -586,
+        "Qh5": -454
+      },
+      "shortfall_cp": [
+        434,
+        434,
+        434
+      ]
+    },
+    {
+      "study": "dual",
+      "round": "83",
+      "fen": "1r2k2r/4ppb1/pP1p2p1/n1pN1b1p/2P4P/4P1B1/P2K1PP1/3R1B1R w k - 3 20",
+      "plays": [
+        "Bd3",
+        "Bd3",
+        "Bd3"
+      ],
+      "forced_cp": {
+        "e4": -59,
+        "Bd3": -256,
+        "f3": -101
+      },
+      "shortfall_cp": [
+        197,
+        197,
+        197
+      ]
+    },
+    {
+      "study": "dual",
+      "round": "83",
+      "fen": "r1b1kb1r/1p1ppp2/p5pp/n1P5/2P1n2B/N3PP2/PP4PP/R3KBNR b KQkq - 0 10",
+      "plays": [
+        "Nxc5",
+        "Nxc5",
+        "Nxc5"
+      ],
+      "forced_cp": {
+        "Nxc5": -432,
+        "Ng5": -136,
+        "Bg7": -288,
+        "g5": -2
+      },
+      "shortfall_cp": [
+        430,
+        430,
+        430
+      ]
+    },
+    {
+      "study": "dual",
+      "round": "84",
+      "fen": "r3kb1r/3npp1p/1qp2np1/p2p1b2/Q2P4/2P2NP1/1P2PPBP/RNB2RK1 b kq - 0 11",
+      "plays": [
+        "Bg7",
+        "Bg7",
+        "Bg7"
+      ],
+      "forced_cp": {
+        "Rd8": -163,
+        "Qb5": -162,
+        "e6": -102,
+        "Bg7": -7
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "study": "mono",
+      "round": "85",
+      "fen": "r1b1q1k1/ppp2rpp/3p1pn1/3N3R/4PN2/5P2/PP3RP1/2Q3K1 w - - 6 24",
+      "plays": [
+        "Nxg6",
+        "Nxg6",
+        "Nxg6"
+      ],
+      "forced_cp": {
+        "a3": -307,
+        "Qd2": -340,
+        "Nc3": -324,
+        "Nxg6": -10
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "study": "mono",
+      "round": "85",
+      "fen": "r1b1k2r/1pp1qppp/1b3n2/p6P/P1N2B2/2N2p2/1P1Q2P1/2KR3R b kq - 1 19",
+      "plays": [
+        "Bc5",
+        "Bc5",
+        "Bc5"
+      ],
+      "forced_cp": {
+        "Bc5": 109,
+        "fxg2": -76
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "study": "mono",
+      "round": "86",
+      "fen": "r4rk1/1pqnppbp/p1p2np1/2Pp4/3Pb1P1/PPN1PN1P/1B3P2/2RQKB1R w K - 1 14",
+      "plays": [
+        "g5",
+        "g5",
+        "g5"
+      ],
+      "forced_cp": {
+        "Bg2": -83,
+        "g5": -154
+      },
+      "shortfall_cp": [
+        71,
+        71,
+        71
+      ]
+    },
+    {
+      "study": "mono",
+      "round": "87",
+      "fen": "r3r1k1/pp1q1pbp/2p3p1/3n1b2/2NPp3/BP2P2P/P1Q1BPP1/R4R1K w - - 8 17",
+      "plays": [
+        "g4",
+        "g4",
+        "g4"
+      ],
+      "forced_cp": {
+        "Rab1": -215,
+        "Rac1": -164,
+        "Nd6": -165,
+        "Ne5": -67,
+        "g4": -112,
+        "Kg1": -67
+      },
+      "shortfall_cp": [
+        45,
+        45,
+        45
+      ]
+    },
+    {
+      "study": "mono",
+      "round": "87",
+      "fen": "r1bq1rk1/pp1n1pbp/4pnp1/8/P1pN4/2N1P2P/1PQ1BPP1/R1BR2K1 b - - 0 12",
+      "plays": [
+        "Nd5",
+        "Nd5",
+        "Nd5"
+      ],
+      "forced_cp": {
+        "Ne5": -266,
+        "Qe7": -130,
+        "Nd5": -36
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "study": "mono",
+      "round": "88",
+      "fen": "3rkb1r/2pq1ppp/bpn1p1n1/4P3/1PPp3P/3P1NP1/2QN1P2/R1B1KB1R b KQk - 0 13",
+      "plays": [
+        "Bb7",
+        "Bb7",
+        "Nxb4"
+      ],
+      "forced_cp": {
+        "Bb7": -20,
+        "Nxb4": -107
+      },
+      "shortfall_cp": [
+        0,
+        0,
+        87
+      ]
+    },
+    {
+      "study": "mono",
+      "round": "88",
+      "fen": "r3kb1r/2pqnppp/bpn1p3/p3P3/3p4/2PP1NP1/PPQNBP1P/R1B1K2R w KQkq - 4 10",
+      "plays": [
+        "Nxd4",
+        "Nxd4",
+        "Nxd4"
+      ],
+      "forced_cp": {
+        "a3": -44,
+        "Ne4": -55,
+        "O-O": -57,
+        "Nxd4": -171
+      },
+      "shortfall_cp": [
+        127,
+        127,
+        127
+      ]
+    },
+    {
+      "study": "mono",
+      "round": "89",
+      "fen": "r1b1r1k1/p4pp1/2pb1n2/3p1q1p/2P1p3/1P2PN1P/PBQ1BPP1/4RRK1 w - - 4 18",
+      "plays": [
+        "Nh4",
+        "Nh4",
+        "Nh4"
+      ],
+      "forced_cp": {
+        "Nd4": -162,
+        "Nh2": -54,
+        "Nh4": -516
+      },
+      "shortfall_cp": [
+        462,
+        462,
+        462
+      ]
+    },
+    {
+      "study": "mono",
+      "round": "90",
+      "fen": "5rk1/R2bbppp/3p1n2/2pPp3/2P1P1PP/2N5/1r1N1P2/4KB1R b - - 0 19",
+      "plays": [
+        "Rd8",
+        "Rd8",
+        "Rd8"
+      ],
+      "forced_cp": {
+        "Rc2": -236,
+        "Bxg4": 7,
+        "Bd8": -103,
+        "Rd8": -68
+      },
+      "shortfall_cp": [
+        75,
+        75,
+        75
+      ]
+    },
+    {
+      "study": "mono",
+      "round": "90",
+      "fen": "1rb1kb1r/3p3p/pp2pnp1/1Np5/2P5/5N2/PP2PPPP/3RKB1R w k - 0 14",
+      "plays": [
+        "Nc3",
+        "Nd6+",
+        "Nc3"
+      ],
+      "forced_cp": {
+        "Nc3": -136,
+        "Nc7+": -527,
+        "Nd6+": -200
+      },
+      "shortfall_cp": [
+        0,
+        64,
+        0
+      ]
+    }
+  ]
+}

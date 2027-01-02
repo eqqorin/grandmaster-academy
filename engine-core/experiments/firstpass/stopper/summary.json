@@ -1,0 +1,23 @@
+{
+  "archive": "97575b903f96744b5c38f5427ff33375caa4c3c6d9c14e7848fc4ab606f940c0",
+  "census_rows": 415,
+  "backed": 134,
+  "cases": 34,
+  "at_most_minus_50": 27,
+  "at_least_plus_50": 3,
+  "block_median": -197.5,
+  "changes": 3,
+  "first_total": 44,
+  "confirmed": [
+    43,
+    4,
+    -54
+  ],
+  "confirmed_total": -7,
+  "trigger": [
+    "Na6",
+    "Nbd7",
+    "Nbd7",
+    "Nbd7"
+  ]
+}

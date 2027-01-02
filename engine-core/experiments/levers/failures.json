@@ -1,0 +1,32 @@
+{
+  "controls": [
+    "---- escapes::tests::mirror_rescues stdout ----",
+    "  left: Some(false)",
+    " right: Some(true)",
+    "---- search::breaks::tests::mirror_breaks stdout ----",
+    "  left: Some(false)",
+    " right: Some(true)",
+    "test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 47 filtered out; finished in 0.00s"
+  ],
+  "invalid_test": {
+    "rescue": [
+      "---- escapes::tests::extra_defense_cancels_new_rescue stdout ----",
+      "  left: None",
+      " right: Some(false)",
+      "test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.80s"
+    ],
+    "both": [
+      "---- escapes::tests::extra_defense_cancels_new_rescue stdout ----",
+      "  left: None",
+      " right: Some(false)",
+      "test result: FAILED. 48 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s"
+    ]
+  },
+  "original": "d3f1",
+  "replacement": "d3b5",
+  "reason": "The additional defending pawn on e2 blocks the original test move.",
+  "unchanged_release": {
+    "rescue": "60553b291741e86ab871891f868eb0829162b34a8684f77ba3dca0fd3e9affe5",
+    "both": "c01e8281e2442eb021b1ed41b48fa4812d6e27ed0a528be4ed6f5188e7b3bf6b"
+  }
+}

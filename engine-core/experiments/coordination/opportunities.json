@@ -1,0 +1,23 @@
+{
+  "coord-external": {
+    "games": 20,
+    "turns": 916,
+    "eligible": 22,
+    "mate_in_one": 0,
+    "mate_in_two": 0
+  },
+  "proof-external": {
+    "games": 12,
+    "turns": 495,
+    "eligible": 0,
+    "mate_in_one": 0,
+    "mate_in_two": 0
+  },
+  "shorter-external": {
+    "games": 12,
+    "turns": 486,
+    "eligible": 0,
+    "mate_in_one": 0,
+    "mate_in_two": 0
+  }
+}

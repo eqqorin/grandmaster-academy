@@ -1,0 +1,133 @@
+[
+  {
+    "game": 4,
+    "round": 2,
+    "ply": 35,
+    "nodes": 90688,
+    "depth": 9,
+    "elapsed": 145.23,
+    "actual": "Rfd1",
+    "guard_equal_limit": "Rfd1",
+    "guard_deep": "h4",
+    "reference": "Nf3",
+    "gap": 166,
+    "residual": 19,
+    "scores": {
+      "Nf3": -34,
+      "Rfd1": -200,
+      "h4": -53
+    }
+  },
+  {
+    "game": 5,
+    "round": 3,
+    "ply": 19,
+    "nodes": 139008,
+    "depth": 10,
+    "elapsed": 167.2,
+    "actual": "Nf3",
+    "guard_equal_limit": "Nf3",
+    "guard_deep": "d4",
+    "reference": "Ne2",
+    "gap": 250,
+    "residual": 12,
+    "scores": {
+      "Ne2": -80,
+      "Nf3": -330,
+      "d4": -92
+    }
+  },
+  {
+    "game": 6,
+    "round": 3,
+    "ply": 34,
+    "nodes": 50816,
+    "depth": 7,
+    "elapsed": 146.54,
+    "actual": "Rd8",
+    "guard_equal_limit": "Rd8",
+    "guard_deep": "g6",
+    "reference": "g6",
+    "gap": 149,
+    "residual": 0,
+    "scores": {
+      "Rd8": -138,
+      "g6": 11
+    }
+  },
+  {
+    "game": 14,
+    "round": 7,
+    "ply": 26,
+    "nodes": 23680,
+    "depth": 6,
+    "elapsed": 208.04,
+    "actual": "Qg3",
+    "guard_equal_limit": "Qg3",
+    "guard_deep": "Qe7",
+    "reference": "Qe7",
+    "gap": 525,
+    "residual": 0,
+    "scores": {
+      "Qd8": -163,
+      "Qe7": -124,
+      "Qg3": -649
+    }
+  },
+  {
+    "game": 19,
+    "round": 10,
+    "ply": 36,
+    "nodes": 103872,
+    "depth": 10,
+    "elapsed": 144.76,
+    "actual": "Nf6",
+    "guard_equal_limit": "Nf6",
+    "guard_deep": "Nf6",
+    "reference": "b5",
+    "gap": 117,
+    "residual": 117,
+    "scores": {
+      "Nf6": -255,
+      "b5": -138
+    }
+  },
+  {
+    "game": 21,
+    "round": 11,
+    "ply": 35,
+    "nodes": 15616,
+    "depth": 6,
+    "elapsed": 351.26,
+    "actual": "Rad1",
+    "guard_equal_limit": "Rad1",
+    "guard_deep": "Nf5",
+    "reference": "Bf1",
+    "gap": 159,
+    "residual": 114,
+    "scores": {
+      "Bf1": -36,
+      "Nf5": -150,
+      "Rad1": -195
+    }
+  },
+  {
+    "game": 22,
+    "round": 11,
+    "ply": 30,
+    "nodes": 18560,
+    "depth": 7,
+    "elapsed": 144.57,
+    "actual": "Rfd8",
+    "guard_equal_limit": "Rfd8",
+    "guard_deep": "a6",
+    "reference": "a6",
+    "gap": 233,
+    "residual": 0,
+    "scores": {
+      "Rfd8": -380,
+      "a6": -147,
+      "b6": -207
+    }
+  }
+]

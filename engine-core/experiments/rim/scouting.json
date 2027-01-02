@@ -1,0 +1,222 @@
+{
+  "cases": [
+    {
+      "game": 6,
+      "target": 188288,
+      "original": [
+        "b6",
+        10
+      ],
+      "control": [
+        "Qc8",
+        9,
+        -44
+      ],
+      "trial": [
+        "Qc8",
+        10,
+        -44
+      ],
+      "delta": 0
+    },
+    {
+      "game": 6,
+      "target": 600000,
+      "original": [
+        "b6",
+        10
+      ],
+      "control": [
+        "b6",
+        11,
+        -179
+      ],
+      "trial": [
+        "Qc8",
+        12,
+        -44
+      ],
+      "delta": 135
+    },
+    {
+      "game": 9,
+      "target": 95360,
+      "original": [
+        "Bxh6",
+        8
+      ],
+      "control": [
+        "Bf4",
+        8,
+        -25
+      ],
+      "trial": [
+        "Bf4",
+        9,
+        -25
+      ],
+      "delta": 0
+    },
+    {
+      "game": 9,
+      "target": 600000,
+      "original": [
+        "Bxh6",
+        8
+      ],
+      "control": [
+        "Rd1",
+        11,
+        -12
+      ],
+      "trial": [
+        "Bf4",
+        11,
+        -25
+      ],
+      "delta": -13
+    },
+    {
+      "game": 10,
+      "target": 47616,
+      "original": [
+        "Ba5",
+        5
+      ],
+      "control": [
+        "a5",
+        6,
+        -219
+      ],
+      "trial": [
+        "a5",
+        6,
+        -219
+      ],
+      "delta": 0
+    },
+    {
+      "game": 10,
+      "target": 600000,
+      "original": [
+        "Ba5",
+        5
+      ],
+      "control": [
+        "Qe7",
+        10,
+        -28
+      ],
+      "trial": [
+        "Qe7",
+        10,
+        -28
+      ],
+      "delta": 0
+    },
+    {
+      "game": 19,
+      "target": 220224,
+      "original": [
+        "Re8",
+        10
+      ],
+      "control": [
+        "Re8",
+        10,
+        -185
+      ],
+      "trial": [
+        "Re8",
+        10,
+        -185
+      ],
+      "delta": 0
+    },
+    {
+      "game": 19,
+      "target": 600000,
+      "original": [
+        "Re8",
+        10
+      ],
+      "control": [
+        "Re8",
+        11,
+        -185
+      ],
+      "trial": [
+        "Re8",
+        12,
+        -185
+      ],
+      "delta": 0
+    },
+    {
+      "game": 23,
+      "target": 147136,
+      "original": [
+        "d5",
+        9
+      ],
+      "control": [
+        "Rf8",
+        8,
+        -90
+      ],
+      "trial": [
+        "d6",
+        9,
+        6
+      ],
+      "delta": 96
+    },
+    {
+      "game": 23,
+      "target": 600000,
+      "original": [
+        "d5",
+        9
+      ],
+      "control": [
+        "d5",
+        11,
+        -216
+      ],
+      "trial": [
+        "d5",
+        12,
+        -216
+      ],
+      "delta": 0
+    }
+  ],
+  "bank": [
+    {
+      "n": 10000,
+      "solved": [
+        1149,
+        1149
+      ],
+      "gained": [],
+      "lost": [],
+      "depths": [
+        6,
+        6
+      ]
+    },
+    {
+      "n": 60000,
+      "solved": [
+        1198,
+        1198
+      ],
+      "gained": [],
+      "lost": [],
+      "depths": [
+        9,
+        9
+      ]
+    }
+  ]
+}

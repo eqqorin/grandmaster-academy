@@ -1,0 +1,94 @@
+[
+  {
+    "game": 5,
+    "round": 195,
+    "side": "w",
+    "ply": 25,
+    "played": "Nc4",
+    "trial": "Nc4",
+    "reference": "Bc4",
+    "scores": {
+      "Bc4": -49,
+      "Nc4": -133
+    },
+    "from_play": 84,
+    "from_deep": 84
+  },
+  {
+    "game": 9,
+    "round": 197,
+    "side": "w",
+    "ply": 33,
+    "played": "Bf3",
+    "trial": "Bf3",
+    "reference": "Bxc6",
+    "scores": {
+      "Bf3": -231,
+      "Bxc6": -118
+    },
+    "from_play": 113,
+    "from_deep": 113
+  },
+  {
+    "game": 12,
+    "round": 198,
+    "side": "w",
+    "ply": 25,
+    "played": "Re1",
+    "trial": "Qe2",
+    "reference": "Nxe5",
+    "scores": {
+      "Nxe5": 23,
+      "Qe2": -130,
+      "Re1": -125
+    },
+    "from_play": 148,
+    "from_deep": 153
+  },
+  {
+    "game": 13,
+    "round": 199,
+    "side": "w",
+    "ply": 17,
+    "played": "Nxe4",
+    "trial": "Bg3",
+    "reference": "Bxe7",
+    "scores": {
+      "Bg3": -102,
+      "Bxe7": 5,
+      "Nxe4": -17
+    },
+    "from_play": 22,
+    "from_deep": 107
+  },
+  {
+    "game": 19,
+    "round": 202,
+    "side": "b",
+    "ply": 22,
+    "played": "Ng5",
+    "trial": "Ng5",
+    "reference": "O-O",
+    "scores": {
+      "Ng5": -285,
+      "O-O": -47
+    },
+    "from_play": 238,
+    "from_deep": 238
+  },
+  {
+    "game": 22,
+    "round": 203,
+    "side": "b",
+    "ply": 28,
+    "played": "Qg4",
+    "trial": "Qg4",
+    "reference": "Qa6",
+    "scores": {
+      "Qa6": -514,
+      "Qg4": -1137
+    },
+    "from_play": 623,
+    "from_deep": 623
+  }
+]

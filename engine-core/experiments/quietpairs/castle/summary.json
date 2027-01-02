@@ -1,0 +1,228 @@
+{
+  "inputs": "59d17379875f95dd303884b8e481354e4be983ec9428e3153ce4055077c054c5",
+  "extra": 2,
+  "mismatches": [],
+  "keep_for_testing": false,
+  "summary": {
+    "firstpass": {
+      "eligible": 3,
+      "changed": 0,
+      "old": 1429,
+      "new": 1429,
+      "focus": 0
+    },
+    "quietpairs": {
+      "eligible": 3,
+      "changed": 1,
+      "old": 1849,
+      "new": 1907,
+      "focus": 0
+    }
+  },
+  "detail": {
+    "firstpass": [
+      {
+        "game": 1,
+        "legal": false,
+        "reference": "f5",
+        "baseline": "Bxc4",
+        "trial": "Bxc4",
+        "baseline_gap": 284,
+        "trial_gap": 284,
+        "gain": 0
+      },
+      {
+        "game": 3,
+        "legal": true,
+        "reference": "Ne4",
+        "baseline": "Rc8",
+        "trial": "Rc8",
+        "baseline_gap": 121,
+        "trial_gap": 121,
+        "gain": 0
+      },
+      {
+        "game": 4,
+        "legal": false,
+        "reference": "Be5",
+        "baseline": "Bh6",
+        "trial": "Bh6",
+        "baseline_gap": 108,
+        "trial_gap": 108,
+        "gain": 0
+      },
+      {
+        "game": 9,
+        "legal": true,
+        "reference": "Qxc4",
+        "baseline": "Qxd7+",
+        "trial": "Qxd7+",
+        "baseline_gap": 22,
+        "trial_gap": 22,
+        "gain": 0
+      },
+      {
+        "game": 10,
+        "legal": false,
+        "reference": "Re8",
+        "baseline": "Nec6",
+        "trial": "Nec6",
+        "baseline_gap": 46,
+        "trial_gap": 46,
+        "gain": 0
+      },
+      {
+        "game": 11,
+        "legal": true,
+        "reference": "Nxe3",
+        "baseline": "O-O-O",
+        "trial": "O-O-O",
+        "baseline_gap": 366,
+        "trial_gap": 366,
+        "gain": 0
+      },
+      {
+        "game": 12,
+        "legal": false,
+        "reference": "Nc4",
+        "baseline": "Rxc6",
+        "trial": "Rxc6",
+        "baseline_gap": 155,
+        "trial_gap": 155,
+        "gain": 0
+      },
+      {
+        "game": 17,
+        "legal": false,
+        "reference": "f3",
+        "baseline": "Rxa7",
+        "trial": "Rxa7",
+        "baseline_gap": 147,
+        "trial_gap": 147,
+        "gain": 0
+      },
+      {
+        "game": 18,
+        "legal": false,
+        "reference": "c6",
+        "baseline": "c6",
+        "trial": "c6",
+        "baseline_gap": 0,
+        "trial_gap": 0,
+        "gain": 0
+      },
+      {
+        "game": 20,
+        "legal": false,
+        "reference": "Bxe4",
+        "baseline": "Ng5",
+        "trial": "Ng5",
+        "baseline_gap": 180,
+        "trial_gap": 180,
+        "gain": 0
+      }
+    ],
+    "quietpairs": [
+      {
+        "game": 1,
+        "legal": false,
+        "reference": "f5",
+        "baseline": "Qd4",
+        "trial": "Qd4",
+        "baseline_gap": 216,
+        "trial_gap": 216,
+        "gain": 0
+      },
+      {
+        "game": 3,
+        "legal": true,
+        "reference": "Ne4",
+        "baseline": "O-O",
+        "trial": "Rf8",
+        "baseline_gap": 99,
+        "trial_gap": 157,
+        "gain": -58
+      },
+      {
+        "game": 4,
+        "legal": false,
+        "reference": "Be5",
+        "baseline": "Bh6",
+        "trial": "Bh6",
+        "baseline_gap": 108,
+        "trial_gap": 108,
+        "gain": 0
+      },
+      {
+        "game": 9,
+        "legal": true,
+        "reference": "Qxc4",
+        "baseline": "Nb5",
+        "trial": "Nb5",
+        "baseline_gap": 305,
+        "trial_gap": 305,
+        "gain": 0
+      },
+      {
+        "game": 10,
+        "legal": false,
+        "reference": "Re8",
+        "baseline": "Nec6",
+        "trial": "Nec6",
+        "baseline_gap": 46,
+        "trial_gap": 46,
+        "gain": 0
+      },
+      {
+        "game": 11,
+        "legal": true,
+        "reference": "Nxe3",
+        "baseline": "O-O-O",
+        "trial": "O-O-O",
+        "baseline_gap": 366,
+        "trial_gap": 366,
+        "gain": 0
+      },
+      {
+        "game": 12,
+        "legal": false,
+        "reference": "Nc4",
+        "baseline": "Rxc6",
+        "trial": "Rxc6",
+        "baseline_gap": 155,
+        "trial_gap": 155,
+        "gain": 0
+      },
+      {
+        "game": 17,
+        "legal": false,
+        "reference": "f3",
+        "baseline": "Rxa7",
+        "trial": "Rxa7",
+        "baseline_gap": 147,
+        "trial_gap": 147,
+        "gain": 0
+      },
+      {
+        "game": 18,
+        "legal": false,
+        "reference": "c6",
+        "baseline": "Rab8",
+        "trial": "Rab8",
+        "baseline_gap": 185,
+        "trial_gap": 185,
+        "gain": 0
+      },
+      {
+        "game": 20,
+        "legal": false,
+        "reference": "Bxe4",
+        "baseline": "cxd6",
+        "trial": "cxd6",
+        "baseline_gap": 222,
+        "trial_gap": 222,
+        "gain": 0
+      }
+    ]
+  }
+}

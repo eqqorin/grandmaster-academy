@@ -1,0 +1,75 @@
+{
+  "pgn": "0f86c6acc3cf29d45f0821b071b36743a1d0a9751544010be7cb3a0d5c3322f9",
+  "log": "2c58398c38a90cb0f9196bb0dfbb8b14bf1c5e25650c53b59878dbaf8ebd302d",
+  "results": [
+    {
+      "case": {
+        "round": 1,
+        "ply": 37,
+        "fen": "r2q1k1r/1p3pb1/p3pn2/3p1p1p/P2P4/1PP3PP/2Q2PB1/RN2R1K1 w - - 1 19",
+        "move": "f3",
+        "ms": 480.92
+      },
+      "retries": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 6,
+          "choice": "h4",
+          "score": 71,
+          "pv": "19. h4 Rc8 20. Nd2 Kg8 21. a5 Ng4"
+        },
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 10,
+          "choice": "h4",
+          "score": 49,
+          "pv": "19. h4 Rc8 20. Nd2 Kg8 21. Rad1 Ne4 22. Nxe4 fxe4"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 11,
+          "choice": "h4",
+          "score": 22,
+          "pv": "19. h4 Rc8 20. Nd2 Kg8 21. Rac1 Qc7 22. Qd3 f4"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 13,
+          "choice": "h4",
+          "score": 17,
+          "pv": "19. h4 Rc8 20. Nd2 Kg8 21. Rac1 Qc7 22. Qd3 f4"
+        }
+      ],
+      "free": {
+        "requested": 2400000,
+        "used": 2400399,
+        "depth": 23,
+        "choice": "h4",
+        "score": -119,
+        "pv": "19. h4 f4"
+      },
+      "forced": [
+        {
+          "requested": 2400000,
+          "used": 2400153,
+          "depth": 22,
+          "choice": "f3",
+          "score": -432,
+          "pv": "19. f3 Qd6 20. Qf2 Rc8 21. Ra2 Bh6 22. Rae2 Rg8"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400422,
+          "depth": 22,
+          "choice": "h4",
+          "score": -128,
+          "pv": "19. h4 Rc8"
+        }
+      ]
+    }
+  ]
+}

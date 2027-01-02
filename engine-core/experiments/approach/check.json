@@ -1,0 +1,69 @@
+{
+  "mates": {
+    "f1g1": [
+      "Qg7#"
+    ],
+    "f6f7": [
+      "Qh1#",
+      "Qh3#"
+    ]
+  },
+  "opportunities": 19,
+  "trial_turns": 1,
+  "benchmarks": {
+    "alone": {
+      "10000": {
+        "scores": [
+          1149,
+          1149
+        ],
+        "gains": 0,
+        "losses": 0
+      },
+      "20000": {
+        "scores": [
+          1163,
+          1163
+        ],
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "guard": {
+      "10000": {
+        "scores": [
+          1146,
+          1146
+        ],
+        "gains": 0,
+        "losses": 0
+      },
+      "20000": {
+        "scores": [
+          1165,
+          1165
+        ],
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "reply": {
+      "10000": {
+        "scores": [
+          1149,
+          1149
+        ],
+        "gains": 0,
+        "losses": 0
+      },
+      "20000": {
+        "scores": [
+          1163,
+          1163
+        ],
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "labels": "9cb55d5a54bde5f35bc3eb63dead055f84f978ab2fe048d9da8813d826112cb3",
+  "input": "6ad10f7c1193507618c741af03bde3571ac1814b82ae13aa188ec55ca955f300",
+  "features": "e75e8c6a72f1602d1931ae1e22b09ad6bfe3168a85b5020182de7d06c89b5ac5",
+  "weights": "1eee4d721629344812bf688902a43a130fa906a72ccaae50b9815035f6e20b8c",
+  "weights_array": "742833b9087368b9867a6500a21446e2e1a3042728e332e9fa5c0d6c868a30d3",
+  "validation": {
+    "pairs": 864,
+    "loss": 43865.76331018518,
+    "absolute_mae": 117.02372685185185,
+    "absolute_rmse": 168.29107864880353,
+    "difference_rmse": 124.67508234369612,
+    "clear": 600,
+    "correct": 447,
+    "reversed": 143,
+    "tied": 10
+  },
+  "candidates": [
+    {
+      "ridge": 16,
+      "gain": 0.25,
+      "stats": {
+        "pairs": 864,
+        "loss": 42004.13715277778,
+        "absolute_mae": 113.05497685185185,
+        "absolute_rmse": 163.36817761832728,
+        "difference_rmse": 123.7536896195198,
+        "clear": 600,
+        "correct": 454,
+        "reversed": 143,
+        "tied": 3
+      }
+    },
+    {
+      "ridge": 16,
+      "gain": 0.5,
+      "stats": {
+        "pairs": 864,
+        "loss": 40786.67071759259,
+        "absolute_mae": 110.7042824074074,
+        "absolute_rmse": 159.99113292848682,
+        "difference_rmse": 123.24572244849658,
+        "clear": 600,
+        "correct": 445,
+        "reversed": 146,
+        "tied": 9
+      }
+    },
+    {
+      "ridge": 16,
+      "gain": 1.0,
+      "stats": {
+        "pairs": 864,
+        "loss": 40094.99363425926,
+        "absolute_mae": 110.48206018518519,
+        "absolute_rmse": 158.03284168465086,
+        "difference_rmse": 122.96590821578692,
+        "clear": 600,
+        "correct": 429,
+        "reversed": 166,
+        "tied": 5
+      }
+    },
+    {
+      "ridge": 64,
+      "gain": 0.25,
+      "stats": {
+        "pairs": 864,
+        "loss": 42349.7181712963,
+        "absolute_mae": 113.859375,
+        "absolute_rmse": 164.31151780766697,
+        "difference_rmse": 123.90094142917977,
+        "clear": 600,
+        "correct": 453,
+        "reversed": 140,
+        "tied": 7
+      }
+    },
+    {
+      "ridge": 64,
+      "gain": 0.5,
+      "stats": {
+        "pairs": 864,
+        "loss": 41079.56018518518,
+        "absolute_mae": 111.38310185185185,
+        "absolute_rmse": 160.91218562147952,
+        "difference_rmse": 123.23485182246013,
+        "clear": 600,
+        "correct": 448,
+        "reversed": 145,
+        "tied": 7
+      }
+    },
+    {
+      "ridge": 64,
+      "gain": 1.0,
+      "stats": {
+        "pairs": 864,
+        "loss": 39926.69039351852,
+        "absolute_mae": 109.73090277777777,
+        "absolute_rmse": 157.52030108728727,
+        "difference_rmse": 122.93919285113633,
+        "clear": 600,
+        "correct": 440,
+        "reversed": 156,
+        "tied": 4
+      }
+    },
+    {
+      "ridge": 256,
+      "gain": 0.25,
+      "stats": {
+        "pairs": 864,
+        "loss": 42673.098958333336,
+        "absolute_mae": 114.46701388888889,
+        "absolute_rmse": 165.17729146508228,
+        "difference_rmse": 124.05467078104151,
+        "clear": 600,
+        "correct": 453,
+        "reversed": 140,
+        "tied": 7
+      }
+    },
+    {
+      "ridge": 256,
+      "gain": 0.5,
+      "stats": {
+        "pairs": 864,
+        "loss": 41587.118055555555,
+        "absolute_mae": 112.20138888888889,
+        "absolute_rmse": 162.19593346731395,
+        "difference_rmse": 123.61066791431159,
+        "clear": 600,
+        "correct": 447,
+        "reversed": 148,
+        "tied": 5
+      }
+    },
+    {
+      "ridge": 256,
+      "gain": 1.0,
+      "stats": {
+        "pairs": 864,
+        "loss": 40233.14525462963,
+        "absolute_mae": 110.03414351851852,
+        "absolute_rmse": 158.36764430870622,
+        "difference_rmse": 123.09685004394198,
+        "clear": 600,
+        "correct": 439,
+        "reversed": 157,
+        "tied": 4
+      }
+    },
+    {
+      "ridge": 1024,
+      "gain": 0.25,
+      "stats": {
+        "pairs": 864,
+        "loss": 43059.7025462963,
+        "absolute_mae": 115.12152777777777,
+        "absolute_rmse": 166.1901765102815,
+        "difference_rmse": 124.25992023889995,
+        "clear": 600,
+        "correct": 451,
+        "reversed": 145,
+        "tied": 4
+      }
+    },
+    {
+      "ridge": 1024,
+      "gain": 0.5,
+      "stats": {
+        "pairs": 864,
+        "loss": 42181.6400462963,
+        "absolute_mae": 113.42129629629629,
+        "absolute_rmse": 163.81065811772737,
+        "difference_rmse": 123.88586817443438,
+        "clear": 600,
+        "correct": 450,
+        "reversed": 146,
+        "tied": 4
+      }
+    },
+    {
+      "ridge": 1024,
+      "gain": 1.0,
+      "stats": {
+        "pairs": 864,
+        "loss": 41154.71875,
+        "absolute_mae": 111.41666666666667,
+        "absolute_rmse": 160.96158890198572,
+        "difference_rmse": 123.47504058775664,
+        "clear": 600,
+        "correct": 441,
+        "reversed": 155,
+        "tied": 4
+      }
+    }
+  ],
+  "choice": 5,
+  "selected": {
+    "ridge": 64,
+    "gain": 1.0,
+    "stats": {
+      "pairs": 864,
+      "loss": 39926.69039351852,
+      "absolute_mae": 109.73090277777777,
+      "absolute_rmse": 157.52030108728727,
+      "difference_rmse": 122.93919285113633,
+      "clear": 600,
+      "correct": 440,
+      "reversed": 156,
+      "tied": 4
+    }
+  },
+  "modified_by_phase": [
+    347,
+    356
+  ],
+  "terms": 401,
+  "changes_after_pst": [
+    [
+      16,
+      4
+    ],
+    [
+      -16,
+      -7
+    ],
+    [
+      -11,
+      16
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      -15,
+      3
+    ],
+    [
+      -4,
+      -9
+    ],
+    [
+      -14,
+      15
+    ],
+    [
+      -6,
+      2
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      -5,
+      16
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      0,
+      16
+    ],
+    [
+      -11,
+      16
+    ],
+    [
+      7,
+      -4
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      -7,
+      15
+    ],
+    [
+      -4,
+      4
+    ],
+    [
+      8,
+      -1
+    ],
+    [
+      -13,
+      1
+    ],
+    [
+      -16,
+      -9
+    ],
+    [
+      2,
+      0
+    ]
+  ]
+}

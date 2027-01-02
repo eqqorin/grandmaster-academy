@@ -1,0 +1,28 @@
+{
+  "preflight": {
+    "unchanged": 74,
+    "same_score": 2,
+    "worse": 2
+  },
+  "flips": {
+    "10000": [
+      4,
+      1
+    ],
+    "20000": [
+      3,
+      0
+    ]
+  },
+  "turns": 657,
+  "missed": 0,
+  "avoidable": 0,
+  "survival": 1,
+  "archive": {
+    "games": 320,
+    "wins": 0,
+    "draws": 1,
+    "losses": 319
+  },
+  "plies": 8761
+}

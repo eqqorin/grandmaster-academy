@@ -1,0 +1,10 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -1435,0 +1436,7 @@
++    // On interruption before depth one, use only a move whose child search
++    // finished. The public score stays static and the depth stays zero.
++    if completed == 0 && worker.id == 0 && options.target_elo.is_none() {
++        if let (Some(first), Some(mv)) = (pv.first_mut(), state.frames[0].pv.first()) {
++            *first = mv.uci();
++        }
++    }

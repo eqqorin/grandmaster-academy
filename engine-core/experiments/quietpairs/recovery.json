@@ -1,0 +1,54 @@
+{
+  "quietpairs-external": {
+    "saved": 3,
+    "prefix": "59e972310fc8036b144264c83064e5062306827ca77d406a7072cf7c2d8cb6bb",
+    "first_unrecorded": 27,
+    "remaining": 9,
+    "suffix": "b12bd13851cdcc88c9862d80ef6c0cfbfd1bed6d0cc055f5ef41346ed5663c69",
+    "joined": "cc69576711644134c63c127e9ae2ed563991808f03bbe5b0dcc3cb35905d2469",
+    "summary": {
+      "complete": true,
+      "wins": 0,
+      "draws": 0,
+      "losses": 24,
+      "points": 0.0,
+      "pair_histogram": [
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_depth": [
+        8.92,
+        33.83
+      ]
+    }
+  },
+  "quietpairs-parent": {
+    "saved": 0,
+    "prefix": null,
+    "first_unrecorded": 36,
+    "remaining": 20,
+    "suffix": "8e31a0303ba6afe907691f28a0d0c867fc83381c74dedfb9d1d3a13dfcf9c43f",
+    "joined": "8e31a0303ba6afe907691f28a0d0c867fc83381c74dedfb9d1d3a13dfcf9c43f",
+    "summary": {
+      "complete": true,
+      "wins": 8,
+      "draws": 9,
+      "losses": 23,
+      "points": 12.5,
+      "pair_histogram": [
+        7,
+        6,
+        3,
+        3,
+        1
+      ],
+      "mean_depth": [
+        7.06,
+        7.05
+      ]
+    }
+  }
+}

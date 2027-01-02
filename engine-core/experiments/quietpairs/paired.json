@@ -1,0 +1,68 @@
+{
+  "quietpairs-external": {
+    "won": 0,
+    "drawn": 0,
+    "lost": 12,
+    "sign_two_sided": 0.00048828125,
+    "total_points": 0.0,
+    "played_both_colors": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0
+      ]
+    ],
+    "all_pairs": [
+      12,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fully_searched_pairs": [
+      12,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "quietpairs-parent": {
+    "won": 4,
+    "drawn": 3,
+    "lost": 13,
+    "sign_two_sided": 0.049041748046875,
+    "total_points": 12.5,
+    "played_both_colors": [
+      [
+        10,
+        6,
+        4
+      ],
+      [
+        13,
+        3,
+        4
+      ]
+    ],
+    "all_pairs": [
+      7,
+      6,
+      3,
+      3,
+      1
+    ],
+    "fully_searched_pairs": [
+      7,
+      6,
+      3,
+      3,
+      1
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "engine": "aa34b196866f36ee7e0155b8b0683ecbb0083474ab07a85cc2cdf9cd99ae5d96",
+  "results": [
+    {
+      "index": 56,
+      "fen": "r1b1k2r/1pq2ppp/p1n2n2/2b1p3/2P5/2N2N1P/PPQP1PP1/R1B1KB1R w KQkq - 0 10",
+      "options": [],
+      "probes": [
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 10,
+          "choice": "Nd5",
+          "score": -20,
+          "pv": "10. Nd5 Qd6 11. Nxf6+ Qxf6 12. Qe4 Be6 13. Bd3 O-O-O"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 11,
+          "choice": "Nd5",
+          "score": -15,
+          "pv": "10. Nd5 Qd6 11. Nxf6+ Qxf6 12. Qe4 O-O 13. Bd3 Qg6"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Be2",
+          "score": -32,
+          "pv": "10. Be2 Be6 11. Nd5 Nxd5 12. cxd5 Nb4 13. Qc3 Bxd5"
+        }
+      ]
+    },
+    {
+      "index": 132,
+      "fen": "rnb1k2r/ppp2ppp/8/4N2n/4PB2/2P5/PP3bPP/RN1K1B1R w kq - 2 9",
+      "options": [
+        "f4c1",
+        "f4d2",
+        "f4g5"
+      ],
+      "probes": [
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 9,
+          "choice": "Bb5+",
+          "score": -29,
+          "pv": "9. Bb5+ c6 10. Rf1 f6 11. Nd3 Nxf4 12. Rxf2 Nh3"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 11,
+          "choice": "Bb5+",
+          "score": -30,
+          "pv": "9. Bb5+ c6 10. Rf1 f6 11. Nd3 Nxf4 12. Rxf2 Nh3"
+        },
+        {
+          "requested": 2400000,
+          "used": 2400000,
+          "depth": 12,
+          "choice": "Bb5+",
+          "score": -33,
+          "pv": "9. Bb5+ c6 10. Rf1 f6 11. Nd3 Bg4+ 12. Kd2 Nxf4"
+        }
+      ]
+    }
+  ]
+}

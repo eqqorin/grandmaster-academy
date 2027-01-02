@@ -1,0 +1,1568 @@
+{
+  "source": "1b0a1e1818f763231530fbfe179f7cc91454d58fb281341f38437320ccdb540e",
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "results": [
+    {
+      "index": 0,
+      "fen": "8/1p2rp1k/5Qp1/p2P2P1/1b1P4/1P4q1/P5B1/2R3K1 w - - 3 34",
+      "played": "c1d1",
+      "best_lift": "c1c3",
+      "gap": -760,
+      "searches": {
+        "c1d1": {
+          "requested": 64000,
+          "used": 64031,
+          "depth": 14,
+          "choice": "Rd1",
+          "score": -485,
+          "pv": "34. Rd1 Kg8 35. a4 Bd6 36. Ra1 Re4 37. Qf2 Qxg5"
+        },
+        "c1c3": {
+          "requested": 64000,
+          "used": 64065,
+          "depth": 14,
+          "choice": "Rc3",
+          "score": -1245,
+          "pv": "34. Rc3 Re1+ 35. Qf1 Rxf1+ 36. Kxf1 Bxc3 37. Bh1 Bxd4"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 1,
+      "fen": "6k1/1p2rp2/5Qp1/p2P2P1/1b1P4/1P4q1/P5B1/3R2K1 w - - 5 35",
+      "played": "d5d6",
+      "best_lift": "d1d3",
+      "gap": -4375,
+      "searches": {
+        "d5d6": {
+          "requested": 64000,
+          "used": 64051,
+          "depth": 15,
+          "choice": "d6",
+          "score": -622,
+          "pv": "35. d6 Bxd6"
+        },
+        "d1d3": {
+          "requested": 64000,
+          "used": 64043,
+          "depth": 78,
+          "choice": "Rd3",
+          "score": -4997,
+          "pv": "35. Rd3 Re1+ 36. Qf1 Rxf1+ 37. Kxf1 Qe1#"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 2,
+      "fen": "6k1/1p2rp2/3b1Qp1/p5P1/3P4/1P4q1/P5B1/3R2K1 w - - 0 36",
+      "played": "g1f1",
+      "best_lift": "d1d3",
+      "gap": -4391,
+      "searches": {
+        "g1f1": {
+          "requested": 64000,
+          "used": 64016,
+          "depth": 16,
+          "choice": "Kf1",
+          "score": -602,
+          "pv": "36. Kf1 Re6 37. Qf2 Qxg5 38. Re1 Rf6 39. Re8+ Kg7"
+        },
+        "d1d3": {
+          "requested": 64000,
+          "used": 64064,
+          "depth": 29,
+          "choice": "Rd3",
+          "score": -4993,
+          "pv": "36. Rd3 Re1+ 37. Qf1 Rxf1+ 38. Kxf1 Qxd3+ 39. Kf2 Bg3+"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 3,
+      "fen": "6k1/1p3p2/3brQp1/p5P1/3P4/1P4q1/P5B1/3R1K2 w - - 2 37",
+      "played": "f6d8",
+      "best_lift": "d1d3",
+      "gap": -4108,
+      "searches": {
+        "f6d8": {
+          "requested": 64000,
+          "used": 64052,
+          "depth": 14,
+          "choice": "Qd8+",
+          "score": -891,
+          "pv": "37. Qd8+ Kg7 38. Qf6+ Rxf6+ 39. gxf6+ Kxf6 40. Bd5 Qf4+"
+        },
+        "d1d3": {
+          "requested": 64000,
+          "used": 535,
+          "depth": 245,
+          "choice": "Rd3",
+          "score": -4999,
+          "pv": "37. Rd3 Qe1#"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 4,
+      "fen": "r2qk2r/3pnppp/p1bQp3/np6/4P3/1BN2N2/PP3PPP/R2R2K1 w kq - 4 13",
+      "played": "f3e5",
+      "best_lift": "d1d3",
+      "gap": -48,
+      "searches": {
+        "f3e5": {
+          "requested": 64000,
+          "used": 64029,
+          "depth": 15,
+          "choice": "Ne5",
+          "score": -78,
+          "pv": "13. Ne5 Qb8 14. Qd4 O-O 15. Nxd7 Bxd7 16. Qxd7 Nec6"
+        },
+        "d1d3": {
+          "requested": 64000,
+          "used": 64033,
+          "depth": 15,
+          "choice": "Rd3",
+          "score": -126,
+          "pv": "13. Rd3 Qb8"
+        },
+        "d1d4": {
+          "requested": 64000,
+          "used": 64020,
+          "depth": 13,
+          "choice": "Rd4",
+          "score": -157,
+          "pv": "13. Rd4 O-O"
+        },
+        "d1d5": {
+          "requested": 64000,
+          "used": 64028,
+          "depth": 17,
+          "choice": "Rd5",
+          "score": -591,
+          "pv": "13. Rd5 Nxb3 14. axb3 Bxd5 15. exd5 O-O 16. b4 Re8"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 5,
+      "fen": "rq2k2r/3pnppp/p1bQp3/np2N3/4P3/1BN5/PP3PPP/R2R2K1 w kq - 6 14",
+      "played": "d6d4",
+      "best_lift": "d1d4",
+      "gap": -148,
+      "searches": {
+        "d6d4": {
+          "requested": 64000,
+          "used": 64097,
+          "depth": 16,
+          "choice": "Qd4",
+          "score": -63,
+          "pv": "14. Qd4 O-O 15. Nxd7 Bxd7 16. Qxd7 Nec6 17. Qd3 Nxb3"
+        },
+        "d1d3": {
+          "requested": 64000,
+          "used": 64012,
+          "depth": 16,
+          "choice": "Rd3",
+          "score": -213,
+          "pv": "14. Rd3 Qxd6"
+        },
+        "d1d4": {
+          "requested": 64000,
+          "used": 64075,
+          "depth": 17,
+          "choice": "Rd4",
+          "score": -211,
+          "pv": "14. Rd4 Qxd6"
+        },
+        "d1d5": {
+          "requested": 64000,
+          "used": 64052,
+          "depth": 19,
+          "choice": "Rd5",
+          "score": -737,
+          "pv": "14. Rd5 Nxb3 15. Re1 Qxd6 16. Rxd6 Na5 17. Nd5 Bxd5"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 6,
+      "fen": "q5k1/4Qpp1/p4n2/1r1b3p/2p5/2P2P1P/6P1/4RK2 w - - 2 42",
+      "played": "f1g1",
+      "best_lift": "e1e3",
+      "gap": 22,
+      "searches": {
+        "f1g1": {
+          "requested": 64000,
+          "used": 64020,
+          "depth": 14,
+          "choice": "Kg1",
+          "score": -967,
+          "pv": "42. Kg1 Rb7 43. g4 hxg4 44. hxg4 Qa7+ 45. Kg2"
+        },
+        "e1e3": {
+          "requested": 64000,
+          "used": 64046,
+          "depth": 15,
+          "choice": "Re3",
+          "score": -945,
+          "pv": "42. Re3 Rb7 43. Qd6 a5 44. Re5 h4 45. Rxd5 Nxd5"
+        },
+        "e1e4": {
+          "requested": 64000,
+          "used": 64035,
+          "depth": 17,
+          "choice": "Re4",
+          "score": -1204,
+          "pv": "42. Re4 Bxe4 43. Qd6 Bf5 44. Qc7 Rb1+ 45. Kf2 Bd3"
+        },
+        "e1e5": {
+          "requested": 64000,
+          "used": 64006,
+          "depth": 17,
+          "choice": "Re5",
+          "score": -985,
+          "pv": "42. Re5 Bxf3 43. Rxb5 Bxg2+ 44. Kg1 axb5 45. Qe5 Bh1"
+        },
+        "e1e6": {
+          "requested": 64000,
+          "used": 64002,
+          "depth": 15,
+          "choice": "Re6",
+          "score": -1108,
+          "pv": "42. Re6 Bxe6 43. Qd6 Bd5 44. Kf2 Kh7 45. Qe5 Qa7+"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 7,
+      "fen": "q5k1/4Qpp1/p4n2/1r1b4/2p4p/2P2P1P/6P1/4R1K1 w - - 0 43",
+      "played": "e7d6",
+      "best_lift": "e1e3",
+      "gap": -57,
+      "searches": {
+        "e7d6": {
+          "requested": 64000,
+          "used": 64040,
+          "depth": 15,
+          "choice": "Qd6",
+          "score": -896,
+          "pv": "43. Qd6 a5 44. Rd1 Qc8 45. Rd4 a4 46. Rd1 Qe8"
+        },
+        "e1e3": {
+          "requested": 64000,
+          "used": 64009,
+          "depth": 15,
+          "choice": "Re3",
+          "score": -953,
+          "pv": "43. Re3 a5 44. Re5 Qb8 45. Re1 Qb6+ 46. Kh2 Kh7"
+        },
+        "e1e4": {
+          "requested": 64000,
+          "used": 64029,
+          "depth": 15,
+          "choice": "Re4",
+          "score": -1092,
+          "pv": "43. Re4 Bxe4 44. fxe4 Nxe4 45. Kf1 Rb1+ 46. Ke2 Nxc3+"
+        },
+        "e1e5": {
+          "requested": 64000,
+          "used": 64065,
+          "depth": 16,
+          "choice": "Re5",
+          "score": -995,
+          "pv": "43. Re5 Qb8 44. Re1 Bxf3 45. Rc1 Bd5 46. Rd1 Kh7"
+        },
+        "e1e6": {
+          "requested": 64000,
+          "used": 64055,
+          "depth": 17,
+          "choice": "Re6",
+          "score": -1197,
+          "pv": "43. Re6 Bxe6 44. Qc7 a5 45. Kh2 a4 46. Qf4 Rd5"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 8,
+      "fen": "rnr5/pp2kppp/4pn2/1P1p2Q1/1q1P4/2N5/1PP2PPP/2KR2NR w - - 6 14",
+      "played": "g1f3",
+      "best_lift": "d1d3",
+      "gap": 35,
+      "searches": {
+        "g1f3": {
+          "requested": 64000,
+          "used": 64002,
+          "depth": 15,
+          "choice": "Nf3",
+          "score": -255,
+          "pv": "14. Nf3 Kf8"
+        },
+        "d1d3": {
+          "requested": 64000,
+          "used": 64051,
+          "depth": 15,
+          "choice": "Rd3",
+          "score": -220,
+          "pv": "14. Rd3 a6 15. b6 Kf8 16. Rg3 Ne8 17. Nf3 Nd7"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 9,
+      "fen": "r1br2k1/p1b2ppp/2p1n3/1p6/4NP2/1BP1B1Pq/PP2Q2P/R4RK1 b - - 0 19",
+      "played": "c7b6",
+      "best_lift": "d8d5",
+      "gap": 153,
+      "searches": {
+        "c7b6": {
+          "requested": 64000,
+          "used": 64036,
+          "depth": 15,
+          "choice": "Bb6",
+          "score": -600,
+          "pv": "19...Bb6 20. Bxb6 axb6 21. f5 h6 22. fxe6 Bxe6 23. Nd2"
+        },
+        "d8d5": {
+          "requested": 64000,
+          "used": 64027,
+          "depth": 16,
+          "choice": "Rd5",
+          "score": -447,
+          "pv": "19...Rd5 20. Bxd5 cxd5 21. Nf2 Qf5 22. Qd3 Qh5 23. Rad1"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 10,
+      "fen": "r1br2k1/p1n2ppp/1Bp5/1p3P2/4N3/1BP3Pq/PP2Q2P/R4RK1 b - - 0 21",
+      "played": "a7b6",
+      "best_lift": "d8d6",
+      "gap": -265,
+      "searches": {
+        "a7b6": {
+          "requested": 64000,
+          "used": 64028,
+          "depth": 15,
+          "choice": "axb6",
+          "score": -864,
+          "pv": "21...axb6 22. Ng5 Bxf5 23. Bxf7+ Kh8 24. Nxh3 Bxh3 25. Rfe1"
+        },
+        "d8d6": {
+          "requested": 64000,
+          "used": 64010,
+          "depth": 17,
+          "choice": "Rd6",
+          "score": -1129,
+          "pv": "21...Rd6 22. Bxc7 Rd7 23. Ng5 Bb7 24. Nxh3 c5 25. Rf4"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 11,
+      "fen": "r1br2k1/2n2ppp/1pp5/1p3PN1/8/1BP3Pq/PP2Q2P/R4RK1 b - - 1 22",
+      "played": "c8f5",
+      "best_lift": "d8d6",
+      "gap": -142,
+      "searches": {
+        "c8f5": {
+          "requested": 64000,
+          "used": 64059,
+          "depth": 15,
+          "choice": "Bxf5",
+          "score": -876,
+          "pv": "22...Bxf5 23. Bxf7+ Kh8 24. Nxh3 Bxh3 25. Rf2 h6 26. Qh5"
+        },
+        "a8a4": {
+          "requested": 64000,
+          "used": 64003,
+          "depth": 18,
+          "choice": "Ra4",
+          "score": -1568,
+          "pv": "22...Ra4 23. Qe7 Ne6 24. Qxf7+ Kh8 25. fxe6 Qxf1+ 26. Rxf1"
+        },
+        "d8d4": {
+          "requested": 64000,
+          "used": 64076,
+          "depth": 16,
+          "choice": "Rd4",
+          "score": -1095,
+          "pv": "22...Rd4 23. Nxh3 Rd5 24. Bxd5 cxd5 25. Qf3 h6 26. Qd1"
+        },
+        "d8d6": {
+          "requested": 64000,
+          "used": 64039,
+          "depth": 15,
+          "choice": "Rd6",
+          "score": -1018,
+          "pv": "22...Rd6 23. Bxf7+ Kf8 24. Rfe1 Qg2+ 25. Qxg2 Bxf5 26. g4"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 12,
+      "fen": "r4r1k/1pb1q2p/2p3pQ/p1npPp2/P2P4/3BP2P/1P4P1/3R1RK1 w - - 0 29",
+      "played": "d4c5",
+      "best_lift": "f1f4",
+      "gap": -126,
+      "searches": {
+        "d4c5": {
+          "requested": 64000,
+          "used": 64060,
+          "depth": 17,
+          "choice": "dxc5",
+          "score": -571,
+          "pv": "29. dxc5 Bxe5 30. h4 Bg7 31. Qf4 Rae8 32. Rf3 Be5"
+        },
+        "f1f4": {
+          "requested": 64000,
+          "used": 64034,
+          "depth": 15,
+          "choice": "Rf4",
+          "score": -697,
+          "pv": "29. Rf4 Ne6 30. Rh4 Rg8 31. e4 Bd8 32. Qxh7+ Qxh7"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 13,
+      "fen": "r4r1k/1p2q2p/2p3pQ/p1Ppbp2/P7/3BP2P/1P4P1/3R1RK1 w - - 0 30",
+      "played": "f1f2",
+      "best_lift": "f1f4",
+      "gap": -80,
+      "searches": {
+        "f1f2": {
+          "requested": 64000,
+          "used": 64037,
+          "depth": 16,
+          "choice": "Rf2",
+          "score": -625,
+          "pv": "30. Rf2 Bf6 31. Qf4 Bg5 32. Qd4+ Kg8 33. Re2 Rae8"
+        },
+        "f1f4": {
+          "requested": 64000,
+          "used": 64051,
+          "depth": 20,
+          "choice": "Rf4",
+          "score": -705,
+          "pv": "30. Rf4 Bxf4 31. Qxf4 Rae8 32. Qd4+ Kg8 33. Kf2 f4"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 14,
+      "fen": "r4r1k/1p2q2p/2p2bpQ/p1Pp1p2/P7/3BP2P/1P3RP1/3R2K1 w - - 2 31",
+      "played": "h6f4",
+      "best_lift": "f2f4",
+      "gap": -166,
+      "searches": {
+        "h6f4": {
+          "requested": 64000,
+          "used": 64060,
+          "depth": 15,
+          "choice": "Qf4",
+          "score": -626,
+          "pv": "31. Qf4 Rae8 32. b3 Qxe3 33. Qxe3 Rxe3 34. g4 Bh4"
+        },
+        "f2f4": {
+          "requested": 64000,
+          "used": 64004,
+          "depth": 13,
+          "choice": "Rf4",
+          "score": -792,
+          "pv": "31. Rf4 Bg5 32. Qxg5 Qxg5 33. Rdf1 Qe7 34. R1f3 Qc7"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 15,
+      "fen": "4rr1k/1p2q2p/2p3pQ/p1Pp1p2/P7/3BP1bP/1P3RP1/4R1K1 w - - 12 36",
+      "played": "f2f1",
+      "best_lift": "f2f4",
+      "gap": -126,
+      "searches": {
+        "f2f1": {
+          "requested": 64000,
+          "used": 64082,
+          "depth": 19,
+          "choice": "Rff1",
+          "score": -755,
+          "pv": "36. Rff1 Bxe1 37. Rxe1 Qxc5 38. h4 Qe7 39. Qf4 c5"
+        },
+        "f2f4": {
+          "requested": 64000,
+          "used": 64052,
+          "depth": 15,
+          "choice": "Rf4",
+          "score": -881,
+          "pv": "36. Rf4 Bxe1 37. Rf3 Rd8 38. Be2 Qh4"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 16,
+      "fen": "4rr1k/1p2q2p/2p3pQ/p1Pp1p2/P7/3BP2P/1P4P1/4bRK1 w - - 0 37",
+      "played": "f1e1",
+      "best_lift": "f1f4",
+      "gap": -252,
+      "searches": {
+        "f1e1": {
+          "requested": 64000,
+          "used": 64004,
+          "depth": 17,
+          "choice": "Rxe1",
+          "score": -761,
+          "pv": "37. Rxe1 Qxc5 38. Qf4 Rf6 39. Re2 Rfe6 40. Qh4 Kg8"
+        },
+        "f1f4": {
+          "requested": 64000,
+          "used": 64063,
+          "depth": 18,
+          "choice": "Rf4",
+          "score": -1013,
+          "pv": "37. Rf4 Qxe3+ 38. Kh1 Kg8 39. Bf1 Rf7 40. b3 Bg3"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 17,
+      "fen": "2rk3N/6Rp/pp6/3p4/P2P4/7q/7P/3QR2K b - - 0 29",
+      "played": "c8c7",
+      "best_lift": "c8c6",
+      "gap": 3366,
+      "searches": {
+        "c8c7": {
+          "requested": 64000,
+          "used": 64009,
+          "depth": 23,
+          "choice": "Rc7",
+          "score": -4993,
+          "pv": "29...Rc7 30. Rg8+ Kd7 31. Qe2 Kc6 32. Qe8+ Kd6 33. Qd8+"
+        },
+        "c8c6": {
+          "requested": 64000,
+          "used": 64043,
+          "depth": 19,
+          "choice": "Rc6",
+          "score": -1627,
+          "pv": "29...Rc6 30. Nf7+ Kc8 31. Ng5 Qd7 32. Rxd7 Kxd7 33. Qg4+"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 18,
+      "fen": "6RN/2rk3p/pp6/3p4/P2P4/7q/4Q2P/4R2K b - - 4 31",
+      "played": "h3e3",
+      "best_lift": "c7c6",
+      "gap": -3,
+      "searches": {
+        "h3e3": {
+          "requested": 64000,
+          "used": 64046,
+          "depth": 39,
+          "choice": "Qe3",
+          "score": -4996,
+          "pv": "31...Qe3 32. Qxe3 Kc6 33. Qe8+ Rd7 34. Re6+ Kc7 35. Qc8#"
+        },
+        "c7c6": {
+          "requested": 64000,
+          "used": 582,
+          "depth": 245,
+          "choice": "Rc6",
+          "score": -4999,
+          "pv": "31...Rc6 32. Qe7#"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 19,
+      "fen": "6k1/p2bq1rr/Pp1b2Q1/8/3pP3/3N2P1/1P3PP1/2RR2K1 w - - 2 27",
+      "played": "g6h7",
+      "best_lift": "c1c5",
+      "gap": -242,
+      "searches": {
+        "g6h7": {
+          "requested": 64000,
+          "used": 64049,
+          "depth": 19,
+          "choice": "Qxh7+",
+          "score": -771,
+          "pv": "27. Qxh7+ Rxh7 28. e5 Bb8 29. Re1 Rh6 30. Nf4 Qh7"
+        },
+        "c1c5": {
+          "requested": 64000,
+          "used": 64000,
+          "depth": 15,
+          "choice": "Rc5",
+          "score": -1013,
+          "pv": "27. Rc5 Rxg6 28. Rcc1 Qxe4 29. Re1 Qxd3 30. Ra1 Re6"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 20,
+      "fen": "3rr3/1p3pk1/p2b1n1p/8/1P2P1q1/P2P1NP1/1Q2NPK1/2RR4 b - - 1 33",
+      "played": "d6b8",
+      "best_lift": "e8e5",
+      "gap": -54,
+      "searches": {
+        "d6b8": {
+          "requested": 64000,
+          "used": 64077,
+          "depth": 17,
+          "choice": "Bb8",
+          "score": -706,
+          "pv": "33...Bb8 34. Rc5 Re6 35. Ned4 Rxd4 36. Qxd4 Ba7 37. Rh1"
+        },
+        "e8e5": {
+          "requested": 64000,
+          "used": 64003,
+          "depth": 15,
+          "choice": "Re5",
+          "score": -760,
+          "pv": "33...Re5 34. Rh1 Ree8 35. Rh4 Qd7 36. Nf4 Rg8"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 21,
+      "fen": "1b1rr3/1p3pk1/p4n1p/2R5/1P2P1q1/P2P1NP1/1Q2NPK1/3R4 b - - 3 34",
+      "played": "e8e4",
+      "best_lift": "e8e5",
+      "gap": -148,
+      "searches": {
+        "e8e4": {
+          "requested": 64000,
+          "used": 64004,
+          "depth": 21,
+          "choice": "Rxe4",
+          "score": -739,
+          "pv": "34...Rxe4 35. dxe4 Rxd1 36. Rf5 Rd6 37. Nf4 Kf8 38. Rxf6"
+        },
+        "d8d5": {
+          "requested": 64000,
+          "used": 64030,
+          "depth": 15,
+          "choice": "Rd5",
+          "score": -933,
+          "pv": "34...Rd5 35. Rxd5 b6 36. Rh1 Rxe4 37. dxe4 Qxe4 38. Rd4"
+        },
+        "e8e5": {
+          "requested": 64000,
+          "used": 64039,
+          "depth": 17,
+          "choice": "Re5",
+          "score": -887,
+          "pv": "34...Re5 35. Nxe5 Bxe5 36. Rxe5 Rd6 37. b5 axb5 38. Rf5"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 22,
+      "fen": "1b1r4/1p3pk1/p4n1p/2R5/1P2P1q1/P4NP1/1Q2NPK1/3R4 b - - 0 35",
+      "played": "d8d1",
+      "best_lift": "d8d5",
+      "gap": -370,
+      "searches": {
+        "d8d1": {
+          "requested": 64000,
+          "used": 64038,
+          "depth": 15,
+          "choice": "Rxd1",
+          "score": -691,
+          "pv": "35...Rxd1 36. Rf5 Rd6 37. Rf4 Qe6 38. e5 Rd3 39. Ned4"
+        },
+        "d8d5": {
+          "requested": 64000,
+          "used": 64036,
+          "depth": 15,
+          "choice": "Rd5",
+          "score": -1061,
+          "pv": "35...Rd5 36. exd5 Bd6 37. Rd4 Qh5 38. Qb3 Bxc5 39. bxc5"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 23,
+      "fen": "2r1kb1r/1p3ppp/p3pn2/8/2PP4/P2Q1B1P/3B1Pq1/1R2K2R b Kk - 1 18",
+      "played": "g2g6",
+      "best_lift": "c8c5",
+      "gap": -784,
+      "searches": {
+        "g2g6": {
+          "requested": 64000,
+          "used": 64027,
+          "depth": 16,
+          "choice": "Qg6",
+          "score": -264,
+          "pv": "18...Qg6 19. Qxg6"
+        },
+        "c8c5": {
+          "requested": 64000,
+          "used": 64012,
+          "depth": 15,
+          "choice": "Rc5",
+          "score": -1048,
+          "pv": "18...Rc5 19. Bxg2 Rc7 20. Qg3 Kd7 21. Qb3 Be7 22. Ba5"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 24,
+      "fen": "2r2bk1/pp1Q2p1/6p1/P6n/1P5R/6P1/2PRqP2/6K1 b - - 5 34",
+      "played": "e2e1",
+      "best_lift": "c8c4",
+      "gap": -843,
+      "searches": {
+        "e2e1": {
+          "requested": 64000,
+          "used": 64069,
+          "depth": 13,
+          "choice": "Qe1+",
+          "score": -190,
+          "pv": "34...Qe1+ 35. Kg2"
+        },
+        "c8c3": {
+          "requested": 64000,
+          "used": 64020,
+          "depth": 16,
+          "choice": "Rc3",
+          "score": -1117,
+          "pv": "34...Rc3 35. Rxe2 Rc6 36. Re8 Rxc2 37. Qe6+ Kh7 38. Rxf8"
+        },
+        "c8c4": {
+          "requested": 64000,
+          "used": 64037,
+          "depth": 19,
+          "choice": "Rc4",
+          "score": -1033,
+          "pv": "34...Rc4 35. Rxe2 Rxh4 36. gxh4 Nf6 37. Qxb7 Kh7 38. c3"
+        },
+        "c8c5": {
+          "requested": 64000,
+          "used": 64033,
+          "depth": 15,
+          "choice": "Rc5",
+          "score": -1047,
+          "pv": "34...Rc5 35. Rxe2 Rc6 36. Qg4 Rd6 37. Re8 Nf6 38. Rxf8+"
+        },
+        "c8c6": {
+          "requested": 64000,
+          "used": 64036,
+          "depth": 15,
+          "choice": "Rc6",
+          "score": -1053,
+          "pv": "34...Rc6 35. Rxe2 Nf6 36. Qh3 Kf7 37. g4 Rd6 38. Re1"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 25,
+      "fen": "2r2bk1/pp1Q2p1/6p1/P6n/1P5R/6P1/2PR1PK1/4q3 b - - 7 35",
+      "played": "c8c6",
+      "best_lift": "c8c6",
+      "gap": 0,
+      "searches": {
+        "c8c6": {
+          "requested": 64000,
+          "used": 64053,
+          "depth": 15,
+          "choice": "Rc6",
+          "score": -246,
+          "pv": "35...Rc6 36. Qxb7"
+        },
+        "c8c3": {
+          "requested": 64000,
+          "used": 64025,
+          "depth": 14,
+          "choice": "Rc3",
+          "score": -250,
+          "pv": "35...Rc3 36. Qd5+"
+        },
+        "c8c4": {
+          "requested": 64000,
+          "used": 64005,
+          "depth": 15,
+          "choice": "Rc4",
+          "score": -808,
+          "pv": "35...Rc4 36. Rxc4 Be7 37. Qd3 Qb1 38. Rc8+ Kh7 39. Re2"
+        },
+        "c8c5": {
+          "requested": 64000,
+          "used": 64008,
+          "depth": 15,
+          "choice": "Rc5",
+          "score": -798,
+          "pv": "35...Rc5 36. bxc5 Qe7 37. Qd5+ Qf7 38. Qd4 Qf5 39. Qc4+"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 26,
+      "fen": "r1bqr2k/ppp2Qpp/8/3P4/8/2N1n3/PP4PP/RN3R1K w - - 1 17",
+      "played": "b1d2",
+      "best_lift": "f1f4",
+      "gap": 98,
+      "searches": {
+        "b1d2": {
+          "requested": 64000,
+          "used": 64017,
+          "depth": 15,
+          "choice": "Nd2",
+          "score": -524,
+          "pv": "17. Nd2 Nxf1"
+        },
+        "f1f3": {
+          "requested": 64000,
+          "used": 64052,
+          "depth": 16,
+          "choice": "Rf3",
+          "score": -616,
+          "pv": "17. Rf3 Nc2 18. Nd2 Nxa1 19. Nde4 Bg4 20. Rf1 Nc2"
+        },
+        "f1f4": {
+          "requested": 64000,
+          "used": 64042,
+          "depth": 15,
+          "choice": "Rf4",
+          "score": -426,
+          "pv": "17. Rf4 Bf5 18. Nd2 Bg6 19. Qxe8+ Qxe8 20. Re1 Qe7"
+        },
+        "f1f5": {
+          "requested": 64000,
+          "used": 64024,
+          "depth": 18,
+          "choice": "Rf5",
+          "score": -900,
+          "pv": "17. Rf5 Bxf5 18. Nd2 Bg6 19. Qxe8+ Qxe8 20. Re1 Nxd5"
+        },
+        "f1f6": {
+          "requested": 64000,
+          "used": 64000,
+          "depth": 15,
+          "choice": "Rf6",
+          "score": -849,
+          "pv": "17. Rf6 gxf6 18. Ne4 Rf8 19. Qh5 Qxd5 20. Qxd5 Nxd5"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 27,
+      "fen": "r2qr2k/pppb1Qpp/8/3P4/8/2N5/PP1N2PP/5R1K w - - 1 19",
+      "played": "f7f2",
+      "best_lift": "f1f4",
+      "gap": -56,
+      "searches": {
+        "f7f2": {
+          "requested": 64000,
+          "used": 64051,
+          "depth": 15,
+          "choice": "Qf2",
+          "score": -549,
+          "pv": "19. Qf2 Qe7 20. Qg3 Rf8 21. Re1 Qb4 22. Nf3"
+        },
+        "f1f3": {
+          "requested": 64000,
+          "used": 64005,
+          "depth": 16,
+          "choice": "Rf3",
+          "score": -610,
+          "pv": "19. Rf3 Rf8 20. Qxf8+ Qxf8 21. Rxf8+ Rxf8 22. h3 Rf4"
+        },
+        "f1f4": {
+          "requested": 64000,
+          "used": 64023,
+          "depth": 16,
+          "choice": "Rf4",
+          "score": -605,
+          "pv": "19. Rf4 Re7 20. Qh5 Re1+ 21. Nf1 Qe7 22. Qf3 Re8"
+        },
+        "f1f5": {
+          "requested": 64000,
+          "used": 64008,
+          "depth": 17,
+          "choice": "Rf5",
+          "score": -899,
+          "pv": "19. Rf5 Bxf5 20. Qxf5 Re1+ 21. Qf1 Rxf1+ 22. Nxf1 Qg5"
+        },
+        "f1f6": {
+          "requested": 64000,
+          "used": 64071,
+          "depth": 15,
+          "choice": "Rf6",
+          "score": -947,
+          "pv": "19. Rf6 gxf6 20. Ne2 Rf8 21. Qg7+ Kxg7 22. h3 Rh8"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 28,
+      "fen": "r2k3r/pb1p1Q2/1ppq2nb/3N4/4P1Pp/3B4/PPP2PP1/RK5R w - - 0 23",
+      "played": "d5b4",
+      "best_lift": "h1h3",
+      "gap": -165,
+      "searches": {
+        "d5b4": {
+          "requested": 64000,
+          "used": 64099,
+          "depth": 15,
+          "choice": "Nb4",
+          "score": -691,
+          "pv": "23. Nb4 Kc7 24. Na6+ Bxa6 25. Bxa6 Raf8 26. Qb3 Rxf2"
+        },
+        "h1h3": {
+          "requested": 64000,
+          "used": 64058,
+          "depth": 15,
+          "choice": "Rh3",
+          "score": -856,
+          "pv": "23. Rh3 cxd5 24. a4 dxe4 25. Bb5 Ne5 26. Qf5 Qd1+"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 29,
+      "fen": "1k5r/pprb1p2/Q1n3p1/2qp3p/8/P3P1P1/3NBPP1/1R2K2R w K - 2 22",
+      "played": "e1g1",
+      "best_lift": "h1h4",
+      "gap": -97,
+      "searches": {
+        "e1g1": {
+          "requested": 64000,
+          "used": 64034,
+          "depth": 15,
+          "choice": "O-O",
+          "score": -340,
+          "pv": "22. O-O Qc3 23. Rfd1 Bf5 24. e4 dxe4 25. Nc4 e3"
+        },
+        "b1b4": {
+          "requested": 64000,
+          "used": 64045,
+          "depth": 15,
+          "choice": "Rb4",
+          "score": -1095,
+          "pv": "22. Rb4 Nxb4 23. O-O Nxa6 24. Bxa6 bxa6 25. Rd1 Rb7"
+        },
+        "b1b5": {
+          "requested": 64000,
+          "used": 64056,
+          "depth": 15,
+          "choice": "Rb5",
+          "score": -741,
+          "pv": "22. Rb5 Qc1+ 23. Bd1 Ka8 24. Qa4 Ne5 25. Qd4 Bxb5"
+        },
+        "h1h4": {
+          "requested": 64000,
+          "used": 64002,
+          "depth": 16,
+          "choice": "Rh4",
+          "score": -437,
+          "pv": "22. Rh4 d4 23. Nc4 Be6 24. Qb5 Qxb5 25. Rxb5 Rd8"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 30,
+      "fen": "1k5r/pprb1p2/Q1n3p1/3p3p/8/P1q1P1P1/3NBPP1/1R3RK1 w - - 4 23",
+      "played": "d2f3",
+      "best_lift": "b1b5",
+      "gap": -269,
+      "searches": {
+        "d2f3": {
+          "requested": 64000,
+          "used": 64004,
+          "depth": 14,
+          "choice": "Nf3",
+          "score": -363,
+          "pv": "23. Nf3 Bf5 24. Rb5 Rd8 25. Nd4 Nxd4 26. exd4 Qxd4"
+        },
+        "b1b4": {
+          "requested": 64000,
+          "used": 64060,
+          "depth": 17,
+          "choice": "Rb4",
+          "score": -849,
+          "pv": "23. Rb4 Nxb4 24. Qd6 Qxd2 25. axb4 Qc3 26. b5 Be6"
+        },
+        "b1b5": {
+          "requested": 64000,
+          "used": 64070,
+          "depth": 15,
+          "choice": "Rb5",
+          "score": -632,
+          "pv": "23. Rb5 Qxd2 24. Rfb1 Bc8 25. Bf3 Qc2 26. Bxd5 Rd8"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 31,
+      "fen": "1k5r/ppr2p2/Q1n3p1/3p1b1p/8/P1q1PNP1/4BPP1/1R3RK1 w - - 6 24",
+      "played": "b1b5",
+      "best_lift": "b1b5",
+      "gap": 0,
+      "searches": {
+        "b1b5": {
+          "requested": 64000,
+          "used": 64033,
+          "depth": 14,
+          "choice": "Rb5",
+          "score": -377,
+          "pv": "24. Rb5 Rd8 25. Qa4 d4 26. Rb3 Bc2 27. Rxc3 Bxa4"
+        },
+        "b1b4": {
+          "requested": 64000,
+          "used": 64070,
+          "depth": 15,
+          "choice": "Rb4",
+          "score": -827,
+          "pv": "24. Rb4 Nxb4 25. Qd6 Nc2 26. Rd1 Nxa3 27. Rxd5 Nc2"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 32,
+      "fen": "3r1rk1/1p3pp1/4b2p/1B6/1R6/4qN2/2Q2pPP/1R3K2 b - - 3 24",
+      "played": "d8c8",
+      "best_lift": "d8d5",
+      "gap": -21,
+      "searches": {
+        "d8c8": {
+          "requested": 64000,
+          "used": 64012,
+          "depth": 15,
+          "choice": "Rc8",
+          "score": -251,
+          "pv": "24...Rc8 25. Qd2 Qa3 26. Qb2 Qa5 27. Be2 Rfe8 28. Rd1"
+        },
+        "d8d4": {
+          "requested": 64000,
+          "used": 64039,
+          "depth": 15,
+          "choice": "Rd4",
+          "score": -900,
+          "pv": "24...Rd4 25. Rxd4 Rc8 26. Qd2 Qxd2 27. Rxd2 Bf5 28. Rbd1"
+        },
+        "d8d5": {
+          "requested": 64000,
+          "used": 64066,
+          "depth": 15,
+          "choice": "Rd5",
+          "score": -272,
+          "pv": "24...Rd5 25. Qxf2"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 33,
+      "fen": "2r2rk1/1p3pp1/4b2p/1B6/1R6/4qN2/3Q1pPP/1R3K2 b - - 5 25",
+      "played": "e3d2",
+      "best_lift": "c8c5",
+      "gap": -560,
+      "searches": {
+        "e3d2": {
+          "requested": 64000,
+          "used": 64048,
+          "depth": 15,
+          "choice": "Qxd2",
+          "score": -330,
+          "pv": "25...Qxd2 26. Nxd2 Rc2 27. Nf3 Rfc8 28. Be2 Bc4 29. Bxc4"
+        },
+        "c8c4": {
+          "requested": 64000,
+          "used": 64058,
+          "depth": 15,
+          "choice": "Rc4",
+          "score": -934,
+          "pv": "25...Rc4 26. Qxe3 Rxb4 27. Rxb4 Ra8 28. Rb1 Ra5 29. Rd1"
+        },
+        "c8c5": {
+          "requested": 64000,
+          "used": 64061,
+          "depth": 15,
+          "choice": "Rc5",
+          "score": -890,
+          "pv": "25...Rc5 26. Qxe3 Rfc8 27. Qxc5 Rxc5 28. Be2 Rc2 29. Rd4"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 34,
+      "fen": "2r1kb1r/pp3ppp/4b3/3N1B1N/6Q1/2PR3P/qP3P2/2K1R3 b k - 0 23",
+      "played": "a2a1",
+      "best_lift": "c8c6",
+      "gap": -270,
+      "searches": {
+        "a2a1": {
+          "requested": 64000,
+          "used": 64026,
+          "depth": 12,
+          "choice": "Qa1+",
+          "score": -720,
+          "pv": "23...Qa1+ 24. Kd2 Qxb2+ 25. Kd1 Rc6 26. Bxe6 Qb1+ 27. Ke2"
+        },
+        "c8c4": {
+          "requested": 64000,
+          "used": 64112,
+          "depth": 13,
+          "choice": "Rc4",
+          "score": -1789,
+          "pv": "23...Rc4 24. Nxg7+"
+        },
+        "c8c5": {
+          "requested": 64000,
+          "used": 64048,
+          "depth": 14,
+          "choice": "Rc5",
+          "score": -1540,
+          "pv": "23...Rc5 24. Bxe6"
+        },
+        "c8c6": {
+          "requested": 64000,
+          "used": 64097,
+          "depth": 20,
+          "choice": "Rc6",
+          "score": -990,
+          "pv": "23...Rc6 24. Bxe6 Qa1+ 25. Kc2 Qxe1 26. Bd7+ Kd8 27. Bxc6"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 35,
+      "fen": "2r1kb1r/pp3ppp/4b3/3N1B1N/6Q1/2PR3P/1q3P2/3KR3 b k - 1 25",
+      "played": "b2b3",
+      "best_lift": "c8c6",
+      "gap": 200,
+      "searches": {
+        "b2b3": {
+          "requested": 64000,
+          "used": 64031,
+          "depth": 15,
+          "choice": "Qb3+",
+          "score": -856,
+          "pv": "25...Qb3+ 26. Ke2 Kd8 27. Nhf4 Bxd5 28. Rxd5+ Kc7 29. Bxc8"
+        },
+        "c8c4": {
+          "requested": 64000,
+          "used": 64113,
+          "depth": 18,
+          "choice": "Rc4",
+          "score": -1351,
+          "pv": "25...Rc4 26. Qxc4 Qb1+ 27. Ke2 Qxe1+ 28. Kxe1 Be7 29. Bxe6"
+        },
+        "c8c5": {
+          "requested": 64000,
+          "used": 64027,
+          "depth": 15,
+          "choice": "Rc5",
+          "score": -945,
+          "pv": "25...Rc5 26. Bxe6 Qa1+ 27. Ke2 Qa6 28. Bf5 Rxd5 29. Qe4+"
+        },
+        "c8c6": {
+          "requested": 64000,
+          "used": 64041,
+          "depth": 15,
+          "choice": "Rc6",
+          "score": -656,
+          "pv": "25...Rc6 26. Rd2 Qb3+ 27. Bc2 Qa3 28. Qh4 Qa1+ 29. Ke2"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 36,
+      "fen": "1r1r2k1/q4p1p/3pp1pQ/8/Pp1P4/1Pn2bP1/5PBP/2R1R1K1 w - - 0 25",
+      "played": "g2f3",
+      "best_lift": "e1e4",
+      "gap": -552,
+      "searches": {
+        "g2f3": {
+          "requested": 64000,
+          "used": 64073,
+          "depth": 15,
+          "choice": "Bxf3",
+          "score": -249,
+          "pv": "25. Bxf3 Qxd4 26. Bg2 d5 27. Rc2 Qf6 28. Rd2 e5"
+        },
+        "e1e4": {
+          "requested": 64000,
+          "used": 64046,
+          "depth": 15,
+          "choice": "Re4",
+          "score": -801,
+          "pv": "25. Re4 Bxe4 26. Bxe4 Qxd4 27. Bxg6 hxg6 28. Re1 Qg7"
+        },
+        "e1e5": {
+          "requested": 64000,
+          "used": 64031,
+          "depth": 17,
+          "choice": "Re5",
+          "score": -832,
+          "pv": "25. Re5 dxe5 26. Bxf3 Qxd4 27. Re1 e4 28. Bxe4 Nxe4"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 37,
+      "fen": "1r1r2k1/5p1p/3pp1pQ/8/Pp1q4/1Pn2BP1/5P1P/2R1R1K1 w - - 0 26",
+      "played": "h2h4",
+      "best_lift": "e1e4",
+      "gap": -483,
+      "searches": {
+        "h2h4": {
+          "requested": 64000,
+          "used": 64014,
+          "depth": 13,
+          "choice": "h4",
+          "score": -271,
+          "pv": "26. h4 Qf6"
+        },
+        "e1e4": {
+          "requested": 64000,
+          "used": 64066,
+          "depth": 16,
+          "choice": "Re4",
+          "score": -754,
+          "pv": "26. Re4 Nxe4 27. Bxe4 Qxe4 28. Rc4 Qe5 29. Qh4 Qh8"
+        },
+        "e1e5": {
+          "requested": 64000,
+          "used": 64045,
+          "depth": 16,
+          "choice": "Re5",
+          "score": -806,
+          "pv": "26. Re5 dxe5 27. Re1 e4 28. Be2 Nxe2+ 29. Kg2 Nxg3"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 38,
+      "fen": "8/r4p1k/4pQp1/2q4p/8/4P3/6PP/5RK1 w - - 7 48",
+      "played": "f6f3",
+      "best_lift": "f1f3",
+      "gap": -84,
+      "searches": {
+        "f6f3": {
+          "requested": 64000,
+          "used": 64063,
+          "depth": 14,
+          "choice": "Qf3",
+          "score": -77,
+          "pv": "48. Qf3 f5 49. Kh1 Qe5 50. h3 Kg7 51. Qe2 Ra3"
+        },
+        "f1f3": {
+          "requested": 64000,
+          "used": 64097,
+          "depth": 16,
+          "choice": "Rf3",
+          "score": -161,
+          "pv": "48. Rf3 e5"
+        },
+        "f1f4": {
+          "requested": 64000,
+          "used": 64056,
+          "depth": 16,
+          "choice": "Rf4",
+          "score": -532,
+          "pv": "48. Rf4 Qxe3+ 49. Kh1 Ra1+ 50. Qxa1 Qxf4 51. h3 Qc7"
+        },
+        "f1f5": {
+          "requested": 64000,
+          "used": 64005,
+          "depth": 15,
+          "choice": "Rf5",
+          "score": -877,
+          "pv": "48. Rf5 exf5 49. Qd4 Qa5 50. Kf2 Ra8 51. Qb2 Rd8"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 39,
+      "fen": "3rkb1r/pp3ppp/2p5/4N3/P1Q1P3/2P5/1P2KPqP/R1R5 b k - 2 19",
+      "played": "d8d2",
+      "best_lift": "d8d6",
+      "gap": 12,
+      "searches": {
+        "d8d2": {
+          "requested": 64000,
+          "used": 64007,
+          "depth": 16,
+          "choice": "Rd2+",
+          "score": -543,
+          "pv": "19...Rd2+ 20. Kxd2 Qg5+ 21. Kc2 Qxe5 22. Rd1 Bd6 23. Rd2"
+        },
+        "d8d3": {
+          "requested": 64000,
+          "used": 64054,
+          "depth": 15,
+          "choice": "Rd3",
+          "score": -948,
+          "pv": "19...Rd3 20. Qxf7+ Kd8 21. Kxd3 Qh3+ 22. Kc2 Bc5 23. Qxg7"
+        },
+        "d8d6": {
+          "requested": 64000,
+          "used": 64073,
+          "depth": 13,
+          "choice": "Rd6",
+          "score": -531,
+          "pv": "19...Rd6 20. Rg1"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 40,
+      "fen": "2k2br1/1p1r2qb/p2pQ3/2pP3p/2P2p2/N4NP1/PP3P1P/3RR1K1 w - - 2 25",
+      "played": "b2b3",
+      "best_lift": "d1d4",
+      "gap": -175,
+      "searches": {
+        "b2b3": {
+          "requested": 64000,
+          "used": 64024,
+          "depth": 15,
+          "choice": "b3",
+          "score": -289,
+          "pv": "25. b3 Be7"
+        },
+        "d1d3": {
+          "requested": 64000,
+          "used": 64041,
+          "depth": 15,
+          "choice": "Rd3",
+          "score": -670,
+          "pv": "25. Rd3 Bxd3 26. Qe8+ Rd8 27. Qa4 Kb8 28. Qb3 Bh7"
+        },
+        "d1d4": {
+          "requested": 64000,
+          "used": 64070,
+          "depth": 16,
+          "choice": "Rd4",
+          "score": -464,
+          "pv": "25. Rd4 cxd4 26. c5 Qf7 27. Nc4 Qxe6 28. dxe6 Rc7"
+        },
+        "e1e3": {
+          "requested": 64000,
+          "used": 64008,
+          "depth": 20,
+          "choice": "Re3",
+          "score": -708,
+          "pv": "25. Re3 fxe3 26. Qe8+ Rd8 27. Qxe3 h4 28. Nxh4 Be7"
+        },
+        "e1e4": {
+          "requested": 64000,
+          "used": 64035,
+          "depth": 16,
+          "choice": "Re4",
+          "score": -597,
+          "pv": "25. Re4 Bxe4 26. Qe8+ Kc7 27. Qxe4 fxg3 28. hxg3 Re7"
+        },
+        "e1e5": {
+          "requested": 64000,
+          "used": 64054,
+          "depth": 14,
+          "choice": "Re5",
+          "score": -610,
+          "pv": "25. Re5 dxe5 26. Nxe5 Bd6 27. Nxd7 Qxd7 28. Nb1 Re8"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 41,
+      "fen": "5br1/1pkr2qb/p2pQ3/2pP3p/2P2p2/NP3NP1/P4P1P/3RR1K1 w - - 1 26",
+      "played": "e6h3",
+      "best_lift": "d1d4",
+      "gap": -103,
+      "searches": {
+        "e6h3": {
+          "requested": 64000,
+          "used": 64072,
+          "depth": 13,
+          "choice": "Qh3",
+          "score": -440,
+          "pv": "26. Qh3 Rf7 27. Nh4 fxg3 28. hxg3 Be7 29. Ng2 h4"
+        },
+        "d1d3": {
+          "requested": 64000,
+          "used": 64045,
+          "depth": 15,
+          "choice": "Rd3",
+          "score": -770,
+          "pv": "26. Rd3 Bxd3 27. Qxg8 Qxg8 28. Re8 Qg7 29. h4 Rf7"
+        },
+        "d1d4": {
+          "requested": 64000,
+          "used": 64051,
+          "depth": 15,
+          "choice": "Rd4",
+          "score": -543,
+          "pv": "26. Rd4 cxd4 27. Nb5+ axb5 28. cxb5 fxg3 29. fxg3 Kb6"
+        },
+        "e1e3": {
+          "requested": 64000,
+          "used": 64012,
+          "depth": 18,
+          "choice": "Re3",
+          "score": -665,
+          "pv": "26. Re3 Re7 27. Ree1 Rxe6 28. Rxe6 Qb2 29. Ng5 Rxg5"
+        },
+        "e1e4": {
+          "requested": 64000,
+          "used": 64020,
+          "depth": 16,
+          "choice": "Re4",
+          "score": -638,
+          "pv": "26. Re4 fxg3 27. fxg3 Re7 28. Rf4 Rxe6 29. dxe6 Bg6"
+        },
+        "e1e5": {
+          "requested": 64000,
+          "used": 64009,
+          "depth": 15,
+          "choice": "Re5",
+          "score": -724,
+          "pv": "26. Re5 dxe5"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 42,
+      "fen": "2r3k1/3nQpp1/7p/2p1p3/3pP1b1/3P3P/2qN1PP1/1R4K1 w - - 0 31",
+      "played": "h3g4",
+      "best_lift": "b1b6",
+      "gap": -367,
+      "searches": {
+        "h3g4": {
+          "requested": 64000,
+          "used": 64015,
+          "depth": 16,
+          "choice": "hxg4",
+          "score": -460,
+          "pv": "31. hxg4 Nf6 32. Rb7 Rf8 33. Nf1 Nxg4 34. Qh4 h5"
+        },
+        "b1b6": {
+          "requested": 64000,
+          "used": 64040,
+          "depth": 15,
+          "choice": "Rb6",
+          "score": -827,
+          "pv": "31. Rb6 Nxb6 32. hxg4 Qd1+ 33. Kh2 Qxg4 34. Nc4 Nxc4"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 43,
+      "fen": "2r3k1/4Qpp1/5n1p/2p1p3/3pP1P1/3P4/2qN1PP1/1R4K1 w - - 1 32",
+      "played": "b1b7",
+      "best_lift": "b1b6",
+      "gap": -269,
+      "searches": {
+        "b1b7": {
+          "requested": 64000,
+          "used": 64067,
+          "depth": 16,
+          "choice": "Rb7",
+          "score": -424,
+          "pv": "32. Rb7 Rf8 33. Nf1 Nxg4 34. Qh4 Qd1 35. Rb2 Nf6"
+        },
+        "b1b6": {
+          "requested": 64000,
+          "used": 64067,
+          "depth": 15,
+          "choice": "Rb6",
+          "score": -693,
+          "pv": "32. Rb6 Qxd2 33. f3 Ra8 34. Qb7 Ra1+ 35. Rb1 Rxb1+"
+        }
+      },
+      "followup": null
+    },
+    {
+      "index": 44,
+      "fen": "4Qqk1/6p1/5r1p/1p1r4/p1pp4/P2p3P/1P3PP1/3RR1K1 w - - 2 34",
+      "played": "e8e4",
+      "best_lift": "e1e5",
+      "gap": 3,
+      "searches": {
+        "e8e4": {
+          "requested": 64000,
+          "used": 64045,
+          "depth": 16,
+          "choice": "Qe4",
+          "score": -664,
+          "pv": "34. Qe4 Qd6 35. Qg4 Rf8 36. Re6 Qd7 37. Qe4 Rdf5"
+        },
+        "e1e3": {
+          "requested": 64000,
+          "used": 64041,
+          "depth": 15,
+          "choice": "Re3",
+          "score": -807,
+          "pv": "34. Re3 dxe3 35. Qxf8+ Rxf8 36. fxe3 Rfd8 37. Re1 Re8"
+        },
+        "e1e4": {
+          "requested": 64000,
+          "used": 64069,
+          "depth": 18,
+          "choice": "Re4",
+          "score": -679,
+          "pv": "34. Re4 c3 35. Qxf8+ Kxf8 36. Rxd3 cxb2 37. Rd1 Rc6"
+        },
+        "e1e5": {
+          "requested": 64000,
+          "used": 64104,
+          "depth": 18,
+          "choice": "Re5",
+          "score": -661,
+          "pv": "34. Re5 Qxe8 35. Rxe8+ Kf7 36. Rde1 Rd7 37. Rc8 Re6"
+        },
+        "e1e6": {
+          "requested": 64000,
+          "used": 64053,
+          "depth": 17,
+          "choice": "Re6",
+          "score": -681,
+          "pv": "34. Re6 Qxe8 35. Rxe8+ Kh7 36. f3 Rc6 37. Kf2 c3"
+        }
+      },
+      "followup": null
+    }
+  ]
+}

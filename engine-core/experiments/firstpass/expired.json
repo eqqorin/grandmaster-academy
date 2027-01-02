@@ -1,0 +1,141 @@
+{
+  "driver": "0a514a5ebdbd5314aea8392bf8cb03a00930f0f583a6268287a5fd04eb5a3135",
+  "prior": "7f63d7654e3f74498d14d80f183bd4b5af7fa6dba92279c2d62df364b0a5a131",
+  "rows": [
+    {
+      "game": "escape-external.jsonl",
+      "rd": 209,
+      "ply": 27,
+      "fen": "r1bq1rk1/p3bppp/4p1n1/2ppP3/2P5/4BN2/PP2BPPP/R2Q1RK1 w - - 0 14",
+      "played": "a3",
+      "parent": "cxd5",
+      "trial": "cxd5"
+    },
+    {
+      "game": "escape-external.jsonl",
+      "rd": 214,
+      "ply": 34,
+      "fen": "r3r1k1/1b1n1pb1/p3pBpp/q2pN3/Np1P1P2/3BP3/PP2Q1PP/R4RK1 b - - 0 17",
+      "played": "b3",
+      "parent": "Nxf6",
+      "trial": "Nxf6"
+    },
+    {
+      "game": "horizon-external.jsonl",
+      "rd": 103,
+      "ply": 70,
+      "fen": "r5k1/1pq2ppb/2P2n1p/1B1pr3/pP1N4/P3PP1P/1Q4P1/2R1R1K1 b - - 0 35",
+      "played": "h5",
+      "parent": "bxc6",
+      "trial": "bxc6"
+    },
+    {
+      "game": "horizon-external.jsonl",
+      "rd": 103,
+      "ply": 88,
+      "fen": "2R1n1k1/4rpp1/1PN5/q2p3p/p3b3/P3PP1P/1Q4P1/2R3K1 b - - 8 44",
+      "played": "d4",
+      "parent": "Bd3",
+      "trial": "Bd3"
+    },
+    {
+      "game": "visit-external.jsonl",
+      "rd": 75,
+      "ply": 81,
+      "fen": "8/6k1/5pp1/1p6/3p4/NP4PP/2P5/3qrQK1 w - - 6 41",
+      "played": "c3",
+      "parent": "Nxb5",
+      "trial": "Nxb5"
+    },
+    {
+      "game": "scout-external.jsonl",
+      "rd": 7,
+      "ply": 99,
+      "fen": "1k1r4/1pp5/p7/8/P1P2QP1/5K2/6P1/4q3 w - - 10 50",
+      "played": "g3",
+      "parent": "g3",
+      "trial": "Qf6"
+    },
+    {
+      "game": "dispatch-external.jsonl",
+      "rd": 1,
+      "ply": 91,
+      "fen": "2r3k1/p5pp/R3p3/1P1qPp2/3r4/2p2NPP/2Q2PK1/8 w - - 0 46",
+      "played": "Rxa7",
+      "parent": "Rxa7",
+      "trial": "Rxa7"
+    },
+    {
+      "game": "levers-external.jsonl",
+      "rd": 37,
+      "ply": 112,
+      "fen": "8/4kp2/5R2/4p1PK/4P3/4b2P/8/8 b - - 0 56",
+      "played": "Bc1",
+      "parent": "Bc1",
+      "trial": "Bd4"
+    },
+    {
+      "game": "levers-external.jsonl",
+      "rd": 38,
+      "ply": 52,
+      "fen": "r4rk1/1p3ppp/p3p2P/8/4NQ2/2b3P1/Pq3PK1/1R2R3 b - - 1 26",
+      "played": "Bxe1",
+      "parent": "Bxe1",
+      "trial": "Bxe1"
+    },
+    {
+      "game": "levers-external.jsonl",
+      "rd": 44,
+      "ply": 24,
+      "fen": "r2q1rk1/ppp1n1bp/3p2p1/3PpbNn/2P5/P1N5/1P3PPP/R1BQKB1R b KQ - 4 12",
+      "played": "a5",
+      "parent": "a5",
+      "trial": "Nf4"
+    },
+    {
+      "game": "storm-external.jsonl",
+      "rd": 92,
+      "ply": 128,
+      "fen": "8/1R6/P5p1/8/3b1KP1/7k/8/8 b - - 20 64",
+      "played": "Ba1",
+      "parent": "Ba1",
+      "trial": "Kg2"
+    },
+    {
+      "game": "storm-external.jsonl",
+      "rd": 94,
+      "ply": 82,
+      "fen": "3r2k1/2P2p1p/1P4p1/5P2/3r4/6P1/2R3K1/1R6 b - - 0 41",
+      "played": "gxf5",
+      "parent": "gxf5",
+      "trial": "gxf5"
+    },
+    {
+      "game": "pawnnet-external.jsonl",
+      "rd": 151,
+      "ply": 69,
+      "fen": "7r/4b1k1/8/r3p3/2p1ppq1/P1Pb3P/5PP1/R1B1R1K1 w - - 0 35",
+      "played": "hxg4",
+      "parent": "hxg4",
+      "trial": "hxg4"
+    },
+    {
+      "game": "rookrace-external.jsonl",
+      "rd": 193,
+      "ply": 37,
+      "fen": "r4rk1/pp3pp1/2n1p2p/3pP3/P3n3/4PN1P/q2B1PP1/1R1Q1RK1 w - - 2 19",
+      "played": "Rxb7",
+      "parent": "Rxb7",
+      "trial": "Rxb7"
+    },
+    {
+      "game": "lanes-external.jsonl",
+      "rd": 1,
+      "ply": 37,
+      "fen": "r2q1k1r/1p3pb1/p3pn2/3p1p1p/P2P4/1PP3PP/2Q2PB1/RN2R1K1 w - - 1 19",
+      "played": "f3",
+      "parent": "f3",
+      "trial": "Nd2"
+    }
+  ]
+}

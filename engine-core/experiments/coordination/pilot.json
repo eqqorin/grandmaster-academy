@@ -1,0 +1,83 @@
+{
+  "records": 16155,
+  "stream": "cf1bbbf36c5ade7cacbc6de56bc6dc7a5df649be782d12b8c1cda275f1a2d542",
+  "by_replies": {
+    "1": 4990,
+    "2": 2986,
+    "3": 4359,
+    "4": 1909,
+    "5": 1281,
+    "6": 630
+  },
+  "groups": 156,
+  "seed": 46219,
+  "sample": 32,
+  "sample_sha256": "71a20268d5fff0452084168d0d1c81a9af0c8beaa6e8a60ceca1bf863a514a2b",
+  "limits": [
+    500,
+    4000,
+    10000
+  ],
+  "scores": [
+    {
+      "binary": "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+      "key": [
+        3,
+        19,
+        30
+      ],
+      "mate_in_two": [
+        3,
+        19,
+        30
+      ]
+    },
+    {
+      "binary": "cad8547cb86ca0c9c740dec689912d5beb3424899b960080c627fbac985ac1a6",
+      "key": [
+        3,
+        19,
+        30
+      ],
+      "mate_in_two": [
+        3,
+        19,
+        30
+      ]
+    }
+  ],
+  "first_missed_keys": [
+    {
+      "fen": "3k4/8/Kp1P4/5Q2/8/8/8/8 w - - 0 1",
+      "key": "Qb5",
+      "moves": [
+        [
+          "Kxb6",
+          "Qg5+",
+          "Qg5+"
+        ],
+        [
+          "Kxb6",
+          "Qg5+",
+          "Qg5+"
+        ]
+      ]
+    },
+    {
+      "fen": "2k5/7Q/K7/8/8/7p/7P/8 w - - 0 1",
+      "key": "Qe7",
+      "moves": [
+        [
+          "Qxh3+",
+          "Qxh3+",
+          "Qxh3+"
+        ],
+        [
+          "Qxh3+",
+          "Qxh3+",
+          "Qxh3+"
+        ]
+      ]
+    }
+  ]
+}

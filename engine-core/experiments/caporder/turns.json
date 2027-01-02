@@ -1,0 +1,262 @@
+{
+  "caporder-external": {
+    "samples": {
+      "all": [
+        {
+          "moves": 639,
+          "median_nodes": 210048,
+          "median_depth": 9,
+          "median_ms": 241.03
+        },
+        {
+          "moves": 647,
+          "median_nodes": 99394,
+          "median_depth": 16,
+          "median_ms": 253.25
+        }
+      ],
+      "first_fifteen_each": [
+        {
+          "moves": 236,
+          "median_nodes": 188768.0,
+          "median_depth": 9.0,
+          "median_ms": 241.235
+        },
+        {
+          "moves": 237,
+          "median_nodes": 83917,
+          "median_depth": 16,
+          "median_ms": 254.17
+        }
+      ],
+      "twelve_or_fewer": [
+        {
+          "moves": 146,
+          "median_nodes": 255648.0,
+          "median_depth": 9.0,
+          "median_ms": 240.39499999999998
+        },
+        {
+          "moves": 149,
+          "median_nodes": 136665,
+          "median_depth": 22,
+          "median_ms": 252.07
+        }
+      ]
+    },
+    "sparse_games": [
+      [
+        40,
+        "white"
+      ],
+      [
+        41,
+        "white"
+      ],
+      [
+        43,
+        "black"
+      ],
+      [
+        44,
+        "white"
+      ],
+      [
+        44,
+        "black"
+      ],
+      [
+        45,
+        "black"
+      ],
+      [
+        45,
+        "white"
+      ],
+      [
+        46,
+        "white"
+      ],
+      [
+        46,
+        "black"
+      ],
+      [
+        47,
+        "black"
+      ],
+      [
+        47,
+        "white"
+      ]
+    ],
+    "incomplete": [],
+    "external_wins": []
+  },
+  "caporder-parent": {
+    "samples": {
+      "all": [
+        {
+          "moves": 2071,
+          "median_nodes": 24000,
+          "median_depth": 7,
+          "median_ms": 46.11
+        },
+        {
+          "moves": 2074,
+          "median_nodes": 24000.0,
+          "median_depth": 7.0,
+          "median_ms": 45.785
+        }
+      ],
+      "first_fifteen_each": [
+        {
+          "moves": 480,
+          "median_nodes": 24000.0,
+          "median_depth": 7.0,
+          "median_ms": 60.465
+        },
+        {
+          "moves": 480,
+          "median_nodes": 24000.0,
+          "median_depth": 7.0,
+          "median_ms": 59.205
+        }
+      ],
+      "twelve_or_fewer": [
+        {
+          "moves": 1056,
+          "median_nodes": 24000.0,
+          "median_depth": 7.0,
+          "median_ms": 37.86
+        },
+        {
+          "moves": 1059,
+          "median_nodes": 24000,
+          "median_depth": 7,
+          "median_ms": 37.42
+        }
+      ]
+    },
+    "sparse_games": [
+      [
+        48,
+        "white"
+      ],
+      [
+        48,
+        "black"
+      ],
+      [
+        49,
+        "black"
+      ],
+      [
+        49,
+        "white"
+      ],
+      [
+        50,
+        "white"
+      ],
+      [
+        50,
+        "black"
+      ],
+      [
+        51,
+        "black"
+      ],
+      [
+        51,
+        "white"
+      ],
+      [
+        52,
+        "white"
+      ],
+      [
+        52,
+        "black"
+      ],
+      [
+        53,
+        "white"
+      ],
+      [
+        54,
+        "white"
+      ],
+      [
+        54,
+        "black"
+      ],
+      [
+        55,
+        "black"
+      ],
+      [
+        56,
+        "white"
+      ],
+      [
+        56,
+        "black"
+      ],
+      [
+        57,
+        "black"
+      ],
+      [
+        57,
+        "white"
+      ],
+      [
+        58,
+        "white"
+      ],
+      [
+        59,
+        "black"
+      ],
+      [
+        59,
+        "white"
+      ],
+      [
+        60,
+        "white"
+      ],
+      [
+        60,
+        "black"
+      ],
+      [
+        61,
+        "black"
+      ],
+      [
+        61,
+        "white"
+      ],
+      [
+        62,
+        "white"
+      ],
+      [
+        62,
+        "black"
+      ],
+      [
+        63,
+        "black"
+      ],
+      [
+        63,
+        "white"
+      ]
+    ],
+    "incomplete": [],
+    "external_wins": []
+  }
+}

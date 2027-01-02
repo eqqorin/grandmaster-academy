@@ -1,0 +1,18 @@
+{
+  "engines": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "ba6c5d220168136937691e673117c41623b50d8ff065e63256e47709b94e00c6",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "wasm": "98f0092a02062b252e0840f3e23e1ca3398fc45fc353dd027d7a875b9079f2c1",
+  "rust": "1.101.0",
+  "wasm_bindgen": "0.2.100",
+  "positions": 1279,
+  "nodes": 10000,
+  "perft_depth": 4,
+  "ci": "https://github.com/eqqorin/grandmaster-academy/actions/runs/53041495037",
+  "tests": {
+    "control": 61,
+    "trial": 63
+  }
+}

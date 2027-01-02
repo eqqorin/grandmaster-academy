@@ -1,0 +1,128 @@
+{
+  "cohort": {
+    "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "nodes": 3200,
+    "seed": 62471,
+    "branches": 7,
+    "sha256": "81d2c5ffad97cde1eeef7f84817df2efad0d332376739f3f0894c9160b0e8258",
+    "previous_sha256": "f94af686726c178ed24ff865797a2e279cb3fd8551fed2ddf7a32b24f82ca198",
+    "preserved_positions": 69546,
+    "added_positions": 54325,
+    "positions": 123871,
+    "partitions": {
+      "test": 11888,
+      "valid": 11850,
+      "train": 100133
+    },
+    "groups": {
+      "test": 20,
+      "valid": 20,
+      "train": 160
+    },
+    "new_groups": {
+      "train": 40,
+      "test": 4,
+      "valid": 4
+    }
+  },
+  "options": {
+    "epochs": 24,
+    "threads": 1,
+    "learning_rate": 0.0005,
+    "seed": 773,
+    "optimizer": "AdamW",
+    "weight_decay": 0.03,
+    "batch": 512,
+    "training_gain": 0.5,
+    "search_gain": 0.5
+  },
+  "models": {
+    "mono": {
+      "sha256": "0b88e619db962d9d11b394ef50822c1213f89fe77c24a646fbe5bfa6280002c3",
+      "bytes": 49292,
+      "epoch": 21,
+      "validation_mse": [
+        0.0262439,
+        0.0261595,
+        0.0261648,
+        0.026024,
+        0.0258858,
+        0.0260665,
+        0.0257589,
+        0.025609,
+        0.0256035,
+        0.0256138,
+        0.0256316,
+        0.0254594,
+        0.0255507,
+        0.0254618,
+        0.0253663,
+        0.0254696,
+        0.0254379,
+        0.0253846,
+        0.025436,
+        0.025216,
+        0.0251265,
+        0.0251941,
+        0.025191,
+        0.0252059
+      ],
+      "validation": {
+        "mae_cp": 157.043,
+        "expected_score_mse": 0.0251265
+      },
+      "test": {
+        "mae_cp": 158.834,
+        "expected_score_mse": 0.024439
+      },
+      "parity": 123871,
+      "native_sha256": "ea12f4cec8670304f7e8dec6d738abf555cf62252cec153c148d58c675b166ff"
+    },
+    "dual": {
+      "sha256": "2498faa9c1d4c23eea7a5d3b9e8ddf045d687cf8bc479fadb3d5e4e8111d50cb",
+      "bytes": 49356,
+      "epoch": 24,
+      "validation_mse": [
+        0.0261274,
+        0.0260315,
+        0.0259226,
+        0.0258772,
+        0.0255327,
+        0.0255211,
+        0.0254864,
+        0.0250093,
+        0.0251639,
+        0.0248823,
+        0.0249925,
+        0.0250756,
+        0.0250212,
+        0.0250584,
+        0.0249537,
+        0.0250823,
+        0.0250024,
+        0.0248576,
+        0.0248568,
+        0.0249865,
+        0.0248469,
+        0.0249907,
+        0.0248528,
+        0.0247687
+      ],
+      "validation": {
+        "mae_cp": 155.214,
+        "expected_score_mse": 0.0247687
+      },
+      "test": {
+        "mae_cp": 156.861,
+        "expected_score_mse": 0.0239624
+      },
+      "parity": 123871,
+      "native_sha256": "5d22e661f98ab7078d7228df2a49f86950a462fe3510f065d0637efcd1f22140"
+    }
+  },
+  "classical_test": {
+    "mae_cp": 169.257,
+    "expected_score_mse": 0.0263651
+  },
+  "prior_model_sha256": "4b8fe85993064e78b9b69dc894c1e57ac7faec872d3c71b98fc531a6a42fddba"
+}

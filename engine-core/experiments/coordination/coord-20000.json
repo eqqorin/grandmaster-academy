@@ -1,0 +1,87 @@
+{
+  "nodes": 20000,
+  "checks": 1279,
+  "scores": [
+    1163,
+    1165
+  ],
+  "changes": [
+    {
+      "id": "00Gz6",
+      "fen": "r7/p4kp1/1p4p1/2qNn3/Q7/4PP2/PP3K2/6R1 w - - 1 26",
+      "answer": "Qf4+",
+      "chosen": [
+        "Rd1",
+        "Qf4+"
+      ]
+    },
+    {
+      "id": "00UQj",
+      "fen": "6r1/pp1qbpk1/8/2pPp1r1/2P1Pp2/P1N2QpR/3B2K1/R7 b - - 1 31",
+      "answer": "Qxh3+",
+      "chosen": [
+        "Rh8",
+        "Qxh3+"
+      ]
+    },
+    {
+      "id": "00XTV",
+      "fen": "8/2k4p/p2p2p1/2pP1p2/2P4P/3K4/P3RPP1/4r3 b - - 1 28",
+      "answer": "Rxe2",
+      "chosen": [
+        "Rd1+",
+        "Rxe2"
+      ]
+    },
+    {
+      "id": "00aG8",
+      "fen": "1r3k2/p4ppp/2r5/5N2/P2P4/8/2P2PPP/3Q2K1 b - - 4 23",
+      "answer": "Rcb6",
+      "chosen": [
+        "Rcb6",
+        "Rb2"
+      ]
+    },
+    {
+      "id": "017Ou",
+      "fen": "r3k1r1/pp3pP1/2p1p3/6Bb/4P2P/3Q4/PpP2qB1/1K2R3 w q - 0 24",
+      "answer": "Qd6",
+      "chosen": [
+        "Qf1",
+        "Qd6"
+      ]
+    },
+    {
+      "id": "027cG",
+      "fen": "7r/5p2/3kp1p1/K2pR1P1/3P1P1r/2P5/1P3R2/8 b - - 0 50",
+      "answer": "Rh1",
+      "chosen": [
+        "Rh1",
+        "Rh2"
+      ]
+    },
+    {
+      "id": "0C79A",
+      "fen": "4k3/1R4p1/6Pp/3pK2P/3Pp3/5p2/5r2/8 w - - 2 47",
+      "answer": "Kd6",
+      "chosen": [
+        "Rxg7",
+        "Kd6"
+      ]
+    },
+    {
+      "id": "0VkoT",
+      "fen": "r3r1k1/p5pp/1q1b1p2/3ppQ2/7B/1N1p3R/Pn3PPP/R5K1 w - - 0 23",
+      "answer": "Bxf6",
+      "chosen": [
+        "Bxf6",
+        "Rg3"
+      ]
+    }
+  ],
+  "engines": [
+    "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+    "cad8547cb86ca0c9c740dec689912d5beb3424899b960080c627fbac985ac1a6"
+  ],
+  "puzzles": "698da4ff1ae935671727920d42b2b020417ea0b26262be944ad396b5bfbca44b"
+}

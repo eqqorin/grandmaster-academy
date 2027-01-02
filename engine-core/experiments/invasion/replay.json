@@ -1,0 +1,24 @@
+{
+  "invasion-external": {
+    "pgn": "9ab87daa6120f68199caa59e33c0a0e1e54d0c9bc70118a903b0aacd3d9adf0d",
+    "games": 24,
+    "plies": 2302,
+    "totals": [
+      24,
+      0,
+      0
+    ],
+    "referenceWinsByCrownforge": []
+  },
+  "invasion-parent": {
+    "pgn": "f3206ca8010e210b00e231f0cbc1240a0ace5afd4c73417306db5edea654bbe1",
+    "games": 40,
+    "plies": 6070,
+    "totals": [
+      13,
+      15,
+      12
+    ],
+    "referenceWinsByCrownforge": []
+  }
+}

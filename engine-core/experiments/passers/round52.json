@@ -1,0 +1,388 @@
+{
+  "pgn": "42d2b66e9d2d07c645c22bc1b378f35652c60e200f2799846d45ec3e281c3414",
+  "hashes": [
+    "4ed259452b55288432799ee854fbba0f6cc66af44b875fb1e52fccb955cab4a8",
+    "5869d18cd8f2dae6dc408d7ad17abbdf5249bf49e6ab977fc13b431faeb9b6f5",
+    "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd"
+  ],
+  "nodes": 320000,
+  "rows": [
+    {
+      "ply": 40,
+      "fen": "rqr3k1/1p2bppp/2b1p3/p3P3/1P1Bp3/P3P3/2Q1BPPP/2RR2K1 w - - 0 21",
+      "white_cp": [
+        44,
+        50,
+        5
+      ],
+      "results": [
+        {
+          "move": "b4b5",
+          "cp": 44,
+          "depth": 13,
+          "used": 320000
+        },
+        {
+          "move": "b4b5",
+          "cp": 50,
+          "depth": 13,
+          "used": 320000
+        },
+        {
+          "move": "c2d2",
+          "cp": 5,
+          "depth": 21,
+          "used": 320251
+        }
+      ]
+    },
+    {
+      "ply": 41,
+      "fen": "rqr3k1/1p2bppp/2b1p3/pP2P3/3Bp3/P3P3/2Q1BPPP/2RR2K1 b - - 0 21",
+      "white_cp": [
+        48,
+        47,
+        -256
+      ],
+      "results": [
+        {
+          "move": "c6d5",
+          "cp": -48,
+          "depth": 14,
+          "used": 320000
+        },
+        {
+          "move": "c6d5",
+          "cp": -47,
+          "depth": 13,
+          "used": 320000
+        },
+        {
+          "move": "e7a3",
+          "cp": 256,
+          "depth": 18,
+          "used": 320189
+        }
+      ]
+    },
+    {
+      "ply": 49,
+      "fen": "rq4k1/1p3ppp/4p3/p3P3/3Bp3/4P3/4BPPP/2Q3K1 b - - 0 25",
+      "white_cp": [
+        -16,
+        -29,
+        -234
+      ],
+      "results": [
+        {
+          "move": "a5a4",
+          "cp": 16,
+          "depth": 11,
+          "used": 320000
+        },
+        {
+          "move": "a5a4",
+          "cp": 29,
+          "depth": 11,
+          "used": 320000
+        },
+        {
+          "move": "a5a4",
+          "cp": 234,
+          "depth": 19,
+          "used": 320211
+        }
+      ]
+    },
+    {
+      "ply": 50,
+      "fen": "rq4k1/1p3ppp/4p3/4P3/p2Bp3/4P3/4BPPP/2Q3K1 w - - 0 26",
+      "white_cp": [
+        -9,
+        -16,
+        -292
+      ],
+      "results": [
+        {
+          "move": "c1a3",
+          "cp": -9,
+          "depth": 12,
+          "used": 320000
+        },
+        {
+          "move": "c1a3",
+          "cp": -16,
+          "depth": 10,
+          "used": 320000
+        },
+        {
+          "move": "c1a3",
+          "cp": -292,
+          "depth": 19,
+          "used": 320005
+        }
+      ]
+    },
+    {
+      "ply": 52,
+      "fen": "rq4k1/5ppp/4p3/1p2P3/p2Bp3/Q3P3/4BPPP/6K1 w - - 0 27",
+      "white_cp": [
+        -15,
+        -22,
+        -349
+      ],
+      "results": [
+        {
+          "move": "d4c3",
+          "cp": -15,
+          "depth": 12,
+          "used": 320000
+        },
+        {
+          "move": "d4c3",
+          "cp": -22,
+          "depth": 11,
+          "used": 320000
+        },
+        {
+          "move": "d4c3",
+          "cp": -349,
+          "depth": 16,
+          "used": 320158
+        }
+      ]
+    },
+    {
+      "ply": 54,
+      "fen": "r5k1/2q2ppp/4p3/1p2P3/p3p3/Q1B1P3/4BPPP/6K1 w - - 2 28",
+      "white_cp": [
+        -2,
+        37,
+        -307
+      ],
+      "results": [
+        {
+          "move": "e2b5",
+          "cp": -2,
+          "depth": 12,
+          "used": 320000
+        },
+        {
+          "move": "e2b5",
+          "cp": 37,
+          "depth": 12,
+          "used": 320000
+        },
+        {
+          "move": "c3d4",
+          "cp": -307,
+          "depth": 16,
+          "used": 320170
+        }
+      ]
+    },
+    {
+      "ply": 56,
+      "fen": "rq4k1/5ppp/4p3/1B2P3/p3p3/Q1B1P3/5PPP/6K1 w - - 1 29",
+      "white_cp": [
+        -8,
+        -8,
+        -354
+      ],
+      "results": [
+        {
+          "move": "b5c4",
+          "cp": -8,
+          "depth": 12,
+          "used": 320000
+        },
+        {
+          "move": "b5c4",
+          "cp": -8,
+          "depth": 12,
+          "used": 320000
+        },
+        {
+          "move": "b5f1",
+          "cp": -354,
+          "depth": 16,
+          "used": 320232
+        }
+      ]
+    },
+    {
+      "ply": 58,
+      "fen": "r5k1/1q3ppp/4p3/1B2P3/pQ2p3/2B1P3/5PPP/6K1 w - - 3 30",
+      "white_cp": [
+        -163,
+        -163,
+        -468
+      ],
+      "results": [
+        {
+          "move": "b5c4",
+          "cp": -163,
+          "depth": 13,
+          "used": 320000
+        },
+        {
+          "move": "b5c4",
+          "cp": -163,
+          "depth": 13,
+          "used": 320000
+        },
+        {
+          "move": "b5c4",
+          "cp": -468,
+          "depth": 17,
+          "used": 320126
+        }
+      ]
+    },
+    {
+      "ply": 60,
+      "fen": "r5k1/5ppp/4p3/4P3/pqB1p3/2B1P3/5PPP/6K1 w - - 0 31",
+      "white_cp": [
+        -199,
+        -199,
+        -409
+      ],
+      "results": [
+        {
+          "move": "c3b4",
+          "cp": -199,
+          "depth": 14,
+          "used": 320000
+        },
+        {
+          "move": "c3b4",
+          "cp": -199,
+          "depth": 14,
+          "used": 320000
+        },
+        {
+          "move": "c3b4",
+          "cp": -409,
+          "depth": 19,
+          "used": 320282
+        }
+      ]
+    },
+    {
+      "ply": 62,
+      "fen": "1r4k1/5ppp/4p3/4P3/pBB1p3/4P3/5PPP/6K1 w - - 1 32",
+      "white_cp": [
+        -254,
+        -254,
+        -392
+      ],
+      "results": [
+        {
+          "move": "b4a3",
+          "cp": -254,
+          "depth": 14,
+          "used": 320000
+        },
+        {
+          "move": "b4a3",
+          "cp": -254,
+          "depth": 14,
+          "used": 320000
+        },
+        {
+          "move": "b4d6",
+          "cp": -392,
+          "depth": 18,
+          "used": 320228
+        }
+      ]
+    },
+    {
+      "ply": 64,
+      "fen": "6k1/4Bppp/4p3/4P3/p1B1p3/4P3/5PPP/1r4K1 w - - 3 33",
+      "white_cp": [
+        -257,
+        -257,
+        -491
+      ],
+      "results": [
+        {
+          "move": "c4f1",
+          "cp": -257,
+          "depth": 14,
+          "used": 320000
+        },
+        {
+          "move": "c4f1",
+          "cp": -257,
+          "depth": 14,
+          "used": 320000
+        },
+        {
+          "move": "c4f1",
+          "cp": -491,
+          "depth": 16,
+          "used": 320250
+        }
+      ]
+    },
+    {
+      "ply": 66,
+      "fen": "6k1/4Bppp/4p3/4P3/p3p3/1r2P3/5PPP/5BK1 w - - 5 34",
+      "white_cp": [
+        -258,
+        -242,
+        -484
+      ],
+      "results": [
+        {
+          "move": "f1c4",
+          "cp": -258,
+          "depth": 13,
+          "used": 320000
+        },
+        {
+          "move": "f1c4",
+          "cp": -242,
+          "depth": 13,
+          "used": 320000
+        },
+        {
+          "move": "e7c5",
+          "cp": -484,
+          "depth": 19,
+          "used": 320198
+        }
+      ]
+    },
+    {
+      "ply": 68,
+      "fen": "6k1/4Bppp/4p3/4P3/4p2P/pr2P3/5PP1/5BK1 w - - 0 35",
+      "white_cp": [
+        -255,
+        -255,
+        -471
+      ],
+      "results": [
+        {
+          "move": "e7c5",
+          "cp": -255,
+          "depth": 15,
+          "used": 320000
+        },
+        {
+          "move": "e7c5",
+          "cp": -255,
+          "depth": 15,
+          "used": 320000
+        },
+        {
+          "move": "e7c5",
+          "cp": -471,
+          "depth": 17,
+          "used": 320204
+        }
+      ]
+    }
+  ]
+}

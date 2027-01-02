@@ -1,0 +1,72 @@
+{
+  "diverged": 4,
+  "identical": 8,
+  "free_agreement": [
+    2,
+    1
+  ],
+  "improved_both_30cp": 0,
+  "worsened_both_30cp": 0,
+  "forced": [
+    {
+      "nodes": 60000,
+      "positive": 0,
+      "negative": 2,
+      "tied": 2,
+      "median": -0.5
+    },
+    {
+      "nodes": 240000,
+      "positive": 1,
+      "negative": 1,
+      "tied": 2,
+      "median": 0.0
+    }
+  ],
+  "changes": [
+    {
+      "offset": 30,
+      "ply": 151,
+      "pieces": 4,
+      "trial": "Qh2",
+      "parent": "Rb2",
+      "delta_cp": [
+        0,
+        0
+      ]
+    },
+    {
+      "offset": 33,
+      "ply": 154,
+      "pieces": 4,
+      "trial": "Be6",
+      "parent": "Bf3+",
+      "delta_cp": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "offset": 36,
+      "ply": 86,
+      "pieces": 12,
+      "trial": "h6",
+      "parent": "h5",
+      "delta_cp": [
+        -3,
+        25
+      ]
+    },
+    {
+      "offset": 38,
+      "ply": 145,
+      "pieces": 4,
+      "trial": "Rg7",
+      "parent": "Qg5",
+      "delta_cp": [
+        0,
+        0
+      ]
+    }
+  ]
+}

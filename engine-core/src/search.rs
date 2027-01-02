@@ -11,7 +11,12 @@ use std::sync::{
     LazyLock,
 };
 
+#[cfg(feature = "correction-history")]
+mod correction;
 mod emergency;
+mod forks;
+#[cfg(feature = "trend-pruning")]
+mod trend;
 
 pub const ENGINE_ID: &str = env!("GMA_ENGINE_ID");
 const NULL_REDUCTION: u8 = 3;
@@ -86,6 +91,11 @@ struct Frame {
     pv: Vec<Move>,
     killers: [u16; 2],
     quiets: Vec<u16>,
+    #[cfg(feature = "trend-pruning")]
+    snapshot: trend::Snapshot,
+    // A null move has no reply context. A promotion changes the piece type.
+    #[cfg(feature = "reply-ordering")]
+    previous: Option<usize>,
 }
 
 #[derive(Default)]
@@ -93,6 +103,8 @@ pub(crate) struct WorkerConfig<'a> {
     pub id: u8,
     pub shared: bool,
     pub wdl: &'a str,
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    session: Option<&'a mut UciSession>,
 }
 
 // The adapter supplies a small, per-request snapshot. A worker never
@@ -143,21 +155,32 @@ impl WdlCache {
 }
 
 struct Search<'a> {
+    #[cfg(feature = "fork-frontier")]
+    probing_fork: bool,
     stop: Option<&'a AtomicBool>,
     extensions: u8,
     // A hypothetical pass is a barrier for legal game history.
     null_floor: Option<usize>,
     nnue: crate::nnue::Stack<'a>,
     evaluator: Evaluator,
+    #[cfg(feature = "correction-history")]
+    corrections: correction::Correction,
     // Keep solved scores local to roots with one or two pawns against a king.
     pawn_ending: bool,
     major_ending: bool,
     table: Table,
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    prior: Option<Table>,
     thread_id: u8,
     reserved: u32,
     wdl: WdlCache,
     frames: Vec<Frame>,
     history: Box<[[i32; 4096]; 2]>,
+    #[cfg(feature = "reply-ordering")]
+    replies: [[u16; 6 * 64]; 2],
+    // Hints from the last completed iteration, qualified by position and ply.
+    #[cfg(feature = "reply-ordering")]
+    line: Vec<(u64, u16)>,
     path: Vec<u64>,
     repetitions: u64,
     nodes: u64,
@@ -188,6 +211,12 @@ pub(crate) fn victim(b: &Board, mv: Move) -> Option<usize> {
 }
 
 pub(crate) const VALUE: [i32; 6] = [100, 320, 330, 500, 900, 20_000];
+
+#[cfg(feature = "reply-ordering")]
+fn reply_context(mv: Move) -> usize {
+    let piece = if mv.promote == 0 { mv.kind } else { mv.promote };
+    piece * 64 + mv.to
+}
 
 fn promotion_gain(mv: Move) -> i32 {
     VALUE[mv.promote] - VALUE[P] // No promotion is encoded as 0, like P.
@@ -369,21 +398,33 @@ impl<'a> Search<'a> {
             limit,
             nodes: 0,
             repetitions: 0,
+            #[cfg(feature = "fork-frontier")]
+            probing_fork: false,
             nnue: Default::default(),
             evaluator: Evaluator::default(),
+            #[cfg(feature = "correction-history")]
+            corrections: Default::default(),
             pawn_ending: false,
             major_ending: false,
             table,
+            #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+            prior: None,
             thread_id: 0,
             reserved: 0,
             wdl: WdlCache::default(),
             frames: (0..=MAX_PLY).map(|_| Frame::default()).collect(),
             history: Box::new([[0; 4096]; 2]),
+            #[cfg(feature = "reply-ordering")]
+            replies: [[0; 6 * 64]; 2],
+            #[cfg(feature = "reply-ordering")]
+            line: Vec::with_capacity(MAX_PLY),
         }
     }
 
     fn init_evaluation(&mut self, b: &Board) {
         self.pawn_ending = crate::kpk::evaluate(b).is_some();
+        #[cfg(gma_residual)]
+        self.nnue.init_correction(b, MAX_PLY);
         // A previously repeated position can change the outcome. Leave those
         // requests with the normal history-aware search.
         self.major_ending = self.path.is_empty() && crate::major::supported(b);
@@ -395,6 +436,12 @@ impl<'a> Search<'a> {
         let net = crate::nnue::embedded();
         if cfg!(gma_starter_net) {
             if let Some(model) = net {
+                // Captures can only reduce the piece count. A sparse root
+                // will never enter the hybrid evaluation during this search.
+                #[cfg(feature = "hybrid-eval")]
+                if (b.occ[0] | b.occ[1]).count_ones() >= 10 {
+                    self.nnue = crate::nnue::Stack::new(net, b, MAX_PLY);
+                }
                 // Seed quiet ordering once, without injecting the starter
                 // model's noisy material estimates into leaf scores.
                 model.quiet_scores(b, |mv, score| {
@@ -412,9 +459,29 @@ impl<'a> Search<'a> {
                 return score;
             }
         }
+        // Cap the starter model's contribution at 30 cp. Keep exact
+        // endings and large material advantages outside this experiment.
+        #[cfg(feature = "hybrid-eval")]
+        if cfg!(gma_starter_net) {
+            let base = drive_to_edge(b).unwrap_or_else(|| self.evaluator.evaluate(b));
+            if (b.occ[0] | b.occ[1]).count_ones() >= 10 && base.abs() <= 500 {
+                let net = self.nnue.score(b).unwrap_or(base);
+                return base + (net - base).clamp(-240, 240) / 8;
+            }
+            return base;
+        }
         drive_to_edge(b)
             .or_else(|| self.nnue.score(b))
-            .unwrap_or_else(|| self.evaluator.evaluate(b))
+            .unwrap_or_else(|| {
+                let base = self.evaluator.search_score(b);
+                #[cfg(gma_residual)]
+                if base.abs() <= 700 {
+                    // Half gain selected on disjoint validation openings.
+                    // The raw correction is bounded at 112 cp before scaling.
+                    return base + self.nnue.correction(b) / 2;
+                }
+                base
+            })
     }
 
     // Evaluate every legal root with a full search window. A PVS fail-low
@@ -429,6 +496,10 @@ impl<'a> Search<'a> {
         let result = (|| {
             for mv in moves {
                 let undo = self.nnue.make_move(b, mv);
+                #[cfg(feature = "reply-ordering")]
+                {
+                    self.frames[1].previous = Some(reply_context(mv));
+                }
                 let child = self.negamax(b, depth - 1 + extra, 1, -INF, INF);
                 self.nnue.unmake_move(b, undo);
                 let score = -child?;
@@ -473,6 +544,8 @@ impl<'a> Search<'a> {
     fn order(&mut self, b: &Board, ply: usize, hash_move: u16, captures_only: bool) {
         let frame = &mut self.frames[ply];
         frame.moves.clear();
+        #[cfg(feature = "reply-ordering")]
+        let counter = frame.previous.map_or(0, |i| self.replies[b.side][i]);
         b.generate(captures_only, |mv| {
             let captured = victim(b, mv);
             let quiet = captured.is_none() && mv.promote == 0;
@@ -496,12 +569,18 @@ impl<'a> Search<'a> {
                 band + exchange * 32 + (v * 8 + K - mv.kind) as i32
             } else if mv.promote != 0 {
                 400_000 + mv.promote as i32
+            } else if cfg!(feature = "fork-ordering") && forks::checking_fork(b, mv) {
+                350_000
             } else if frame.killers[0] == code {
                 300_000
             } else if frame.killers[1] == code {
                 200_000
             } else {
-                self.history[b.side][code as usize]
+                #[cfg(feature = "reply-ordering")]
+                let bonus = if code == counter { 8000 } else { 0 };
+                #[cfg(not(feature = "reply-ordering"))]
+                let bonus = 0;
+                self.history[b.side][code as usize] + bonus
             };
             frame.moves.push(Candidate {
                 mv,
@@ -515,6 +594,10 @@ impl<'a> Search<'a> {
 
     fn cutoff(&mut self, side: usize, ply: usize, mv: Move, depth: u8) {
         let code = mv.code();
+        #[cfg(feature = "reply-ordering")]
+        if let Some(previous) = self.frames[ply].previous {
+            self.replies[side][previous] = code;
+        }
         let killers = &mut self.frames[ply].killers;
         if killers[0] != code {
             *killers = [code, killers[0]];
@@ -667,32 +750,106 @@ impl<'a> Search<'a> {
                 }
             }
         }
+        // Earlier roots may have different repetition histories. Borrow
+        // only the proposed move, never the score, depth or bound.
+        #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+        if hash_move == 0 {
+            if let Some(entry) = self.prior.as_ref().and_then(|t| t.probe(b.key)) {
+                hash_move = entry.best_move;
+            }
+        }
+        #[cfg(feature = "reply-ordering")]
+        if pv_node {
+            if let Some(&(key, hint)) = self.line.get(ply) {
+                if key == b.key {
+                    hash_move = hint;
+                }
+            }
+        }
         let selective = !pv_node
             && !check
             && beta.abs() < MATE_BOUND
             && b.has_non_pawn_material()
             && b.half < 90;
         let estimate = selective.then(|| self.evaluate(b));
+        #[cfg(feature = "correction-history")]
+        let raw = estimate;
+        #[cfg(feature = "correction-history")]
+        let estimate = raw.map(|cp| self.corrections.estimate(b, cp));
+        #[cfg(feature = "trend-pruning")]
+        let progress = {
+            let current = trend::Snapshot::new(b, estimate);
+            self.frames[ply].snapshot = current;
+            if ply >= 2 && self.null_floor.is_none() {
+                current.trend(self.frames[ply - 2].snapshot)
+            } else {
+                0
+            }
+        };
         // Reverse futility at the frontier. Preserve stalemate and avoid
         // pruning check evasions, mate windows or pawn zugzwangs.
-        if depth <= 3
-            && estimate.is_some_and(|v| v >= beta + 90 * i32::from(depth))
+        let rich = (b.occ[0] | b.occ[1]).count_ones() >= 12;
+        // Only consider a shallow fail-low in an ordinary non-PV scout.
+        // A tactical recovery in quiescence must still get the full search.
+        #[cfg(feature = "razoring")]
+        if depth <= 2
+            // A prior check extension or recent pawn move or capture can
+            // signal a forcing sequence with an essential quiet follow-up.
+            && self.extensions == 0
+            && b.half > 0
+            && rich
+            && ply > 0
+            && self.null_floor.is_none()
+            && alpha.abs() < 2_000
+            && b.ep.is_none()
+            && b.pieces[0][P] & (0xffffu64 << 40) == 0
+            && b.pieces[1][P] & (0xffffu64 << 8) == 0
+            && estimate.is_some_and(|cp| cp + 165 + 85 * i32::from(depth).pow(2) < alpha)
+        {
+            let quiet = self.qsearch(b, ply, alpha, beta)?;
+            if quiet <= alpha && quiet.abs() < MATE_BOUND {
+                return Some(quiet);
+            }
+            self.frames[ply].pv.clear();
+        }
+        let (frontier, margin) = if cfg!(feature = "adaptive-pruning") && rich {
+            (4, 88)
+        } else {
+            (3, 90)
+        };
+        if depth <= frontier
+            && estimate.is_some_and(|v| v >= beta + margin * i32::from(depth))
             && (b.free_push() || first_legal(b).is_some())
         {
             return Some(beta);
         }
         // Never pass in check, in a PV, in pawn endings, near mate,
         // in stalemate or inside another hypothetical pass.
+        #[cfg(feature = "trend-pruning")]
+        let pass = estimate.and_then(|v| trend::null_reduction(b, depth, v - beta, progress));
+        #[cfg(not(feature = "trend-pruning"))]
+        let pass = estimate.map(|v| {
+            NULL_REDUCTION
+                + u8::from(
+                    cfg!(feature = "adaptive-pruning") && depth >= 6 && rich && v - beta >= 180,
+                )
+        });
         if depth > NULL_REDUCTION
+            && pass.is_some()
             && self.null_floor.is_none()
             && estimate.is_some_and(|v| v >= beta)
             && (b.free_push() || first_legal(b).is_some())
         {
+            let reduction = pass.unwrap_or(NULL_REDUCTION);
             self.null_floor = Some(self.path.len());
+            #[cfg(feature = "reply-ordering")]
+            {
+                self.frames[ply + 1].previous = None;
+            }
             self.nnue.push();
             let probe = self.negamax(
                 &mut b.null_child(),
-                depth - 1 - NULL_REDUCTION,
+                depth - 1 - reduction,
                 ply + 1,
                 -beta,
                 1 - beta,
@@ -703,11 +860,30 @@ impl<'a> Search<'a> {
                 return Some(beta);
             }
         }
+        #[cfg(feature = "probcut")]
+        if depth >= 5
+            && rich
+            && ply > 0
+            && self.null_floor.is_none()
+            && beta.abs() < 2_000
+            && b.ep.is_none()
+            && estimate.is_some_and(|cp| cp >= beta - 220 && cp < beta)
+            && self.capture_probe(b, depth, ply, beta + 180)?
+        {
+            return Some(beta);
+        }
         let original_alpha = alpha;
         let previous_repetitions = self.repetitions;
+        let protected_priority = if cfg!(feature = "adaptive-pruning") {
+            6000
+        } else {
+            200_000
+        };
         self.order(b, ply, hash_move, false);
         let mut best = -INF;
         let mut best_move = 0;
+        #[cfg(feature = "correction-history")]
+        let mut best_quiet = false;
         self.frames[ply].quiets.clear();
         let mut legal = 0usize;
         let mut quiet_checks = None;
@@ -724,7 +900,7 @@ impl<'a> Search<'a> {
                 && depth <= 3
                 && best > -MATE_BOUND
                 && candidate.quiet
-                && candidate.priority < 200_000
+                && candidate.priority < protected_priority
                 && !advanced
                 && (self.frames[ply].quiets.len() >= 3 + usize::from(depth).pow(2)
                     || estimate.is_some_and(|v| v + 140 * i32::from(depth) < alpha));
@@ -744,6 +920,10 @@ impl<'a> Search<'a> {
             }
             legal += 1;
             let next = depth - 1;
+            #[cfg(feature = "reply-ordering")]
+            {
+                self.frames[ply + 1].previous = Some(reply_context(mv));
+            }
             // Keep all retries inside the closure so cancellation always
             // restores the real board before propagating to the caller.
             let result = (|| {
@@ -762,7 +942,24 @@ impl<'a> Search<'a> {
                     && !self.frames[ply].killers.contains(&mv.code())
                     && !b.in_check()
                 {
-                    REDUCTIONS[depth as usize][legal.min(255)]
+                    let normal = REDUCTIONS[depth as usize][legal.min(255)];
+                    #[cfg(feature = "trend-pruning")]
+                    let normal = if !pv_node && self.null_floor.is_none() {
+                        trend::reduction(normal, depth, legal, candidate.priority, progress)
+                    } else {
+                        normal
+                    };
+                    // Keep promising replies deep. Reduce late, consistently
+                    // unsuccessful quiet moves only outside the principal line.
+                    if !cfg!(feature = "adaptive-pruning") {
+                        normal
+                    } else if candidate.priority >= 3500 {
+                        normal.saturating_sub(1)
+                    } else if !pv_node && depth >= 4 && candidate.priority < -1000 {
+                        (normal + 1).min(depth - 2)
+                    } else {
+                        normal
+                    }
                 } else {
                     0
                 };
@@ -781,6 +978,10 @@ impl<'a> Search<'a> {
             if score > best {
                 best = score;
                 best_move = mv.code();
+                #[cfg(feature = "correction-history")]
+                {
+                    best_quiet = candidate.quiet;
+                }
                 self.set_pv(ply, mv);
             }
             alpha = alpha.max(score);
@@ -799,22 +1000,78 @@ impl<'a> Search<'a> {
         }
         // Don't store a bound derived from a draw on this particular path.
         if self.null_floor.is_none() && previous_repetitions == self.repetitions {
+            let flag = if best <= original_alpha {
+                Flag::Alpha
+            } else if best >= beta {
+                Flag::Beta
+            } else {
+                Flag::Exact
+            };
+            #[cfg(feature = "correction-history")]
+            if best_quiet {
+                if let Some(cp) = raw {
+                    self.corrections.learn(b, cp, depth, best, flag);
+                }
+            }
             self.table.store(TTEntry {
                 zobrist_key: b.key,
                 best_move,
                 depth,
                 halfmove: b.half as u8,
                 score: relative_mate(best, ply as i32) as i16,
-                flag: if best <= original_alpha {
-                    Flag::Alpha
-                } else if best >= beta {
-                    Flag::Beta
-                } else {
-                    Flag::Exact
-                },
+                flag,
             });
         }
         Some(best)
+    }
+
+    // ProbCut tests a small number of sound captures at a raised threshold.
+    // Confirm a quiescent fail-high with a reduced search, reporting only a
+    // bound. Restore the position even when either probe is interrupted.
+    #[cfg(feature = "probcut")]
+    fn capture_probe(
+        &mut self,
+        b: &mut Board,
+        depth: u8,
+        ply: usize,
+        threshold: i32,
+    ) -> Option<bool> {
+        debug_assert!(depth >= 5);
+        self.order(b, ply, 0, true);
+        let mut tried = 0;
+        for i in 0..self.frames[ply].moves.len() {
+            let candidate = self.frames[ply].moves[i];
+            let mv = candidate.mv;
+            if candidate.losing || mv.promote != 0 {
+                continue;
+            }
+            let undo = self.nnue.make_move(b, mv);
+            if b.checked(1 - b.side) {
+                self.nnue.unmake_move(b, undo);
+                continue;
+            }
+            #[cfg(feature = "reply-ordering")]
+            {
+                self.frames[ply + 1].previous = Some(reply_context(mv));
+            }
+            let result = (|| {
+                let q = -self.negamax(b, 0, ply + 1, -threshold, 1 - threshold)?;
+                if q < threshold || q.abs() >= MATE_BOUND {
+                    return Some(false);
+                }
+                let v = -self.negamax(b, depth - 4, ply + 1, -threshold, 1 - threshold)?;
+                Some(v >= threshold && v.abs() < MATE_BOUND)
+            })();
+            self.nnue.unmake_move(b, undo);
+            if result? {
+                return Some(true);
+            }
+            tried += 1;
+            if tried >= 3 {
+                break;
+            }
+        }
+        Some(false)
     }
 
     fn qsearch(&mut self, b: &mut Board, ply: usize, mut alpha: i32, beta: i32) -> Option<i32> {
@@ -826,6 +1083,10 @@ impl<'a> Search<'a> {
                 return Some(0);
             }
             best = self.evaluate(b);
+            #[cfg(feature = "correction-history")]
+            {
+                best = self.corrections.estimate(b, best);
+            }
             if best >= beta {
                 return Some(best);
             }
@@ -833,6 +1094,10 @@ impl<'a> Search<'a> {
         }
         // In check all evasions (including quiet interpositions) are mandatory.
         self.order(b, ply, 0, !check);
+        #[cfg(feature = "fork-frontier")]
+        if !check && !self.probing_fork {
+            forks::append(b, &mut self.frames[ply].moves);
+        }
         let risk = b.possible_pins(check);
         let evasions = if check { b.evasion_targets() } else { u64::MAX };
         for i in 0..self.frames[ply].moves.len() {
@@ -850,7 +1115,19 @@ impl<'a> Search<'a> {
                 self.nnue.unmake_move(b, undo);
                 continue;
             }
+            // One optional checking jump per quiescence line. Restore the
+            // flag even on interruption. Check evasions never use this budget.
+            #[cfg(feature = "fork-frontier")]
+            let saved = {
+                let previous = self.probing_fork;
+                self.probing_fork |= !check && candidate.quiet;
+                previous
+            };
             let child = self.negamax(b, 0, ply + 1, -beta, -alpha);
+            #[cfg(feature = "fork-frontier")]
+            {
+                self.probing_fork = saved;
+            }
             self.nnue.unmake_move(b, undo);
             let score = -child?;
             if score > best {
@@ -1039,6 +1316,48 @@ pub fn play(
     )
 }
 
+/// One native UCI game. The optional previous table is a source of
+/// ordering hints only. A new game always starts with an empty session.
+#[cfg(not(target_arch = "wasm32"))]
+#[derive(Default)]
+pub struct UciSession {
+    #[cfg(feature = "uci-hints")]
+    previous: Option<Table>,
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+impl UciSession {
+    pub fn search(
+        &mut self,
+        fen: &str,
+        history: &[&str],
+        depth: u8,
+        ms: u32,
+        nodes: u64,
+        stop: &AtomicBool,
+    ) -> Result<SearchResult, &'static str> {
+        #[cfg(feature = "uci-hints")]
+        {
+            let worker = WorkerConfig {
+                session: Some(self),
+                ..Default::default()
+            };
+            worker_search(
+                fen,
+                history,
+                depth,
+                ms,
+                nodes,
+                Some(stop),
+                PlayOptions::default(),
+                worker,
+            )
+        }
+        #[cfg(not(feature = "uci-hints"))]
+        search_until(fen, history, depth, ms, nodes, stop)
+    }
+}
+
 /// Native UCI can interrupt an in-progress search without blocking stdin.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn search_until(
@@ -1144,6 +1463,12 @@ pub(crate) fn worker_search(
         stop,
         table,
     );
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    let mut session = worker.session;
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    if let Some(memory) = session.as_mut() {
+        state.prior = memory.previous.take();
+    }
     state.thread_id = worker.id;
     state.wdl = WdlCache::parse(worker.wdl);
     state.init_evaluation(&b);
@@ -1186,6 +1511,15 @@ pub(crate) fn worker_search(
             };
             completed = depth;
             score = value;
+            #[cfg(feature = "reply-ordering")]
+            if options.target_elo.is_none() {
+                let mut step = b;
+                state.line.clear();
+                for &mv in &state.frames[0].pv {
+                    state.line.push((step.key, mv.code()));
+                    let _ = step.make_move(mv);
+                }
+            }
             if worker.id == 0 {
                 pv = state.frames[0].pv.iter().map(|m| m.uci()).collect();
             }
@@ -1207,6 +1541,12 @@ pub(crate) fn worker_search(
     }
     let elapsed = (clock::now() - start).max(0.001);
     let mate = score.abs() >= MATE_BOUND;
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    if let Some(memory) = session {
+        if completed != 0 {
+            memory.previous = Some(state.table);
+        }
+    }
     Ok(SearchResult {
         best_move: pv.first().cloned(),
         score_cp: (!mate).then_some(score),
@@ -1355,8 +1695,134 @@ mod tests {
         b.half = 1;
         assert_eq!(state.wdl.cutoff(&b, b.key, 0, 1), None);
     }
+    #[cfg(feature = "fork-frontier")]
+    #[test]
+    fn optional_fork_survives_at_the_horizon_and_restores_after_interrupt() {
+        let mut b = Board::from_fen("8/8/3r4/k3N2K/8/8/7P/8 w - - 0 1").unwrap();
+        let before = b;
+        let mut state = fresh();
+        state.init_evaluation(&b);
+        state.limit = 1;
+        assert_eq!(state.negamax(&mut b, 0, 0, -INF, INF), None);
+        assert_eq!(b, before);
+        assert!(!state.probing_fork);
+        state.limit = 10000;
+        assert!(state.negamax(&mut b, 0, 0, -INF, INF).unwrap() > 0);
+        assert_eq!(state.frames[0].pv[0].uci(), "e5c4");
+        assert_eq!(b, before);
+        assert!(!state.probing_fork);
+    }
+
     fn fresh() -> Search<'static> {
         Search::new(Vec::new(), f64::INFINITY, MAX_NODES, None, Table::new())
+    }
+
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    #[test]
+    fn a_previous_move_orders_but_cannot_cut_off_a_new_search() {
+        let fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
+        let mut b = Board::from_fen(fen).unwrap();
+        let hint = Move {
+            from: 1,
+            to: 16,
+            kind: N,
+            promote: 0,
+        };
+        let mut state = fresh();
+        let prior = Table::new();
+        prior.store(TTEntry {
+            zobrist_key: b.key,
+            best_move: hint.code(),
+            depth: 40,
+            halfmove: 0,
+            score: 20_000,
+            flag: Flag::Exact,
+        });
+        state.prior = Some(prior);
+        let value = state.negamax(&mut b, 2, 1, -1000, 1000).unwrap();
+        assert!(value.abs() < 1000);
+        assert_eq!(state.frames[1].moves[0].mv.uci(), "b1a3");
+        assert!(state.nodes > 1);
+    }
+
+    #[cfg(all(feature = "uci-hints", not(target_arch = "wasm32")))]
+    #[test]
+    fn native_sessions_own_and_release_the_previous_table() {
+        let fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
+        let mut game = UciSession::default();
+        let stop = AtomicBool::new(false);
+        let first = game.search(fen, &[], 4, 10000, 5000, &stop).unwrap();
+        let table = game.previous.as_ref().unwrap();
+        assert!(table.probe(Board::from_fen(fen).unwrap().key).is_some());
+        let mut next = UciSession::default();
+        assert!(next.previous.is_none());
+        let cold = next.search(fen, &[], 4, 10000, 5000, &stop).unwrap();
+        assert_eq!(first.pv, cold.pv);
+        assert_eq!(first.nodes, cold.nodes);
+        stop.store(true, Ordering::Release);
+        assert_eq!(
+            game.search(fen, &[], 4, 10000, 5000, &stop).unwrap().depth,
+            0
+        );
+        assert!(game.previous.is_none());
+    }
+
+    #[test]
+    #[cfg(feature = "reply-ordering")]
+    fn counter_uses_promoted_piece_and_actual_predecessor() {
+        let mut b = Board::from_fen("4k3/8/8/8/8/8/4P3/4K3 w - -").unwrap();
+        let context = reply_context(Move {
+            from: 48,
+            to: 56,
+            kind: P,
+            promote: R,
+        });
+        assert_eq!(context, R * 64 + 56);
+        let mut state = fresh();
+        let mut legal = Vec::new();
+        b.legal_moves(|mv| legal.push(mv));
+        let reply = *legal.iter().find(|mv| mv.uci() == "e2e4").unwrap();
+        state.frames[1].previous = Some(context);
+        state.cutoff(b.side, 1, reply, 3);
+        state.frames[1].killers = [0; 2];
+        let priority = |state: &mut Search<'_>| {
+            state.order(&b, 1, 0, false);
+            state.frames[1]
+                .moves
+                .iter()
+                .find(|m| m.mv.code() == reply.code())
+                .unwrap()
+                .priority
+        };
+        let with_counter = priority(&mut state);
+        state.frames[1].previous = None;
+        assert_eq!(with_counter - priority(&mut state), 8000);
+    }
+
+    #[test]
+    #[cfg(feature = "hybrid-eval")]
+    fn hybrid_is_bounded_and_preserves_sparse_endings() {
+        if !cfg!(gma_starter_net) {
+            return;
+        }
+        for fen in [
+            "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -",
+            "8/4k3/8/4K3/4P3/8/8/8 w - -",
+        ] {
+            let b = Board::from_fen(fen).unwrap();
+            let mut state = fresh();
+            state.init_evaluation(&b);
+            if state.pawn_ending {
+                assert_eq!(state.evaluate(&b), 0);
+            } else {
+                let static_cp = crate::eval::evaluate(&b);
+                let neural_cp = crate::nnue::embedded().unwrap().evaluate(&b);
+                assert_eq!(
+                    state.evaluate(&b),
+                    static_cp + (neural_cp - static_cp).clamp(-240, 240) / 8
+                );
+            }
+        }
     }
 
     #[test]
@@ -1379,6 +1845,60 @@ mod tests {
                 expected,
                 "{fen}: {uci}"
             );
+        }
+    }
+
+    #[test]
+    #[cfg(feature = "razoring")]
+    fn razor_checks_tactics_and_preserves_pv_and_endings() {
+        let mut b =
+            Board::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 4 3").unwrap();
+        let mut cut = fresh();
+        assert!(cut.negamax(&mut b, 2, 1, 800, 801).unwrap() <= 800);
+        assert_eq!(cut.nodes, 1);
+        for (half, extensions) in [(0, 0), (1, 1)] {
+            let mut forcing = fresh();
+            let mut line = b;
+            line.half = half;
+            forcing.extensions = extensions;
+            forcing.negamax(&mut line, 2, 1, 800, 801).unwrap();
+            assert!(forcing.nodes > 1);
+        }
+        for (a, beta) in [(800, 1000), (MATE_BOUND - 2, MATE_BOUND - 1)] {
+            let mut wide = fresh();
+            wide.negamax(&mut b, 1, 1, a, beta).unwrap();
+            assert!(wide.nodes > 1);
+        }
+        let mut sparse = Board::from_fen("6k1/8/8/8/8/8/5R2/6K1 w - - 1 5").unwrap();
+        let mut end = fresh();
+        end.negamax(&mut sparse, 1, 1, 1500, 1501).unwrap();
+        assert!(end.nodes > 1);
+        let mut target =
+            Board::from_fen("rnb1kbnr/ppp1pppp/8/3q4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 5")
+                .unwrap();
+        let original = target;
+        let mut recovered = fresh();
+        assert!(recovered.negamax(&mut target, 1, 1, 600, 601).unwrap() > 600);
+        assert_eq!(recovered.frames[1].pv[0].uci(), "e4d5");
+        assert_eq!(target, original);
+    }
+
+    #[test]
+    #[cfg(feature = "probcut")]
+    fn probcut_verifies_capture_and_restores_cancelled_probes() {
+        let mut target =
+            Board::from_fen("rnb1kbnr/ppp1pppp/8/3q4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -").unwrap();
+        let original = target;
+        for limit in [0, 1, MAX_NODES] {
+            let mut s = fresh();
+            s.init_evaluation(&target);
+            let before = s.evaluate(&target);
+            s.limit = limit;
+            let probe = s.capture_probe(&mut target, 5, 1, 450);
+            assert_eq!(probe, if limit == MAX_NODES { Some(true) } else { None });
+            assert_eq!(target, original);
+            assert!(s.path.is_empty());
+            assert_eq!(s.evaluate(&target), before);
         }
     }
 

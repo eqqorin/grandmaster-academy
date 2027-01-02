@@ -1,0 +1,123 @@
+{
+  "nodes": 10000,
+  "checks": 1279,
+  "scores": [
+    1149,
+    1147
+  ],
+  "changes": [
+    {
+      "id": "00G81",
+      "fen": "3r4/5k2/p4Pp1/2K3Pp/2R5/P7/8/8 b - - 0 51",
+      "answer": "Rc8+",
+      "chosen": [
+        "Rd3",
+        "Rc8+"
+      ]
+    },
+    {
+      "id": "00UGu",
+      "fen": "7R/6rP/8/8/8/5p1K/8/5k2 b - - 6 67",
+      "answer": "f2",
+      "chosen": [
+        "f2",
+        "Kf2"
+      ]
+    },
+    {
+      "id": "00X2j",
+      "fen": "8/5KP1/R7/2k5/2pp4/8/8/6r1 w - - 2 51",
+      "answer": "Rg6",
+      "chosen": [
+        "Rg6",
+        "g8=Q"
+      ]
+    },
+    {
+      "id": "00ZPK",
+      "fen": "5r2/R2R1pk1/P7/5p2/6p1/1KP5/5r2/8 w - - 0 45",
+      "answer": "Rxf7+",
+      "chosen": [
+        "Rab7",
+        "Rxf7+"
+      ]
+    },
+    {
+      "id": "00hVE",
+      "fen": "1K6/8/2k5/pp6/P1p5/2P5/1P6/8 w - - 0 48",
+      "answer": "Ka7",
+      "chosen": [
+        "axb5+",
+        "Ka7"
+      ]
+    },
+    {
+      "id": "00hpL",
+      "fen": "8/7p/4K2P/8/5k2/8/8/8 w - - 5 54",
+      "answer": "Kf6",
+      "chosen": [
+        "Kf6",
+        "Kf7"
+      ]
+    },
+    {
+      "id": "00pWF",
+      "fen": "8/8/p3k3/1p1pP3/5P2/1P3K2/8/8 b - - 1 53",
+      "answer": "a5",
+      "chosen": [
+        "b4",
+        "a5"
+      ]
+    },
+    {
+      "id": "019Qi",
+      "fen": "4k3/p1pp3p/1p3K2/8/5P2/8/8/8 w - - 5 45",
+      "answer": "Kg7",
+      "chosen": [
+        "Kg7",
+        "Kg5"
+      ]
+    },
+    {
+      "id": "01we5",
+      "fen": "8/8/6k1/2P3P1/p2K1P2/6rp/8/3R4 b - - 0 46",
+      "answer": "a3",
+      "chosen": [
+        "a3",
+        "h2"
+      ]
+    },
+    {
+      "id": "01wyO",
+      "fen": "8/8/8/pp1p1k2/6pP/PPP3K1/8/8 b - - 0 41",
+      "answer": "b4",
+      "chosen": [
+        "b4",
+        "a4"
+      ]
+    },
+    {
+      "id": "02GAF",
+      "fen": "7k/R7/8/1p4KP/p4p2/1r3P2/8/8 w - - 7 44",
+      "answer": "Kg6",
+      "chosen": [
+        "Kg6",
+        "Ra8+"
+      ]
+    },
+    {
+      "id": "09vM0",
+      "fen": "4r3/4P3/8/2Kp4/3P1k2/5p2/8/4R3 w - - 2 73",
+      "answer": "Kxd5",
+      "chosen": [
+        "Kd6",
+        "Kxd5"
+      ]
+    }
+  ],
+  "engines": [
+    "bd709a52fb883a2051a04b71a1c08da4ea7ed4c28668f14d2ec734b53166e32c",
+    "c00c042a02a0681a9d0a039f581472eacc1f54a7af8810d829a39eb2a86baeba"
+  ],
+  "puzzles": "698da4ff1ae935671727920d42b2b020417ea0b26262be944ad396b5bfbca44b"
+}

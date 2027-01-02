@@ -1,0 +1,173 @@
+{
+  "source": "653f592307a7b4024ada90012eaf8f5af7aa74cc3f603cdc46afb569f82d4550",
+  "engine": "4de52adacbd800e8e6b2e77e7a7fb47b6e974b5754b3042c796ca27b911bc97f",
+  "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "rows": [
+    {
+      "item": {
+        "round": 92,
+        "ply": 128,
+        "nodes": 0,
+        "depth": 0,
+        "elapsed_ms": 429.68,
+        "played": "Ba1",
+        "fen": "8/1R6/P5p1/8/3b1KP1/7k/8/8 b - - 20 64",
+        "prior": [
+          160512,
+          17
+        ]
+      },
+      "initial": {
+        "requested": 160512,
+        "used": 160512,
+        "depth": 17,
+        "choice": "Kh3",
+        "score": 0,
+        "pv": "63...Kh3"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240170,
+        "depth": 22,
+        "choice": "Kg2",
+        "score": -876,
+        "pv": "64...Kg2 65. a7 Bxa7 66. Rxa7 g5+ 67. Kf5 Kg3 68. Kxg5"
+      },
+      "trials": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 7,
+          "choice": "Kh2",
+          "score": -617,
+          "pv": "64...Kh2 65. a7 Bxa7 66. Rxa7 Kg2 67. Ra6 Kf2 68. Rxg6"
+        },
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 12,
+          "choice": "Kg2",
+          "score": -700,
+          "pv": "64...Kg2 65. a7 Bxa7 66. Rxa7 Kf2 67. Ra2+ Kf1 68. Kg5"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 14,
+          "choice": "Kg2",
+          "score": -708,
+          "pv": "64...Kg2 65. a7 Bxa7 66. Rxa7 Kf2 67. Ra2+ Kf1 68. Kg5"
+        }
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240052,
+          "depth": 24,
+          "choice": "Ba1",
+          "score": -4991,
+          "pv": "64...Ba1 65. Rh7+ Kg2 66. a7 g5+ 67. Ke3 Kg3 68. a8=Q"
+        },
+        {
+          "requested": 240000,
+          "used": 240062,
+          "depth": 17,
+          "choice": "Kg2",
+          "score": -971,
+          "pv": "64...Kg2 65. a7 Bf2 66. Rh7 Bg3+ 67. Kg5 Kg1 68. Kxg6"
+        },
+        {
+          "requested": 240000,
+          "used": 240228,
+          "depth": 36,
+          "choice": "Kh2",
+          "score": -4994,
+          "pv": "64...Kh2 65. Kf3 Bf2 66. a7 Bh4 67. a8=Q Kh3 68. Rb1"
+        }
+      ]
+    },
+    {
+      "item": {
+        "round": 94,
+        "ply": 82,
+        "nodes": 0,
+        "depth": 0,
+        "elapsed_ms": 238.45,
+        "played": "gxf5",
+        "fen": "3r2k1/2P2p1p/1P4p1/5P2/3r4/6P1/2R3K1/1R6 b - - 0 41",
+        "prior": [
+          51392,
+          6
+        ]
+      },
+      "initial": {
+        "requested": 51392,
+        "used": 51392,
+        "depth": 6,
+        "choice": "Rbd8",
+        "score": -609,
+        "pv": "40...Rbd8 41. b7 gxf5 42. b8=Q Rxb8 43. Rxb8+ Kg7"
+      },
+      "free": {
+        "requested": 240000,
+        "used": 240204,
+        "depth": 16,
+        "choice": "Kg7",
+        "score": -1110,
+        "pv": "41...Kg7 42. b7 Rd3 43. c8=Q g5 44. b8=Q Rxc8 45. Qxc8"
+      },
+      "trials": [
+        {
+          "requested": 12000,
+          "used": 12000,
+          "depth": 5,
+          "choice": "Kg7",
+          "score": -760,
+          "pv": "41...Kg7 42. cxd8=N Rxd8 43. b7 Rb8"
+        },
+        {
+          "requested": 150000,
+          "used": 150000,
+          "depth": 8,
+          "choice": "R4d7",
+          "score": -1021,
+          "pv": "41...R4d7 42. cxd8=R+ Rxd8 43. b7 Kg7 44. fxg6 hxg6 45. b8=Q"
+        },
+        {
+          "requested": 600000,
+          "used": 600000,
+          "depth": 9,
+          "choice": "R4d7",
+          "score": -1071,
+          "pv": "41...R4d7 42. b7 Rxc7 43. Rxc7 Kg7 44. fxg6 hxg6 45. b8=Q"
+        }
+      ],
+      "lines": [
+        {
+          "requested": 240000,
+          "used": 240242,
+          "depth": 19,
+          "choice": "Kg7",
+          "score": -1054,
+          "pv": "41...Kg7 42. b7 Rd2+ 43. Rxd2 Rxd2+ 44. Kg1 Rc2 45. c8=Q"
+        },
+        {
+          "requested": 240000,
+          "used": 240265,
+          "depth": 22,
+          "choice": "R4d7",
+          "score": -1167,
+          "pv": "41...R4d7 42. b7 Rxc7 43. Rxc7 Kg7 44. Rc8 Rd2+ 45. Kh3"
+        },
+        {
+          "requested": 240000,
+          "used": 240242,
+          "depth": 19,
+          "choice": "gxf5",
+          "score": -1232,
+          "pv": "41...gxf5 42. b7 Kg7 43. b8=Q Rd2+ 44. Kh3 Rxb8 45. cxb8=Q"
+        }
+      ]
+    }
+  ]
+}

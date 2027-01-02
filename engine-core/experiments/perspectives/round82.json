@@ -1,0 +1,141 @@
+{
+  "fen": "r1bqr1k1/pp3pp1/2p3np/2bp1N2/3NnB2/2P1P1P1/PP3PBP/2RQ1RK1 w - - 1 17",
+  "results": [
+    {
+      "sha256": "7484d1cf67afe8207cb398d1f9af43747e6dff975398e81317669d2d5c09eeda",
+      "searches": [
+        {
+          "limit": 2000000,
+          "nodes": 2000000,
+          "depth": 10,
+          "play": "a4",
+          "cp": -36,
+          "mate": null,
+          "line": "17. a4 Nxf4 18. exf4 Bxf5 19. Nxf5 Nxf2 20. Rxf2 Bxf2+ 21. Kxf2 Qb6+ 22. Nd4 Qxb2+"
+        },
+        {
+          "limit": 8000000,
+          "nodes": 8000000,
+          "depth": 12,
+          "play": "c4",
+          "cp": -60,
+          "mate": null,
+          "line": "17. c4 Nxf4 18. gxf4 dxc4 19. Rxc4 Qd5 20. Qc2 Bxf5 21. Nxf5 Qxf5 22. Bxe4 Qg4+"
+        }
+      ]
+    },
+    {
+      "sha256": "ea12f4cec8670304f7e8dec6d738abf555cf62252cec153c148d58c675b166ff",
+      "searches": [
+        {
+          "limit": 2000000,
+          "nodes": 2000000,
+          "depth": 10,
+          "play": "Qg4",
+          "cp": -59,
+          "mate": null,
+          "line": "17. Qg4 Qf6 18. Bxe4 Rxe4 19. Qh5 Nxf4 20. exf4 a5 21. Rfe1 Bxf5 22. Nxf5"
+        },
+        {
+          "limit": 8000000,
+          "nodes": 8000000,
+          "depth": 12,
+          "play": "c4",
+          "cp": -50,
+          "mate": null,
+          "line": "17. c4 Nxf4 18. gxf4 dxc4 19. Qc2 Bxd4 20. Bxe4 c3 21. bxc3 Bxf5 22. Bxf5 Bc5"
+        }
+      ]
+    },
+    {
+      "sha256": "5d22e661f98ab7078d7228df2a49f86950a462fe3510f065d0637efcd1f22140",
+      "searches": [
+        {
+          "limit": 2000000,
+          "nodes": 2000000,
+          "depth": 11,
+          "play": "c4",
+          "cp": -36,
+          "mate": null,
+          "line": "17. c4 Nxf4 18. gxf4 dxc4 19. Rxc4 Qd5 20. Qc2 Bxf5 21. Nxf5 Qxf5 22. Rxe4"
+        },
+        {
+          "limit": 8000000,
+          "nodes": 8000000,
+          "depth": 13,
+          "play": "c4",
+          "cp": -20,
+          "mate": null,
+          "line": "17. c4 Nxf4 18. gxf4 dxc4 19. Rxc4 Qd5 20. Qc2 Bxf5 21. Nxf5 Qxf5 22. Bxe4 Qg4+"
+        }
+      ]
+    }
+  ],
+  "teacher": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+  "settings": {
+    "name": "Stockfish 19",
+    "settings": {
+      "Threads": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "network": "nn-1a298aa575a0.nnue",
+    "ponder": false
+  },
+  "unrestricted": {
+    "limit": 1000000,
+    "nodes": 1000133,
+    "depth": 21,
+    "play": "c4",
+    "cp": -166,
+    "mate": null,
+    "line": "17. c4 Bf8 18. g4 dxc4 19. Rxc4 Nxf4 20. exf4 g6 21. Ng3 Nxg3 22. hxg3 c5"
+  },
+  "forced": [
+    {
+      "limit": 1000000,
+      "nodes": 1000057,
+      "depth": 19,
+      "play": "Qg4",
+      "cp": -586,
+      "mate": null,
+      "line": "17. Qg4 Bxd4 18. cxd4 Qf6 19. Bh3 Nxf4 20. Qxf4 Ng5 21. Bg4 Re4 22. Qd6 Qxd6"
+    },
+    {
+      "limit": 1000000,
+      "nodes": 1000148,
+      "depth": 22,
+      "play": "Qh5",
+      "cp": -446,
+      "mate": null,
+      "line": "17. Qh5 Nxf4 18. exf4 g6 19. Nxh6+ Kg7 20. Nxf7 gxh5 21. Nxd8 Rxd8 22. Rfe1 Re8"
+    },
+    {
+      "limit": 1000000,
+      "nodes": 1000366,
+      "depth": 20,
+      "play": "Rc2",
+      "cp": -286,
+      "mate": null,
+      "line": "17. Rc2 Bb6 18. g4 Nxf4 19. exf4 Qf6 20. Qf3 c5 21. Ne2 Bxf5 22. gxf5 Qxf5"
+    },
+    {
+      "limit": 1000000,
+      "nodes": 1000295,
+      "depth": 21,
+      "play": "a4",
+      "cp": -258,
+      "mate": null,
+      "line": "17. a4 Bf8 18. Nh4 Nxh4 19. gxh4 Qxh4 20. c4 dxc4 21. Rxc4 Nd6 22. Rc5 Qf6"
+    },
+    {
+      "limit": 1000000,
+      "nodes": 1000105,
+      "depth": 23,
+      "play": "c4",
+      "cp": -144,
+      "mate": null,
+      "line": "17. c4 Bf8 18. g4 Nxf4 19. exf4 dxc4 20. Rxc4 g6 21. Ng3 Nxg3 22. hxg3 c5"
+    }
+  ]
+}
